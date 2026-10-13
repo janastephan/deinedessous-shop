@@ -189,7 +189,7 @@ function NewsletterForm() {
   const [email, setEmail] = useState("");
   return (
     <form
-      id="bra-letter"
+      id="footer-bra-letter"
       className="mt-4 scroll-mt-28 space-y-2"
       onSubmit={(e) => {
         e.preventDefault();
