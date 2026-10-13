@@ -38,5 +38,9 @@ export const NAV: MenuEntry[] = [
     { label: "Erfolgsstories", to: "/community", hash: "erfolgsstories" },
     { label: "FAQ", to: "/community", hash: "faq" },
   ] },
-  { label: "Club", to: "/abo" },
+  { label: "Club", to: "/abo", children: [
+    { label: "BRA SEWING CLUB", to: "/abo" },
+    { label: "Club Login", to: "/mein-club" },
+    { label: "Abbestellen", to: "/abbestellen" },
+  ] },
 ];
