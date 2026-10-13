@@ -1,8 +1,8 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
-import { CATEGORIES, COLORS, PRODUCTS, colorLabel } from "@/data/catalog";
+import { CATEGORIES, COLORS, PRODUCTS } from "@/data/catalog";
 import { COLOR_FILTER_GROUPS, MATERIAL_GROUPS, getMaterialGroup } from "@/data/material-groups";
-import { formatPrice } from "@/lib/configurator";
-import { ProductThumb, StockBadge, Swatch } from "@/components/shop/ProductThumb";
+import { MaterialCard } from "@/components/shop/MaterialCard";
+import { Swatch } from "@/components/shop/ProductThumb";
 import { PROJECTS } from "@/data/projects";
 import { filterPatterns, PATTERN_LEVELS, PATTERN_PROJECT_TYPES } from "@/lib/pattern-filters";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
@@ -124,18 +124,7 @@ function MaterialGroupPage() {
       </div>}
       {items.length === 0 && <p className="mt-10 text-muted-foreground">{isPatterns ? "Für diese Auswahl sind noch keine Schnittmuster hinterlegt." : "Für diese Auswahl sind noch keine Materialien hinterlegt."}</p>}
       <div className="mt-8 grid grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-4">
-        {items.map((p) => (
-          <Link key={p.id} to="/materialien/artikel/$id" params={{ id: p.id }} className="group block overflow-hidden rounded-lg border border-border bg-card transition-shadow hover:shadow-md">
-            <ProductThumb product={p} color={hasColorFilters ? matchingMaterialColor(p, activeColor, code) : p.colors[0]} className="aspect-square w-full" />
-            <div className="p-4">
-              <p className="eyebrow">{CATEGORIES.find((c) => c.id === p.category)?.label}</p>
-              <h3 className="mt-1 font-sans text-sm font-normal group-hover:text-primary">{p.name}</h3>
-              <div className="mt-2 flex flex-wrap gap-1">{p.colors.map((c) => <Swatch key={c} color={c} className="size-4" />)}</div>
-              <p className="sr-only">{p.colors.map(colorLabel).join(", ")}</p>
-              <div className="mt-2 flex justify-between"><span>{formatPrice(p.price)} <span className="text-xs text-muted-foreground">/ {p.unit}</span></span><StockBadge stock={p.stock} /></div>
-            </div>
-          </Link>
-        ))}
+        {items.map((p) => <MaterialCard key={p.id} product={p} thumbColor={hasColorFilters ? matchingMaterialColor(p, activeColor, code) : p.colors[0]} showCategory />)}
       </div>
     </section>
   );
