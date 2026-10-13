@@ -1,4 +1,5 @@
 # Requested changes
+- [x] Veredeln: Filter nach Farbe und Farbcode ergänzt (gleicher Mechanismus wie bei Spitze & Stoffe, Verschlüssen und Gummis & Bändern), Test ergänzt.
 - [x] Materialien: Letzte Chance direkt über Gutscheine mit ehrlicher leerer Angebotsseite ergänzt und auf Desktop/Handy geprüft.
 - [x] Materialien: Veredeln vor Bügel & Passbügelsets als direkten Menüpunkt ohne Unterpunkte ergänzt und auf Desktop/Handy geprüft (ersetzt Verzierung).
 - [x] Verschlüsse: kombinierbarer Reihenfilter 1–5 ergänzt; Tests sowie Auswahl, Neuladen und Rücksetzen auf Desktop/Handy geprüft.
