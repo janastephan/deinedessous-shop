@@ -17,6 +17,7 @@ import { Route as AgbRouteImport } from './routes/agb'
 import { Route as BuegelRouteImport } from './routes/buegel'
 import { Route as CommunityRouteImport } from './routes/community'
 import { Route as DatenschutzRouteImport } from './routes/datenschutz'
+import { Route as GutscheineRouteImport } from './routes/gutscheine'
 import { Route as ImpressumRouteImport } from './routes/impressum'
 import { Route as JobsRouteImport } from './routes/jobs'
 import { Route as KasseRouteImport } from './routes/kasse'
@@ -78,6 +79,11 @@ const CommunityRoute = CommunityRouteImport.update({
 const DatenschutzRoute = DatenschutzRouteImport.update({
   id: '/datenschutz',
   path: '/datenschutz',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const GutscheineRoute = GutscheineRouteImport.update({
+  id: '/gutscheine',
+  path: '/gutscheine',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ImpressumRoute = ImpressumRouteImport.update({
@@ -200,6 +206,7 @@ export interface FileRoutesByFullPath {
   '/buegel': typeof BuegelRoute
   '/community': typeof CommunityRoute
   '/datenschutz': typeof DatenschutzRoute
+  '/gutscheine': typeof GutscheineRoute
   '/impressum': typeof ImpressumRoute
   '/jobs': typeof JobsRoute
   '/kasse': typeof KasseRoute
@@ -232,6 +239,7 @@ export interface FileRoutesByTo {
   '/buegel': typeof BuegelRoute
   '/community': typeof CommunityRoute
   '/datenschutz': typeof DatenschutzRoute
+  '/gutscheine': typeof GutscheineRoute
   '/impressum': typeof ImpressumRoute
   '/jobs': typeof JobsRoute
   '/kasse': typeof KasseRoute
@@ -264,6 +272,7 @@ export interface FileRoutesById {
   '/buegel': typeof BuegelRoute
   '/community': typeof CommunityRoute
   '/datenschutz': typeof DatenschutzRoute
+  '/gutscheine': typeof GutscheineRoute
   '/impressum': typeof ImpressumRoute
   '/jobs': typeof JobsRoute
   '/kasse': typeof KasseRoute
@@ -298,6 +307,7 @@ export interface FileRouteTypes {
     | '/buegel'
     | '/community'
     | '/datenschutz'
+    | '/gutscheine'
     | '/impressum'
     | '/jobs'
     | '/kasse'
@@ -330,6 +340,7 @@ export interface FileRouteTypes {
     | '/buegel'
     | '/community'
     | '/datenschutz'
+    | '/gutscheine'
     | '/impressum'
     | '/jobs'
     | '/kasse'
@@ -361,6 +372,7 @@ export interface FileRouteTypes {
     | '/buegel'
     | '/community'
     | '/datenschutz'
+    | '/gutscheine'
     | '/impressum'
     | '/jobs'
     | '/kasse'
@@ -394,6 +406,7 @@ export interface RootRouteChildren {
   BuegelRoute: typeof BuegelRoute
   CommunityRoute: typeof CommunityRoute
   DatenschutzRoute: typeof DatenschutzRoute
+  GutscheineRoute: typeof GutscheineRoute
   ImpressumRoute: typeof ImpressumRoute
   JobsRoute: typeof JobsRoute
   KasseRoute: typeof KasseRoute
@@ -472,6 +485,13 @@ declare module '@tanstack/react-router' {
       path: '/datenschutz'
       fullPath: '/datenschutz'
       preLoaderRoute: typeof DatenschutzRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/gutscheine': {
+      id: '/gutscheine'
+      path: '/gutscheine'
+      fullPath: '/gutscheine'
+      preLoaderRoute: typeof GutscheineRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/impressum': {
@@ -654,6 +674,7 @@ const rootRouteChildren: RootRouteChildren = {
   BuegelRoute: BuegelRoute,
   CommunityRoute: CommunityRoute,
   DatenschutzRoute: DatenschutzRoute,
+  GutscheineRoute: GutscheineRoute,
   ImpressumRoute: ImpressumRoute,
   JobsRoute: JobsRoute,
   KasseRoute: KasseRoute,
