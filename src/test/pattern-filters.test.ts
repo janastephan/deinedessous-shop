@@ -27,8 +27,9 @@ describe("Project course Nählevel filter", () => {
     const erste = filterCourseProjects(PROJECTS, undefined, "1");
     expect(erste.length).toBeGreaterThan(0);
     expect(erste.every((p) => p.difficulty === 1)).toBe(true);
-    expect(filterCourseProjects(PROJECTS, "bh", "1").every((p) => p.type === "bh" && p.difficulty === 1)).toBe(true);
-    expect(filterCourseProjects(PROJECTS, "badeanzug", "2")).toEqual([]);
+    expect(filterCourseProjects(PROJECTS, "bh", "1").map((p) => p.slug)).toEqual(["bh-liv"]);
+    expect(filterCourseProjects(PROJECTS, "badeanzug", "1")).toEqual([]);
+    expect(filterCourseProjects(PROJECTS, "badeanzug", "3").map((p) => p.slug)).toEqual(["badeanzug-eugenie"]);
   });
   it("ignores an unknown level and shows all courses", () => {
     expect(filterCourseProjects(PROJECTS, undefined, "9")).toEqual(PROJECTS);
