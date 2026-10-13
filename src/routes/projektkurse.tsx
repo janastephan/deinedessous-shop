@@ -1,7 +1,12 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { cn } from "@/lib/utils";
+import { PROJECT_MENU_CATEGORIES } from "@/data/navigation";
 import { PROJECTS } from "@/data/projects";
 
 export const Route = createFileRoute("/projektkurse")({
+  validateSearch: (search: Record<string, unknown>): { kat?: string } => ({
+    kat: typeof search.kat === "string" ? search.kat : undefined,
+  }),
   head: () => ({
     meta: [
       { property: "og:type", content: "website" },
@@ -12,12 +17,23 @@ export const Route = createFileRoute("/projektkurse")({
       { property: "og:description", content: "Zu jedem Schnitt der passende Nähkurs." },
     ],
   }),
-  component: () => (
+  component: ProjectCourses,
+});
+
+function ProjectCourses() {
+  const { kat } = Route.useSearch();
+  const active = PROJECT_MENU_CATEGORIES.find((category) => category.type === kat);
+  const projects = active ? PROJECTS.filter((project) => project.type === active.type) : PROJECTS;
+  return (
     <section className="mx-auto max-w-6xl px-4 py-16 lg:px-8">
       <p className="eyebrow">Wissenswelt</p>
       <h1 className="mt-2 text-6xl">Alle Projektkurse</h1>
+      <div className="mt-8 flex flex-wrap gap-2">
+        <Link to="/projektkurse" search={{}} className={cn("rounded-full border px-4 py-1.5 text-sm", !active ? "border-primary bg-primary text-primary-foreground" : "border-border hover:border-primary")}>Alle</Link>
+        {PROJECT_MENU_CATEGORIES.map((category) => <Link key={category.type} to="/projektkurse" search={{ kat: category.type }} className={cn("rounded-full border px-4 py-1.5 text-sm", active?.type === category.type ? "border-primary bg-primary text-primary-foreground" : "border-border hover:border-primary")}>{category.label}</Link>)}
+      </div>
       <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-        {PROJECTS.map((p) => (
+        {projects.map((p) => (
           <Link key={p.slug} to="/projekte/$slug" params={{ slug: p.slug }} className="overflow-hidden rounded-lg border border-border transition hover:border-primary">
             <img src={p.images[0]} alt={p.title} loading="lazy" className="aspect-[4/3] w-full object-cover" />
             <div className="p-5">
@@ -28,5 +44,5 @@ export const Route = createFileRoute("/projektkurse")({
         ))}
       </div>
     </section>
-  ),
-});
+  );
+}

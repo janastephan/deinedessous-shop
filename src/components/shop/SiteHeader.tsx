@@ -9,7 +9,10 @@ import { Input } from "@/components/ui/input";
 import { useCart } from "@/lib/cart";
 import { PROJECTS } from "@/data/projects";
 import { PRODUCTS } from "@/data/catalog";
-import { MATERIAL_GROUPS } from "@/data/material-groups";
+import { NAV } from "@/data/navigation";
+import type { MenuEntry } from "@/data/wissen";
+import { Button } from "@/components/ui/button";
+import type { ReactNode } from "react";
 import { formatPrice } from "@/lib/configurator";
 import { cn } from "@/lib/utils";
 
@@ -19,34 +22,7 @@ import { cn } from "@/lib/utils";
  * Rechts: Suche, Konto, Warenkorb, SEW-A-WEEK-Button, BRA LETTER als Textlink.
  */
 
-type NavChild = { label: string; to: string; params?: { slug: string } };
-type NavItem = { label: string; to?: string; children?: NavChild[] };
-
-const PROJECT_CHILDREN: NavChild[] = [
-  { label: "Alle Projekte", to: "/projekte" },
-  ...[...PROJECTS]
-    .sort((a, b) => a.difficulty - b.difficulty)
-    .map((p) => ({ label: p.title, to: "/projekte/$slug", params: { slug: p.slug } })),
-];
-
-const MATERIAL_CHILDREN: NavChild[] = [
-  ...MATERIAL_GROUPS.map((g) => ({ label: g.label, to: `/materialien/${g.slug}` })),
-  { label: "Alle Einzelmaterialien", to: "/materialien" },
-];
-
-const WISSEN_CHILDREN: NavChild[] = [
-  { label: "Alle Inhalte", to: "/wissenswelt" },
-  { label: "Projektkurse", to: "/projektkurse" },
-  { label: "So misst du dich aus", to: "/mass-nehmen" },
-];
-
-export const NAV: NavItem[] = [
-  { label: "Projektwelt", children: PROJECT_CHILDREN },
-  { label: "Materialien", children: MATERIAL_CHILDREN },
-  { label: "Wissenswelt", children: WISSEN_CHILDREN },
-  { label: "Community", to: "/community" },
-  { label: "Club", to: "/abo" },
-];
+export { NAV } from "@/data/navigation";
 
 const SEW_A_WEEK_CTA = "Kostenlos auf die Warteliste";
 
@@ -87,58 +63,65 @@ function SearchBox() {
   );
 }
 
-function DesktopNav() {
+function MenuLink({ item, onClose, children, className }: { item: MenuEntry; onClose?: () => void; children?: ReactNode; className?: string }) {
+  const shared = { onClick: onClose, className, children: children ?? item.label };
+  switch (item.to) {
+    case "/kategorie/$cat": return <Link to={item.to} params={{ cat: item.cat ?? "" }} search={{}} {...shared} />;
+    case "/projekte/$slug": return <Link to={item.to} params={{ slug: item.slug ?? "" }} {...shared} />;
+    case "/wissen/$slug": return <Link to={item.to} params={{ slug: item.slug ?? "" }} {...shared} />;
+    case "/naeh-guide/$slug": return <Link to={item.to} params={{ slug: item.slug ?? "" }} {...shared} />;
+    case "/materialien/$group": return <Link to={item.to} params={{ group: item.group ?? "" }} {...shared} />;
+    case "/wissenswelt": return <Link to={item.to} search={{ kat: item.category }} {...shared} />;
+    case "/projektkurse": return <Link to={item.to} search={{ kat: item.category }} {...shared} />;
+    default: return <Link to={item.to} {...shared} />;
+  }
+}
+
+function MenuBranch({ item, onClose, mobile = false }: { item: MenuEntry; onClose?: () => void; mobile?: boolean }) {
+  const [open, setOpen] = useState(false);
+  if (!item.children?.length) {
+    return <MenuLink item={item} onClose={onClose} className="block rounded px-2 py-2 text-sm hover:bg-secondary hover:text-primary" />;
+  }
   return (
-    <nav className="ml-2 hidden flex-1 items-center gap-1.5 text-sm lg:flex xl:ml-4 xl:gap-3.5">
-      {NAV.map((n) =>
-        n.children ? (
-          <div key={n.label} className="group relative">
-            <Link
-              to={n.label === "Projektwelt" ? "/projekte" : n.label === "Materialien" ? "/materialien" : "/wissenswelt"}
-              className="flex items-center gap-1 py-5 hover:text-primary"
-            >
-              {n.label}<ChevronDown className="size-3.5 transition group-hover:rotate-180 group-focus-within:rotate-180" />
-            </Link>
-            <div className="invisible absolute left-0 top-full z-30 w-72 translate-y-2 rounded-lg border border-border bg-popover p-4 opacity-0 shadow-soft transition group-hover:visible group-hover:translate-y-0 group-hover:opacity-100 group-focus-within:visible group-focus-within:translate-y-0 group-focus-within:opacity-100">
-              {n.children.map((c) => (
-                <Link
-                  key={c.label}
-                  to={c.to as never}
-                  params={c.params as never}
-                  className="block rounded px-2 py-1.5 hover:bg-secondary hover:text-primary"
-                >
-                  {c.label}
-                </Link>
-              ))}
-            </div>
-          </div>
-        ) : (
-          <Link key={n.label} to={n.to!} className="whitespace-nowrap py-5 hover:text-primary">{n.label}</Link>
-        ),
-      )}
+    <div>
+      <Button variant="ghost" onClick={() => setOpen((value) => !value)} aria-expanded={open}
+        className={cn("h-auto min-h-9 w-full justify-between whitespace-normal px-2 py-2 text-left font-normal", mobile && "text-base")}>
+        <span>{item.label}</span><ChevronDown className={cn("shrink-0 transition", open && "rotate-180")} />
+      </Button>
+      {open && <div className="my-1 ml-3 space-y-0.5 border-l border-border pl-3">
+        {item.to !== "/wissenswelt" && <MenuLink item={item} onClose={onClose} className="block px-2 py-2 text-sm font-medium text-primary">{item.label === "Alle Projektkurse" ? "Alle Projektkurse ansehen" : `Alle ${item.label} ansehen`}</MenuLink>}
+        {item.children.map((child) => <MenuBranch key={child.label} item={child} onClose={onClose} mobile={mobile} />)}
+      </div>}
+    </div>
+  );
+}
+
+function DesktopNav() {
+  const [active, setActive] = useState<string | null>(null);
+  useEffect(() => {
+    const close = (event: KeyboardEvent) => { if (event.key === "Escape") setActive(null); };
+    document.addEventListener("keydown", close);
+    return () => document.removeEventListener("keydown", close);
+  }, []);
+  return (
+    <nav aria-label="Hauptnavigation" className="ml-2 hidden flex-1 items-center gap-1.5 text-sm lg:flex xl:ml-4 xl:gap-3.5">
+      {NAV.map((item) => item.children ? (
+        <div key={item.label} className="relative" onBlur={(event) => { if (!event.currentTarget.contains(event.relatedTarget)) setActive(null); }}>
+          <Button variant="ghost" aria-expanded={active === item.label} onClick={() => setActive(active === item.label ? null : item.label)}
+            className="h-16 gap-1 px-0 font-normal hover:bg-transparent hover:text-primary">
+            {item.label}<ChevronDown className={cn("size-3.5 transition", active === item.label && "rotate-180")} />
+          </Button>
+          {active === item.label && <div className="absolute left-0 top-full z-30 max-h-[calc(100dvh-10rem)] w-80 overflow-y-auto rounded-lg border border-border bg-popover p-3 shadow-soft">
+            {item.children.map((child) => <MenuBranch key={child.label} item={child} onClose={() => setActive(null)} />)}
+          </div>}
+        </div>
+      ) : <MenuLink key={item.label} item={item} className="whitespace-nowrap py-5 hover:text-primary" />)}
     </nav>
   );
 }
 
-function MobileNavItem({ item, onClose }: { item: NavItem; onClose: () => void }) {
-  const [open, setOpen] = useState(false);
-  return (
-    <div className="border-b border-border py-3">
-      <button type="button" onClick={() => setOpen((v) => !v)} aria-expanded={open} className="flex w-full items-center justify-between text-lg">
-        {item.label}
-        <ChevronDown className={cn("size-4 transition", open && "rotate-180")} strokeWidth={1.5} />
-      </button>
-      {open && item.children && (
-        <div className="mt-2 space-y-1 border-l border-border pl-4">
-          {item.children.map((c) => (
-            <Link key={c.label} to={c.to as never} params={c.params as never} onClick={onClose} className="block py-1 text-sm hover:text-primary">
-              {c.label}
-            </Link>
-          ))}
-        </div>
-      )}
-    </div>
-  );
+function MobileNavItem({ item, onClose }: { item: MenuEntry; onClose: () => void }) {
+  return <div className="border-b border-border py-3"><MenuBranch item={item} onClose={onClose} mobile /></div>;
 }
 
 export function SiteHeader() {
