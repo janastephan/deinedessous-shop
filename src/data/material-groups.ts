@@ -26,8 +26,8 @@ export const MATERIAL_GROUPS: MaterialGroup[] = [
   {
     slug: "spitze-stoffe",
     label: "Spitze & Stoffe",
-    intro: "Spitzen, Lycra, Powernet, Charmeuse und Cupfutter – je nach Projekt und Lieblingsfarbe.",
-    categories: ["spitze", "lycra", "powernet", "charmeuse", "cupfutter"],
+    intro: "Spitzen, Lycra, Powernet, Charmeuse, Klebecharmeuse, Laminat und Körbchenfutter – je nach Projekt und Lieblingsfarbe.",
+    categories: ["spitze", "lycra", "powernet", "charmeuse", "klebecharmeuse", "laminat", "cupfutter"],
   },
   {
     slug: "gummis-baender",
@@ -42,6 +42,12 @@ export const MATERIAL_GROUPS: MaterialGroup[] = [
     categories: ["verschluesse", "ringe-schieber"],
   },
   {
+    slug: "veredeln",
+    label: "Veredeln",
+    intro: "Schleifen, Röschen und Charms für deine Dessous-Projekte.",
+    categories: ["schleifen", "roeschen", "charms"],
+  },
+  {
     slug: "buegel-passbuegelsets",
     label: "Bügel & Passbügelsets",
     intro: "BH-Bügel, Bügelband und Passbügelsets, um die passende Bügelgröße zu finden.",
@@ -54,6 +60,12 @@ export const MATERIAL_GROUPS: MaterialGroup[] = [
     intro: "Nähgarn, Stretch-Nadeln, Clips und das Maßnehmen-Kit für deine Nähprojekte.",
     categories: ["zubehoer"],
     excludeProducts: ["acc-fit-wires"],
+  },
+  {
+    slug: "letzte-chance",
+    label: "Letzte Chance",
+    intro: "Hier findest du künftig die letzten verfügbaren Materialien. Aktuell sind noch keine Angebote hinterlegt.",
+    categories: [],
   },
 ];
 

@@ -10,7 +10,9 @@
 <!-- LOVABLE:END -->
 
 ## Architecture rules
-- Material colour/code filters match both criteria on one article variant through `material-filters`; supplier codes are optional product data, never inferred from swatch colours.
+- All-material catalog filters derive project eligibility from patterns and BOM defaults/alternatives through `catalog-filters`; difficulty and experience intersect on the same project without inventing article ratings.
+- Material colour/code filters match both criteria on one article variant through `material-filters`, intersected with explicit closure row data; supplier codes are optional product data, never inferred from swatch colours.
+- Material groups live in `material-groups` and feed navigation and group lookup, so menu destinations share one source without invented products.
 - Pattern catalog filters use the pure `pattern-filters` helper and project pattern IDs (including both parts) with URL search state, so shared articles stay deduplicated and combined filters match one project.
 - Desktop and mobile navigation render one recursive menu tree from `src/data/navigation.ts` and the knowledge-menu definitions in `src/data/wissen.ts`, so category expansion and destinations stay identical across screen sizes.
 - BH dropdown, phone navigation and the category filter bar share one URL search contract (`size`, `difficulty`, plus the open panel `f`) applied by the pure `project-filters` helper, so linked and clicked selections stay consistent and shareable.
