@@ -97,7 +97,7 @@ export function registrationView(edition: SewWeekEdition): RegistrationView {
       statusLabel: "Anmeldung geschlossen",
       headline: "Diese Runde ist voll. Für die nächste kannst du dich eintragen.",
       text: "Setz dich auf die Warteliste – wir schreiben dir, sobald die neuen Termine feststehen.",
-      cta: "Kostenlos auf die Warteliste ❤️",
+      cta: "Kostenlos auf die Warteliste",
       hint: "Kostenlose Teilnahme. Keine Kaufverpflichtung.",
     };
   }
@@ -107,7 +107,7 @@ export function registrationView(edition: SewWeekEdition): RegistrationView {
     statusLabel: "Nächster Termin noch nicht bekannt",
     headline: "Der nächste Durchgang wird gerade geplant.",
     text: "Sobald die drei Termine feststehen, bekommst du von uns eine E-Mail – unverbindlich und ohne dass du etwas kaufen musst.",
-    cta: "Kostenlos auf die Warteliste ❤️",
+    cta: "Kostenlos auf die Warteliste",
     hint: "Kostenlose Teilnahme. Keine Kaufverpflichtung.",
   };
 }

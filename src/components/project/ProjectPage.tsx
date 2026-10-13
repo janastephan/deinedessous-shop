@@ -11,7 +11,7 @@ import { CATEGORIES, COLORS, colorLabel, getProduct } from "@/data/catalog";
 import { isHipPart, sizeLabel, type SizeKind } from "@/data/sizes";
 import type { BomLine, ColorId, Product, Project } from "@/data/types";
 import {
-  activeBom, addFromCatalog, alternativesFor, buildLines, catalogFor, formatPrice, initialState,
+  activeBom, addFromCatalog, alternativesFor, applyRecommended, buildLines, catalogFor, formatPrice, initialState,
   isSelected, linesTotal, NEEDLES_ID, MEASURE_KIT_ID, FIT_WIRES_ID, patternsSelected, replaceSlot, resolveColor, setVariant, slotForProduct,
   projectParts, sizeSummary, THREAD_ID, toggleSlot, type ColorChoice, type ConfigState,
 } from "@/lib/configurator";
@@ -246,9 +246,25 @@ export function ProjectPage({ project }: { project: Project }) {
   const [cat, setCat] = useState<string>("alle");
   const [catalogColor, setCatalogColor] = useState<ColorChoice>("alle");
   const [catalogOpen, setCatalogOpen] = useState(false);
+  // Standardansicht zeigt nur Farbe, Größengruppe und Bügel; Details bleiben eingeklappt.
+  const [detailsOpen, setDetailsOpen] = useState(false);
   const cart = useCart();
   const patternsOk = patternsSelected(project, s);
   const parts = projectParts(project);
+
+  const standardVariants = project.variants.filter((f) => f.id === "wire");
+  const advancedVariants = project.variants.filter((f) => f.id !== "wire");
+
+  /** Toggle with course auto-selection: as soon as every pattern is selected, the free course joins the package (uncheckable). */
+  const toggle = (slot: string) =>
+    setS((prev) => {
+      const next = toggleSlot(prev, slot);
+      return !prev.course && patternsSelected(project, next) ? { ...next, course: true } : next;
+    });
+
+  /** Size group change re-applies the demo recommendations for the advanced detail fields. */
+  const pickSize = (part: 0 | 1, g: number) =>
+    setS((prev) => (part === 0 ? applyRecommended(project, { ...prev, size: g }, g) : applyRecommended(project, { ...prev, size2: g }, g)));
 
   const bom = activeBom(project, s.variants);
   const lines = useMemo(() => buildLines(project, s), [project, s]);
@@ -302,8 +318,9 @@ export function ProjectPage({ project }: { project: Project }) {
               <dt className="eyebrow">Schwierigkeit</dt>
               <dd className="mt-1 flex items-center gap-2">
                 <span className="flex gap-0.5">{[1, 2, 3].map((n) => <Heart key={n} className={cn("size-3.5", n <= project.difficulty ? "fill-primary text-primary" : "text-border")} />)}</span>
-                {DIFF[project.difficulty]}
+                {project.difficultyLabel ?? DIFF[project.difficulty]}
               </dd>
+              {project.difficultyNote && <dd className="mt-1 text-xs leading-relaxed text-muted-foreground">{project.difficultyNote}</dd>}
             </div>
             <div className="bg-card p-4">
               <dt className="eyebrow">Größen</dt>
@@ -368,7 +385,7 @@ export function ProjectPage({ project }: { project: Project }) {
                       </div>
                       <div className="mt-3 flex flex-wrap gap-2">
                         {project.sizeGroups.map((g) => (
-                          <Pill key={g} active={val === g} onClick={() => setS(i === 0 ? { ...s, size: g } : { ...s, size2: g })} className="min-w-14">{g}</Pill>
+                          <Pill key={g} active={val === g} onClick={() => pickSize(i === 0 ? 0 : 1, g)} className="min-w-14">{g}</Pill>
                         ))}
                       </div>
                     </div>
@@ -384,15 +401,15 @@ export function ProjectPage({ project }: { project: Project }) {
               </div>
               <div className="mt-3 flex flex-wrap gap-2">
                 {project.sizeGroups.map((g) => (
-                  <Pill key={g} active={s.size === g} onClick={() => setS({ ...s, size: g })} className="min-w-14">{g}</Pill>
+                  <Pill key={g} active={s.size === g} onClick={() => pickSize(0, g)} className="min-w-14">{g}</Pill>
                 ))}
               </div>
             </div>
             )}
 
-            {project.variants.length > 0 && (
+            {standardVariants.length > 0 && (
               <div className="grid gap-6">
-                {project.variants.filter((f) => !f.visibleWhen || s.variants[f.visibleWhen.field] === f.visibleWhen.value).map((f) => (
+                {standardVariants.filter((f) => !f.visibleWhen || s.variants[f.visibleWhen.field] === f.visibleWhen.value).map((f) => (
                   <div key={f.id}>
                     <FieldLabel label={f.label} info={FIELD_INFO[f.id]} />
                     <div className="flex flex-wrap gap-2">
@@ -402,6 +419,39 @@ export function ProjectPage({ project }: { project: Project }) {
                     </div>
                   </div>
                 ))}
+              </div>
+            )}
+
+            {advancedVariants.length > 0 && (
+              <div>
+                <button
+                  type="button"
+                  onClick={() => setDetailsOpen((v) => !v)}
+                  aria-expanded={detailsOpen}
+                  className="inline-flex items-center gap-1.5 text-sm font-medium text-muted-foreground underline-offset-4 transition hover:text-foreground hover:underline"
+                >
+                  Für Fortgeschrittene: Details anpassen
+                  <ChevronDown className={cn("size-3.5 transition-transform", detailsOpen && "rotate-180")} strokeWidth={1.5} />
+                </button>
+                {detailsOpen && (
+                  <div className="mt-4 grid gap-6 border-l border-border pl-4">
+                    {advancedVariants.filter((f) => !f.visibleWhen || s.variants[f.visibleWhen.field] === f.visibleWhen.value).map((f) => {
+                      const recId = f.recommendedBySize?.[s.size];
+                      const recLabel = recId ? f.options.find((o) => o.id === recId)?.label : undefined;
+                      return (
+                        <div key={f.id}>
+                          <FieldLabel label={f.label} info={FIELD_INFO[f.id]} />
+                          <div className="flex flex-wrap gap-2">
+                            {f.options.map((o) => (
+                              <Pill key={o.id} active={s.variants[f.id] === o.id} onClick={() => setS(setVariant(project, s, f.id, o.id))}>{o.label}</Pill>
+                            ))}
+                          </div>
+                          {recLabel && <p className="mt-1 text-xs text-muted-foreground">Empfohlen für Gruppe {s.size}: {recLabel}</p>}
+                        </div>
+                      );
+                    })}
+                  </div>
+                )}
               </div>
             )}
             <p className="text-sm text-muted-foreground">Demo-Auswahl: Die Materialartikel und Preise sind Beispiele; die genaue Zuordnung zu den gewählten Breiten und Bügelgrößen folgt.</p>
@@ -429,7 +479,7 @@ export function ProjectPage({ project }: { project: Project }) {
                       line={line}
                       s={s}
                       project={project}
-                      onToggle={() => setS(toggleSlot(s, line.slot))}
+                      onToggle={() => toggle(line.slot)}
                       onSwap={() => setSwapSlot(line.slot)}
                     />
                   ))}
@@ -445,7 +495,7 @@ export function ProjectPage({ project }: { project: Project }) {
               line={line}
               s={s}
               project={project}
-              onToggle={() => setS(toggleSlot(s, line.slot))}
+              onToggle={() => toggle(line.slot)}
               onSwap={() => setSwapSlot(line.slot)}
             />
           ))}
@@ -473,7 +523,7 @@ export function ProjectPage({ project }: { project: Project }) {
             <div className="min-w-0 flex-1">
               <p className="eyebrow">Gemeinsam nähen</p>
               <h2 id="project-course-title" className="mt-2 text-3xl sm:text-4xl">Der {COURSE[project.type].kurs} zum Modell {project.name}</h2>
-              <p className="mt-3 text-muted-foreground">Schritt für Schritt zu deinem selbst genähten {COURSE[project.type].ding} – pack dir den passenden Nähkurs kostenlos zum Schnittmuster ein.</p>
+              <p className="mt-3 text-muted-foreground">Schritt für Schritt zu deinem selbst genähten {COURSE[project.type].ding}. Ist das Schnittmuster ausgewählt, liegt der kostenlose Kurs automatisch im Paket (Häkchen gesetzt, abwählbar).</p>
               <label className={cn("mt-5 flex items-start gap-3 text-sm", patternsOk ? "cursor-pointer" : "text-muted-foreground")}>
                 <Checkbox
                   className="size-6 shrink-0 rounded-md"
@@ -650,7 +700,7 @@ export function ProjectPage({ project }: { project: Project }) {
                 <div><dt className="opacity-60">Größe</dt><dd>{sizeSummary(project, s)}</dd></div>
                 <div><dt className="opacity-60">Farbe</dt><dd>{s.color === "alle" ? `${colorLabel(project.defaultColor)} (Vorschlag)` : colorLabel(s.color)}</dd></div>
                 <div><dt className="opacity-60">Materialien</dt><dd>{materialLines.length} Artikel</dd></div>
-                {project.courseProductId && <div><dt className="opacity-60">Nähkurs</dt><dd>{s.course && s.slots["pattern"]?.checked ? "Kostenlos dabei" : "Nicht gewählt"}</dd></div>}
+                {project.courseProductId && <div><dt className="opacity-60">Nähkurs</dt><dd>{s.course && s.slots["pattern"]?.checked ? "inklusive (0 €)" : "Nicht gewählt"}</dd></div>}
                 <div className="col-span-2"><dt className="opacity-60">Zubehör</dt><dd>{[s.thread.checked && `Nähgarn ${colorLabel(threadColor)}`, s.needles && "Stretch-Nadeln"].filter(Boolean).join(", ") || "–"}</dd></div>
               </dl>
             </div>

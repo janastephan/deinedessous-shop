@@ -8,8 +8,10 @@ const rose = getProject("bh-rose");
 if (!rose) throw new Error("Rose project missing");
 
 describe("BH Rose configurator", () => {
-  it("preselects all 12 materials", () => {
-    expect(buildLines(rose, initialState(rose))).toHaveLength(12);
+  it("preselects all 12 materials (plus the free course)", () => {
+    const lines = buildLines(rose, initialState(rose));
+    expect(lines.filter((l) => l.productId !== "course-rose")).toHaveLength(12);
+    expect(lines.some((l) => l.productId === "course-rose")).toBe(true);
   });
 
   it("deselecting a material removes it and lowers the price", () => {
@@ -29,7 +31,7 @@ describe("BH Rose configurator", () => {
   it("adding a same-category product from the catalog replaces the slot", () => {
     const lines = buildLines(rose, addFromCatalog(rose, initialState(rose), "lycra-glanz"));
     expect(lines.some((l) => l.productId === "lycra-matt")).toBe(false);
-    expect(lines).toHaveLength(12);
+    expect(lines.filter((l) => l.productId !== "course-rose")).toHaveLength(12);
   });
 
   it("'ohne Bügel' removes wires and channeling", () => {
@@ -48,12 +50,13 @@ describe("free course", () => {
   const course = { key: "course-rose:-", productId: "course-rose", name: "Kurs", qty: 1, unit: "Zugang", unitPrice: 0 };
   const pattern = { key: "pat-rose:-", productId: "pat-rose", name: "Rose", qty: 1, unit: "Stück", unitPrice: 1490 };
 
-  it("optionally adds the Rose course for 0 euros without changing the total", () => {
+  it("lies in the package automatically for 0 euros once the pattern is selected, and can be removed", () => {
     const state = initialState(rose);
-    expect(buildLines(rose, state).some((line) => line.productId === "course-rose")).toBe(false);
-    const selected = buildLines(rose, { ...state, course: true });
-    expect(selected.find((line) => line.productId === "course-rose")).toMatchObject({ qty: 1, unitPrice: 0 });
-    expect(linesTotal(selected)).toBe(linesTotal(buildLines(rose, state)));
+    expect(state.course).toBe(true);
+    expect(buildLines(rose, state).find((line) => line.productId === "course-rose")).toMatchObject({ qty: 1, unitPrice: 0 });
+    const withoutCourse = buildLines(rose, { ...state, course: false });
+    expect(withoutCourse.some((line) => line.productId === "course-rose")).toBe(false);
+    expect(linesTotal(buildLines(rose, state))).toBe(linesTotal(withoutCourse));
   });
 
   it("does not add the selected course when its matching pattern is deselected", () => {

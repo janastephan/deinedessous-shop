@@ -35,5 +35,10 @@ describe("App routing", () => {
     for (const slug of ["bh", "hoeschen", "body", "bikini", "badeanzug", "set"]) {
       expect(router.matchRoutes(`/naeh-guide/${slug}`).at(-1)?.routeId).toBe("/naeh-guide/$slug");
     }
+
+    // The new material category pages all share one dynamic route.
+    for (const group of ["schnittmuster", "spitze-stoffe", "gummis-baender", "verschluesse", "buegel-passbuegelsets", "werkzeug-zubehoer"]) {
+      expect(router.matchRoutes(`/materialien/${group}`).at(-1)?.routeId).toBe("/materialien/$group");
+    }
   });
 });
