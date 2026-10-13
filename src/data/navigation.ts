@@ -26,7 +26,9 @@ export const NAV: MenuEntry[] = [
   { label: "Materialien", to: "/materialien", children: [
     { label: "Specials", to: "/kategorie/$cat", cat: "specials" },
     { label: "Alle Materialien", to: "/materialien" },
-    ...MATERIAL_GROUPS.map((group): MenuEntry => ({ label: group.label, to: "/materialien/$group", group: group.slug })),
+    ...MATERIAL_GROUPS.map((group): MenuEntry => ({ label: group.label, to: "/materialien/$group", group: group.slug,
+      ...(group.subgroups ? { children: group.subgroups.map((child): MenuEntry => ({ label: child.label, to: "/materialien/$group", group: child.slug })) } : {}),
+    })),
     { label: "Gutscheine", to: "/gutscheine" },
   ] },
   { label: "Wissenswelt", to: "/wissenswelt", children: WISSEN_MENU },

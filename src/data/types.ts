@@ -20,7 +20,7 @@ export type ColorId =
 export type CategoryId =
   | "schnittmuster" | "spitze" | "lycra" | "powernet" | "charmeuse" | "cupfutter" | "klebecharmeuse" | "laminat"
   | "unterbrustgummi" | "velourgummi" | "traegergummi" | "waeschegummi" | "falzgummi"
-  | "verschluesse" | "ringe-schieber" | "buegel" | "buegelband" | "zubehoer" | "kurs";
+  | "verschluesse" | "ringe-schieber" | "schleifen" | "roeschen" | "charms" | "buegel" | "buegelband" | "zubehoer" | "kurs";
 
 export type StockStatus = "in_stock" | "low" | "out";
 

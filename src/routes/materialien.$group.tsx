@@ -11,10 +11,10 @@ import { RotateCcw } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { filterMaterials, matchingMaterialColor } from "@/lib/material-filters";
 
-const GROUPS = MATERIAL_GROUPS;
-
 export const Route = createFileRoute("/materialien/$group")({
-  validateSearch: (search: Record<string, unknown>): { project?: string; level?: string; color?: string; code?: string } => ({
+  validateSearch: (search: Record<string, unknown>): { project?: string; level?: string; color?: string; code?: string; rows?: number; category?: string } => ({
+    ...([1, 2, 3, 4, 5].includes(Number(search["rows"])) ? { rows: Number(search["rows"]) } : {}),
+    ...(typeof search["category"] === "string" ? { category: search["category"] } : {}),
     ...(typeof search["project"] === "string" ? { project: search["project"] } : {}),
     ...(typeof search["level"] === "string" || typeof search["level"] === "number" ? { level: String(search["level"]) } : {}),
     ...(typeof search["color"] === "string" ? { color: search["color"] } : {}),
@@ -53,7 +53,7 @@ function GroupNotFound() {
 
 function MaterialGroupPage() {
   const { group } = Route.useParams();
-  const { project, level, color, code } = Route.useSearch();
+  const { project, level, color, code, rows, category } = Route.useSearch();
   const navigate = Route.useNavigate();
   const isPatterns = group === "schnittmuster";
   const hasColorFilters = ["spitze-stoffe", "verschluesse", "gummis-baender"].includes(group);
@@ -65,8 +65,9 @@ function MaterialGroupPage() {
   const groupItems = PRODUCTS.filter((p) =>
     (g.categories.includes(p.category) || g.extraProducts?.includes(p.id)) && !g.excludeProducts?.includes(p.id),
   );
-  const items = isPatterns ? filterPatterns(groupItems, PROJECTS, activeProject, activeLevel)
-    : hasColorFilters ? filterMaterials(groupItems, activeColor, code) : groupItems;
+  const categoryItems = category && g.categories.some((c) => c === category) ? groupItems.filter((p) => p.category === category) : groupItems;
+  const items = isPatterns ? filterPatterns(categoryItems, PROJECTS, activeProject, activeLevel)
+    : hasColorFilters ? filterMaterials(categoryItems, activeColor, code, group === "verschluesse" ? rows : undefined) : categoryItems;
   const hasCodes = groupItems.some((product) => Object.values(product.colorCodes ?? {}).some(Boolean));
   return (
     <section className="mx-auto max-w-7xl px-4 py-12 lg:px-8">
@@ -92,8 +93,8 @@ function MaterialGroupPage() {
         <Button variant="ghost" size="icon" aria-label="Filter zurücksetzen" title="Filter zurücksetzen" disabled={!activeProject && !activeLevel} onClick={() => navigate({ search: { project: "", level: "" }, resetScroll: false })}><RotateCcw /></Button>
         <p className="self-center text-sm text-muted-foreground" aria-live="polite">{items.length} Schnittmuster</p>
       </div> : <div className="mt-6 flex flex-wrap gap-2">
-        {CATEGORIES.filter((c) => items.some((p) => p.category === c.id)).map((c) => (
-          <Link key={c.id} to="/materialien" className="rounded-full border border-border bg-card px-4 py-2 text-sm hover:border-primary/40 hover:text-primary">{c.label}</Link>
+        {CATEGORIES.filter((c) => g.categories.includes(c.id)).map((c) => (
+          <Button key={c.id} variant={category === c.id ? "default" : "outline"} className="rounded-full" onClick={() => navigate({ search: (prev) => ({ ...prev, category: category === c.id ? "" : c.id }), resetScroll: false })}>{c.label}</Button>
         ))}
       </div>}
       {hasColorFilters && <div className="mt-8 border-y border-border py-5">
@@ -109,7 +110,14 @@ function MaterialGroupPage() {
             <label htmlFor="material-code" className="mb-2 block text-sm font-medium">Nach Farbcode</label>
             <Input id="material-code" placeholder="Farbcode eingeben" value={code ?? ""} maxLength={80} onChange={(event) => navigate({ search: (prev) => ({ ...prev, code: event.target.value }), resetScroll: false, replace: true })} />
           </div>
-          <Button variant="ghost" size="icon" aria-label="Filter zurücksetzen" title="Filter zurücksetzen" disabled={!activeColor && !code} onClick={() => navigate({ search: (prev) => ({ ...prev, color: "", code: "" }), resetScroll: false })}><RotateCcw /></Button>
+          {group === "verschluesse" && <div className="w-full sm:w-52">
+            <p id="material-rows-label" className="mb-2 text-sm font-medium">Nach Reihen</p>
+            <Select value={rows ? String(rows) : "all"} onValueChange={(value) => navigate({ search: (prev) => { const { rows: oldRows, ...rest } = prev; return value === "all" ? rest : { ...rest, rows: Number(value) }; }, resetScroll: false })}>
+              <SelectTrigger aria-labelledby="material-rows-label"><SelectValue /></SelectTrigger>
+              <SelectContent><SelectItem value="all">Alle Reihen</SelectItem>{[1, 2, 3, 4, 5].map((n) => <SelectItem key={n} value={String(n)}>{n}-reihig</SelectItem>)}</SelectContent>
+            </Select>
+          </div>}
+          <Button variant="ghost" size="icon" aria-label="Filter zurücksetzen" title="Filter zurücksetzen" disabled={!activeColor && !code && !rows && !category} onClick={() => navigate({ search: {}, resetScroll: false })}><RotateCcw /></Button>
           <p className="self-center text-sm text-muted-foreground" aria-live="polite">{items.length} Materialien</p>
         </div>
         {!hasCodes && <p className="mt-3 text-xs text-muted-foreground">Hersteller-Farbcodes sind noch nicht hinterlegt.</p>}
