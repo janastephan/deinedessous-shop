@@ -31,6 +31,8 @@ import { Route as VersandRouteImport } from './routes/versand'
 import { Route as WiderrufRouteImport } from './routes/widerruf'
 import { Route as WissensweltRouteImport } from './routes/wissenswelt'
 import { Route as KategorieCatRouteImport } from './routes/kategorie.$cat'
+import { Route as MaterialienIndexRouteImport } from './routes/materialien.index'
+import { Route as MaterialienGroupRouteImport } from './routes/materialien.$group'
 import { Route as NaehGuideIndexRouteImport } from './routes/naeh-guide.index'
 import { Route as NaehGuideSlugRouteImport } from './routes/naeh-guide.$slug'
 import { Route as ProjekteIndexRouteImport } from './routes/projekte.index'
@@ -148,6 +150,16 @@ const KategorieCatRoute = KategorieCatRouteImport.update({
   path: '/kategorie/$cat',
   getParentRoute: () => rootRouteImport,
 } as any)
+const MaterialienIndexRoute = MaterialienIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => MaterialienRoute,
+} as any)
+const MaterialienGroupRoute = MaterialienGroupRouteImport.update({
+  id: '/$group',
+  path: '/$group',
+  getParentRoute: () => MaterialienRoute,
+} as any)
 const NaehGuideIndexRoute = NaehGuideIndexRouteImport.update({
   id: '/naeh-guide/',
   path: '/naeh-guide/',
@@ -192,7 +204,7 @@ export interface FileRoutesByFullPath {
   '/jobs': typeof JobsRoute
   '/kasse': typeof KasseRoute
   '/mass-nehmen': typeof MassNehmenRoute
-  '/materialien': typeof MaterialienRoute
+  '/materialien': typeof MaterialienRouteWithChildren
   '/mein-club': typeof MeinClubRoute
   '/naehbuddy': typeof NaehbuddyRoute
   '/projektkurse': typeof ProjektkurseRoute
@@ -202,10 +214,12 @@ export interface FileRoutesByFullPath {
   '/widerruf': typeof WiderrufRoute
   '/wissenswelt': typeof WissensweltRoute
   '/kategorie/$cat': typeof KategorieCatRoute
+  '/materialien/$group': typeof MaterialienGroupRoute
   '/naeh-guide/$slug': typeof NaehGuideSlugRoute
   '/projekte/$slug': typeof ProjekteSlugRoute
   '/specials/$slug': typeof SpecialsSlugRoute
   '/wissen/$slug': typeof WissenSlugRoute
+  '/materialien/': typeof MaterialienIndexRoute
   '/naeh-guide/': typeof NaehGuideIndexRoute
   '/projekte/': typeof ProjekteIndexRoute
 }
@@ -222,7 +236,6 @@ export interface FileRoutesByTo {
   '/jobs': typeof JobsRoute
   '/kasse': typeof KasseRoute
   '/mass-nehmen': typeof MassNehmenRoute
-  '/materialien': typeof MaterialienRoute
   '/mein-club': typeof MeinClubRoute
   '/naehbuddy': typeof NaehbuddyRoute
   '/projektkurse': typeof ProjektkurseRoute
@@ -232,10 +245,12 @@ export interface FileRoutesByTo {
   '/widerruf': typeof WiderrufRoute
   '/wissenswelt': typeof WissensweltRoute
   '/kategorie/$cat': typeof KategorieCatRoute
+  '/materialien/$group': typeof MaterialienGroupRoute
   '/naeh-guide/$slug': typeof NaehGuideSlugRoute
   '/projekte/$slug': typeof ProjekteSlugRoute
   '/specials/$slug': typeof SpecialsSlugRoute
   '/wissen/$slug': typeof WissenSlugRoute
+  '/materialien': typeof MaterialienIndexRoute
   '/naeh-guide': typeof NaehGuideIndexRoute
   '/projekte': typeof ProjekteIndexRoute
 }
@@ -253,7 +268,7 @@ export interface FileRoutesById {
   '/jobs': typeof JobsRoute
   '/kasse': typeof KasseRoute
   '/mass-nehmen': typeof MassNehmenRoute
-  '/materialien': typeof MaterialienRoute
+  '/materialien': typeof MaterialienRouteWithChildren
   '/mein-club': typeof MeinClubRoute
   '/naehbuddy': typeof NaehbuddyRoute
   '/projektkurse': typeof ProjektkurseRoute
@@ -263,10 +278,12 @@ export interface FileRoutesById {
   '/widerruf': typeof WiderrufRoute
   '/wissenswelt': typeof WissensweltRoute
   '/kategorie/$cat': typeof KategorieCatRoute
+  '/materialien/$group': typeof MaterialienGroupRoute
   '/naeh-guide/$slug': typeof NaehGuideSlugRoute
   '/projekte/$slug': typeof ProjekteSlugRoute
   '/specials/$slug': typeof SpecialsSlugRoute
   '/wissen/$slug': typeof WissenSlugRoute
+  '/materialien/': typeof MaterialienIndexRoute
   '/naeh-guide/': typeof NaehGuideIndexRoute
   '/projekte/': typeof ProjekteIndexRoute
 }
@@ -295,10 +312,12 @@ export interface FileRouteTypes {
     | '/widerruf'
     | '/wissenswelt'
     | '/kategorie/$cat'
+    | '/materialien/$group'
     | '/naeh-guide/$slug'
     | '/projekte/$slug'
     | '/specials/$slug'
     | '/wissen/$slug'
+    | '/materialien/'
     | '/naeh-guide/'
     | '/projekte/'
   fileRoutesByTo: FileRoutesByTo
@@ -315,7 +334,6 @@ export interface FileRouteTypes {
     | '/jobs'
     | '/kasse'
     | '/mass-nehmen'
-    | '/materialien'
     | '/mein-club'
     | '/naehbuddy'
     | '/projektkurse'
@@ -325,10 +343,12 @@ export interface FileRouteTypes {
     | '/widerruf'
     | '/wissenswelt'
     | '/kategorie/$cat'
+    | '/materialien/$group'
     | '/naeh-guide/$slug'
     | '/projekte/$slug'
     | '/specials/$slug'
     | '/wissen/$slug'
+    | '/materialien'
     | '/naeh-guide'
     | '/projekte'
   id:
@@ -355,10 +375,12 @@ export interface FileRouteTypes {
     | '/widerruf'
     | '/wissenswelt'
     | '/kategorie/$cat'
+    | '/materialien/$group'
     | '/naeh-guide/$slug'
     | '/projekte/$slug'
     | '/specials/$slug'
     | '/wissen/$slug'
+    | '/materialien/'
     | '/naeh-guide/'
     | '/projekte/'
   fileRoutesById: FileRoutesById
@@ -376,7 +398,7 @@ export interface RootRouteChildren {
   JobsRoute: typeof JobsRoute
   KasseRoute: typeof KasseRoute
   MassNehmenRoute: typeof MassNehmenRoute
-  MaterialienRoute: typeof MaterialienRoute
+  MaterialienRoute: typeof MaterialienRouteWithChildren
   MeinClubRoute: typeof MeinClubRoute
   NaehbuddyRoute: typeof NaehbuddyRoute
   ProjektkurseRoute: typeof ProjektkurseRoute
@@ -550,6 +572,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof KategorieCatRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/materialien/': {
+      id: '/materialien/'
+      path: '/'
+      fullPath: '/materialien/'
+      preLoaderRoute: typeof MaterialienIndexRouteImport
+      parentRoute: typeof MaterialienRoute
+    }
+    '/materialien/$group': {
+      id: '/materialien/$group'
+      path: '/$group'
+      fullPath: '/materialien/$group'
+      preLoaderRoute: typeof MaterialienGroupRouteImport
+      parentRoute: typeof MaterialienRoute
+    }
     '/naeh-guide/': {
       id: '/naeh-guide/'
       path: '/naeh-guide'
@@ -595,6 +631,20 @@ declare module '@tanstack/react-router' {
   }
 }
 
+interface MaterialienRouteChildren {
+  MaterialienGroupRoute: typeof MaterialienGroupRoute
+  MaterialienIndexRoute: typeof MaterialienIndexRoute
+}
+
+const MaterialienRouteChildren: MaterialienRouteChildren = {
+  MaterialienGroupRoute: MaterialienGroupRoute,
+  MaterialienIndexRoute: MaterialienIndexRoute,
+}
+
+const MaterialienRouteWithChildren = MaterialienRoute._addFileChildren(
+  MaterialienRouteChildren,
+)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AbbestellenRoute: AbbestellenRoute,
@@ -608,7 +658,7 @@ const rootRouteChildren: RootRouteChildren = {
   JobsRoute: JobsRoute,
   KasseRoute: KasseRoute,
   MassNehmenRoute: MassNehmenRoute,
-  MaterialienRoute: MaterialienRoute,
+  MaterialienRoute: MaterialienRouteWithChildren,
   MeinClubRoute: MeinClubRoute,
   NaehbuddyRoute: NaehbuddyRoute,
   ProjektkurseRoute: ProjektkurseRoute,

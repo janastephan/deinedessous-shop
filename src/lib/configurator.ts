@@ -91,19 +91,36 @@ export function sizeSummary(project: Project, s: ConfigState): string {
 
 export function initialState(project: Project): ConfigState {
   const variants = defaultVariants(project);
+  const size = project.sizeGroups[Math.floor(project.sizeGroups.length / 2)] ?? 1;
+  // Demo: advanced detail fields start with the recommendation for the chosen size group.
+  for (const f of project.variants) {
+    const rec = f.recommendedBySize?.[size];
+    if (rec) variants[f.id] = rec;
+  }
   return {
     color: project.defaultColor,
-    size: project.sizeGroups[Math.floor(project.sizeGroups.length / 2)] ?? 1,
-    size2: project.sizeGroups[Math.floor(project.sizeGroups.length / 2)] ?? 1,
+    size,
+    size2: size,
     variants,
     slots: slotsFor(project, variants),
     extras: [],
     thread: { checked: false },
     needles: false,
-    course: false,
+    // Der kostenlose Kurs liegt automatisch im Paket, sobald das Schnittmuster gewählt ist (abwählbar).
+    course: true,
     measureKit: false,
     fitWires: false,
   };
+}
+
+/** Demo: re-apply the recommendations of an advanced detail field after a size change. */
+export function applyRecommended(project: Project, s: ConfigState, size: number): ConfigState {
+  const variants = { ...s.variants };
+  for (const f of project.variants) {
+    const rec = f.recommendedBySize?.[size];
+    if (rec) variants[f.id] = rec;
+  }
+  return { ...s, variants, slots: slotsFor(project, variants, s) };
 }
 
 export function slotsFor(project: Project, variants: Record<string, string>, prev?: ConfigState) {

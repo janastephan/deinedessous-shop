@@ -100,7 +100,7 @@ function SewAWeek() {
 
             <div className="mt-8 flex flex-wrap items-center gap-4">
               <a href="#anmeldung" className={btnPrimary}>
-                Jetzt kostenlos anmelden ❤️
+                Kostenlos auf die Warteliste
               </a>
               {projectSlug ? (
                 <Link to="/projekte/$slug" params={{ slug: projectSlug }} className={btnSecondary}>
@@ -158,7 +158,7 @@ function SewAWeek() {
           </p>
           <div className="mt-8">
             <a href="#anmeldung" className={btnPrimary}>
-              Ich will meinen BH selbst nähen
+              Kostenlos auf die Warteliste
             </a>
           </div>
         </div>
@@ -378,8 +378,8 @@ function SewAWeek() {
             </ul>
             <p className="mt-5 border-t border-border pt-4 text-xs leading-relaxed text-muted-foreground">
               Der passende Onlinekurs zu einem Schnittmuster wird kostenlos angeboten. Der Kurs zu Rose ist
-              fertig und liegt automatisch im Warenkorb, sobald das Schnittmuster Rose dabei ist. Die Kurse zu
-              den anderen Schnitten produzieren wir gerade.
+              fertig und liegt automatisch im Paket, sobald das Schnittmuster Rose dabei ist – Häkchen gesetzt
+              und abwählbar. Die Kurse zu den anderen Schnitten produzieren wir gerade.
             </p>
           </div>
         </div>
@@ -545,7 +545,7 @@ function SewAWeek() {
                   onChange={(e) => setNewsletter(e.target.checked)}
                   className="mt-1 h-4 w-4 shrink-0 accent-primary"
                 />
-                Ja, ich möchte auch den BRAletter mit Nähtipps, Passformwissen und Neuigkeiten von Deine
+                Ja, ich möchte auch den BRA LETTER mit Nähtipps, Passformwissen und Neuigkeiten von Deine
                 Dessous erhalten.
               </label>
               <button type="submit" className={btnPrimary + " w-full"}>
@@ -569,7 +569,7 @@ function SewAWeek() {
       {/* Sticky CTA für Mobilgeräte */}
       <div className="fixed inset-x-0 bottom-0 z-40 border-t border-border bg-card/95 p-3 backdrop-blur md:hidden">
         <a href="#anmeldung" className={btnPrimary + " w-full"}>
-          Kostenlos zur SEW A WEEK anmelden ❤️
+          Kostenlos auf die Warteliste
         </a>
       </div>
     </div>

@@ -63,6 +63,8 @@ export interface VariantField {
   label: string;
   visibleWhen?: { field: string; value: string };
   options: VariantOption[];
+  /** Demo: recommended option per size group — preselected and labelled "Empfohlen für Gruppe X". */
+  recommendedBySize?: Record<number, string>;
 }
 
 /** One line of a project's bill of materials (Stückliste). */
@@ -94,6 +96,10 @@ export interface Project {
   description: string;
   cutDescription: string;
   difficulty: 1 | 2 | 3;
+  /** Optional finer label for the difficulty on the project page (demo: BH Rose). */
+  difficultyLabel?: string;
+  /** Short note shown under the difficulty on the project page. */
+  difficultyNote?: string;
   sizeGroups: number[];
   sizeLabels: Record<number, string>;
   colors: ColorId[];
