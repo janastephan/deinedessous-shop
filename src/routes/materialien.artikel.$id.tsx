@@ -183,7 +183,23 @@ function ProductPage() {
             </Button>
           </div>
 
-          {thread && product.id !== thread.id && (
+          {patternProject ? (
+            <div className="mt-6 rounded-lg border border-primary/40 bg-primary/5 p-4 text-sm">
+              <label className="flex items-start gap-3">
+                <Checkbox checked={withPatternProject} onCheckedChange={(v) => setWithPatternProject(v === true)} className="mt-0.5" />
+                <span>
+                  z. B.: <span className="font-medium">{patternProject.title}</span>
+                  <Link to="/projekte" className="block text-primary underline-offset-4 hover:underline">In der Projektwelt entdecken</Link>
+                  {withPatternProject && (
+                    <span className="block text-muted-foreground">Vorgemerkt – das Projekt findest du in der Projektwelt.</span>
+                  )}
+                </span>
+              </label>
+              <Link to="/projekte/$slug" params={{ slug: patternProject.slug }} className="mt-3 inline-block text-primary underline-offset-4 hover:underline">
+                {assembleLabel(patternProject.type)}
+              </Link>
+            </div>
+          ) : thread && product.id !== thread.id && (
             <label className="mt-6 flex items-start gap-3 rounded-lg border border-primary/40 bg-primary/5 p-4 text-sm">
               <Checkbox checked={withThread} onCheckedChange={(v) => setWithThread(v === true)} className="mt-0.5" />
               <span>
