@@ -64,7 +64,7 @@ function CommunityPage() {
         </div>
       </section>
 
-      <section className="mx-auto max-w-5xl px-4 py-16 lg:px-8">
+      <section id="erfolgsstories" className="scroll-mt-24 mx-auto max-w-5xl px-4 py-16 lg:px-8">
         <p className="eyebrow">Stimmen</p>
         <h2 className="mt-2 text-4xl">Das sagen unsere Kundinnen</h2>
         <div className="mt-8 grid gap-4 sm:grid-cols-3">
@@ -79,7 +79,7 @@ function CommunityPage() {
         <p className="mt-4 text-xs text-muted-foreground"><Todo>Platzhalter-Bewertungen – vor Livegang durch echte Kundinnenstimmen ersetzen</Todo></p>
       </section>
 
-      <section className="bg-card py-16">
+      <section id="social" className="scroll-mt-24 bg-card py-16">
         <div className="mx-auto max-w-5xl px-4 lg:px-8">
           <h2 className="text-4xl">Hier findest du uns im Netz</h2>
           <div className="mt-8 flex flex-wrap gap-3">
@@ -147,7 +147,7 @@ function CommunityPage() {
         </div>
       </section>
 
-      <section className="mx-auto max-w-5xl px-4 pb-20 lg:px-8">
+      <section id="faq" className="scroll-mt-24 mx-auto max-w-5xl px-4 pb-20 lg:px-8">
         <p className="eyebrow">FAQ</p>
         <h2 className="mt-2 text-4xl">Häufige Fragen</h2>
         <Accordion type="single" collapsible className="mt-6">
