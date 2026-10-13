@@ -1,4 +1,5 @@
 # Requested changes
+- [ ] Materialien: Verzierung vor Bügel & Passbügelsets mit Schleifen, Röschen und Charms ergänzen und prüfen.
 - [ ] Verschlüsse: kombinierbarer Reihenfilter 1–5 ergänzen und prüfen.
 - [ ] Spitze & Stoffe: Klebecharmeuse, Laminat und Körbchenfutter als Kategorien ergänzen, keine erfundenen Artikel.
 - [ ] Alle Materialien: Filter nach Projekt, Schwierigkeit, Farbe, Farbcode und Erfahrung (gleiche vier Level) ergänzen und prüfen.
