@@ -115,3 +115,4 @@
 - Alle Bilder sind KI-Beispielbilder und entsprechend beschriftet.
 - BRA LETTER: Anmeldung ist nur Demo (kein Versand angebunden); Newsletter-Service folgt.
 - Legal-/Kontodaten: weiterhin Todo (siehe "Waiting on Jana" oben).
+- [x] Produktseiten für Einzelmaterialien (/materialien/artikel/$id): Bild/Platzhalter, Video-Slot, Name, Preis, Farbwahl, Farbcodes, Produkttext, Details, Mengenwahl + Warenkorb; Karten in beiden Materiallisten verlinkt.
