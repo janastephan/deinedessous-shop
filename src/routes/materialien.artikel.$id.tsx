@@ -40,6 +40,10 @@ export const Route = createFileRoute("/materialien/artikel/$id")({
   component: ProductPage,
 });
 
+function formatReviewDate(iso: string) {
+  return new Date(iso).toLocaleDateString("de-DE", { day: "numeric", month: "long", year: "numeric" });
+}
+
 function ProductNotFound() {
   return (
     <section className="mx-auto max-w-xl px-4 py-24 text-center lg:px-8">
