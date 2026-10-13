@@ -1,5 +1,5 @@
 import { expect, it } from "vitest";
-import { MATERIAL_GROUPS, getMaterialGroup } from "@/data/material-groups";
+import { COLOR_FILTER_GROUPS, MATERIAL_GROUPS, getMaterialGroup } from "@/data/material-groups";
 import { NAV } from "@/data/navigation";
 
 it("places decoration immediately before wires", () => {
