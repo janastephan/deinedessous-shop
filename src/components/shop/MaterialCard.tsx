@@ -4,6 +4,7 @@ import { ShoppingBag } from "lucide-react";
 import type { ColorId, Product } from "@/data/types";
 import { CATEGORIES, colorLabel } from "@/data/catalog";
 import { formatPrice } from "@/lib/configurator";
+import { salesLengths, salesUnits } from "@/lib/material-units";
 import { useCart } from "@/lib/cart";
 import { Button } from "@/components/ui/button";
 import { ProductThumb, StockBadge, Swatch } from "@/components/shop/ProductThumb";
@@ -12,13 +13,14 @@ import { ProductThumb, StockBadge, Swatch } from "@/components/shop/ProductThumb
 export function MaterialCard({ product, thumbColor, showCategory }: { product: Product; thumbColor?: ColorId | undefined; showCategory?: boolean }) {
   const { addLines, setOpen } = useCart();
   const color = product.colors[0];
+  const lengths = salesLengths(product);
   const buy = () => {
     addLines([{
       key: `${product.id}:${color ?? "-"}`,
       productId: product.id,
       name: product.name,
       color,
-      qty: 1,
+      qty: lengths ? salesUnits(lengths[0], product.unit) : 1,
       unit: product.unit,
       unitPrice: product.price,
     }]);
