@@ -22,9 +22,9 @@ export function filterPatterns(products: Product[], projects: Project[], type?: 
 }
 
 /** Courses live on the projects: the Nählevel filter matches the project difficulty (empty result is honest, never invented). */
-export function filterCourseProjects(projects: Project[], type?: string, level?: string) {
+export function filterCourseProjects(projects: Project[], type?: string, level?: number) {
   const validType = PATTERN_PROJECT_TYPES.some((option) => option.value === type) ? type : undefined;
-  const validLevel = PATTERN_LEVELS.some((option) => option.value === level) ? Number(level) : undefined;
+  const validLevel = PATTERN_LEVELS.some((option) => Number(option.value) === level) ? level : undefined;
   return projects.filter((project) => (!validType || project.type === validType)
     && (!validLevel || project.difficulty === validLevel));
 }
