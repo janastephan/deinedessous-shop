@@ -6,8 +6,7 @@ const byId = (id: string) => PRODUCTS.find((p) => p.id === id)!;
 
 it("Bänder & Gummis have only the fixed elastic lengths", () => {
   expect(salesLengths(byId("ubg-18"))).toEqual([0.6, 1.2, 2.8, 5]);
-  expect(salesLengths(byId("buegelband")).length).toBe(4);
-  expect(salesLengths(byId("buegelband"))).toEqual(ELASTIC_LENGTHS);
+  expect(salesLengths(byId("chan-10"))).toEqual(ELASTIC_LENGTHS);
 });
 
 it("Stoffe have only the fixed fabric lengths", () => {
