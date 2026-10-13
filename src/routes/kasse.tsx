@@ -125,8 +125,8 @@ function CheckoutPage() {
                   const p = getProduct(l.productId);
                   const lengths = salesLengths(p);
                   const meters = lengths ? metersFor(l.qty, l.unit) : undefined;
-                  const prevLen = meters !== undefined ? stepLength(meters, lengths, -1) : undefined;
-                  const nextLen = meters !== undefined ? stepLength(meters, lengths, 1) : undefined;
+                  const prevLen = meters !== undefined ? stepLength(meters, lengths!, -1) : undefined;
+                  const nextLen = meters !== undefined ? stepLength(meters, lengths!, 1) : undefined;
                   return (
                     <li key={l.key} className="flex gap-3 py-3">
                       <ProductThumb product={p} color={l.color} className="size-14 shrink-0 rounded-md" />
