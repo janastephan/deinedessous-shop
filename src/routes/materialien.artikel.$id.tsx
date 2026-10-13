@@ -1,15 +1,20 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { useState } from "react";
-import { CATEGORIES, COLORS, PRODUCTS, colorLabel } from "@/data/catalog";
+import { CATEGORIES, PRODUCTS, colorLabel, getProduct } from "@/data/catalog";
 import { MATERIAL_GROUPS } from "@/data/material-groups";
-import { formatPrice } from "@/lib/configurator";
+import { PROJECTS } from "@/data/projects";
+import { THREAD_ID, formatPrice } from "@/lib/configurator";
 import { formatMeter, salesLengths, salesUnits } from "@/lib/material-units";
+import { missingLines, projectUsingProduct, relatedProducts } from "@/lib/product-extras";
 import { ProductThumb, StockBadge, Swatch } from "@/components/shop/ProductThumb";
+import { MaterialCard } from "@/components/shop/MaterialCard";
+import { Todo } from "@/components/shop/LegalPage";
 import { Button } from "@/components/ui/button";
+import { Checkbox } from "@/components/ui/checkbox";
 import { useCart } from "@/lib/cart";
 import { toast } from "sonner";
 import { Minus, Plus, ShoppingBag } from "lucide-react";
-import type { ColorId } from "@/data/types";
+import type { CartLine, ColorId } from "@/data/types";
 
 export const Route = createFileRoute("/materialien/artikel/$id")({
   loader: ({ params }) => {
@@ -51,6 +56,9 @@ function ProductPage() {
   const lengths = product ? salesLengths(product) : undefined;
   const [qty, setQty] = useState(1);
   const [len, setLen] = useState<number | undefined>(lengths?.[0]);
+  const [withThread, setWithThread] = useState(false);
+  const [withClub, setWithClub] = useState(false);
+  const [have, setHave] = useState<Record<string, boolean>>({});
   if (!product) return <ProductNotFound />;
 
   const group = MATERIAL_GROUPS.find(
@@ -64,8 +72,13 @@ function ProductPage() {
     ["Pflege", product.care],
   ];
 
+  const thread = getProduct(THREAD_ID);
+  const bhProject = projectUsingProduct(PROJECTS, product.id);
+  const missing = bhProject ? missingLines(bhProject, product.id) : undefined;
+  const related = relatedProducts(PRODUCTS, product, group?.categories ?? [product.category]);
+
   const addToCart = () => {
-    addLines([{
+    const lines: CartLine[] = [{
       key: `${product.id}:${color ?? "-"}`,
       productId: product.id,
       name: product.name,
@@ -73,8 +86,14 @@ function ProductPage() {
       qty: lengths && len ? salesUnits(len, product.unit) : qty,
       unit: product.unit,
       unitPrice: product.price,
-    }]);
+    }];
+    if (withThread && thread && thread.id !== product.id) {
+      const tc = color && thread.colors.includes(color) ? color : thread.colors[0];
+      lines.push({ key: `${thread.id}:${tc ?? "-"}`, productId: thread.id, name: thread.name, color: tc, qty: 1, unit: thread.unit, unitPrice: thread.price });
+    }
+    addLines(lines);
     toast.success(`${product.name} liegt im Warenkorb.`);
+    if (withClub) toast.info("Club-Test vorgemerkt – die Testbedingungen folgen.");
     setOpen(true);
   };
 
@@ -162,6 +181,23 @@ function ProductPage() {
             </Button>
           </div>
 
+          {thread && product.id !== thread.id && (
+            <label className="mt-6 flex items-start gap-3 rounded-lg border border-primary/40 bg-primary/5 p-4 text-sm">
+              <Checkbox checked={withThread} onCheckedChange={(v) => setWithThread(v === true)} className="mt-0.5" />
+              <span>
+                <span className="font-medium">Nicht vergessen:</span> passendes Nähgarn dazu packen
+                <span className="block text-muted-foreground">{thread.name} · {formatPrice(thread.price)}{color ? ` · ${colorLabel(color)}` : ""}</span>
+              </span>
+            </label>
+          )}
+          <label className="mt-3 flex items-start gap-3 rounded-lg border border-border p-4 text-sm">
+            <Checkbox checked={withClub} onCheckedChange={(v) => setWithClub(v === true)} className="mt-0.5" />
+            <span>
+              <span className="font-medium">BRA SEWING CLUB</span> einen Monat testen für <Todo>Preis folgt</Todo>
+              <Link to="/abo" className="block text-primary underline-offset-4 hover:underline">Mehr zum Club</Link>
+            </span>
+          </label>
+
           {facts.some(([, v]) => v) ? (
             <dl className="mt-10 divide-y divide-border border-y border-border">
               {facts.filter(([, v]) => v).map(([label, value]) => (
@@ -175,6 +211,43 @@ function ProductPage() {
             <p className="mt-10 border-t border-border pt-4 text-sm text-muted-foreground">Weitere Produktdetails folgen.</p>
           )}
         </div>
+      </div>
+
+      {missing && bhProject && (
+        <div className="mt-16 rounded-lg border border-border p-6">
+          <h2 className="text-2xl">Für einen BH fehlen dir noch diese {missing.missing.length}/{missing.total} Materialien</h2>
+          <p className="mt-1 text-sm text-muted-foreground">Am Beispiel {bhProject.title} – hak ab, was du schon hast.</p>
+          <ul className="mt-4 space-y-2">
+            {missing.missing.map((l) => {
+              const p = getProduct(l.defaultProductId);
+              return (
+                <li key={l.slot}>
+                  <label className="flex items-center gap-3 text-sm">
+                    <Checkbox checked={!!have[l.slot]} onCheckedChange={(v) => setHave((h) => ({ ...h, [l.slot]: v === true }))} />
+                    <span className={have[l.slot] ? "text-muted-foreground line-through" : ""}>{l.label}{p ? ` – ${p.name}` : ""}</span>
+                  </label>
+                </li>
+              );
+            })}
+          </ul>
+          <Button asChild variant="secondary" className="mt-4 rounded-full">
+            <Link to="/projekte/$slug" params={{ slug: bhProject.slug }}>Komplettes Projekt zusammenstellen</Link>
+          </Button>
+        </div>
+      )}
+
+      {related.length > 0 && (
+        <div className="mt-16">
+          <h2 className="text-3xl">Zu deinem Produkt könnte passen</h2>
+          <div className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+            {related.map((p) => <MaterialCard key={p.id} product={p} />)}
+          </div>
+        </div>
+      )}
+
+      <div className="mt-16 border-t border-border pt-10">
+        <h2 className="text-3xl">Kundinnen, die dieses Produkt gekauft haben, sagen</h2>
+        <p className="mt-4 text-sm text-muted-foreground">Noch keine Bewertungen hinterlegt – echte Stimmen folgen.</p>
       </div>
     </section>
   );
