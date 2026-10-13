@@ -66,7 +66,7 @@ export const GUIDES: Guide[] = [
     category: "body",
     steps: [
       { title: "Maß nehmen und Größe wählen", text: "Unterbrustweite, Brustumfang und Hüftumfang messen. Liegen die Werte weit auseinander, wird oben eine Gruppe und unten eine Gruppe gewählt." },
-      { title: "Schnittmuster und Materialien zusammenstellen", text: "Body-Schnitt wählen, dazu Cupfutter, Powernet, Hauptstoff, Wäschegummi, Velourgummi, Verschluss, Ringe und Schieber." },
+      { title: "Schnittmuster und Materialien zusammenstellen", text: "Body-Schnitt wählen, dazu Körbchenfutter, Powernet, Hauptstoff, Wäschegummi, Velourgummi, Verschluss, Ringe und Schieber." },
       { title: "Teile zuschneiden", text: "Alle Teile im Fadenlauf zuschneiden und die Markierungen für Cups, Mittelsteg und Schrittpunkt übertragen." },
       { title: "Cups nähen", text: "Cupteile verbinden, mit Futter oder Powernet stabilisieren und die Kanten für das Bügelband vorbereiten." },
       { title: "Vorderteil mit Höschen verbinden", text: "Cups und Vorderteil an das Höschen nähen, dabei den Schrittbereich mit Zwickel und Gummiband ausarbeiten." },

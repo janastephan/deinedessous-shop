@@ -88,8 +88,8 @@ export const PRODUCTS: Product[] = [
   // Fabrics
   { id: "lycra-matt", name: "Lycra matt, 190 g/m²", category: "lycra", price: 250, unit: "10 cm", colors: ALL, stock: "in_stock" },
   { id: "lycra-glanz", name: "Lycra seidenglänzend", category: "lycra", price: 290, unit: "10 cm", colors: ["schwarz", "creme", "bordeaux", "blau"], stock: "in_stock" },
-  { id: "cup-futter", name: "Cupfutter, formstabil", category: "cupfutter", price: 190, unit: "10 cm", colors: ["schwarz", "weiss", "creme"], stock: "in_stock" },
-  { id: "cup-sheer", name: "Cupfutter transparent (Sheer)", category: "cupfutter", price: 230, unit: "10 cm", colors: ALL, stock: "in_stock" },
+  { id: "cup-futter", name: "Körbchenfutter, formstabil", category: "cupfutter", price: 190, unit: "10 cm", colors: ["schwarz", "weiss", "creme"], stock: "in_stock" },
+  { id: "cup-sheer", name: "Körbchenfutter transparent (Sheer)", category: "cupfutter", price: 230, unit: "10 cm", colors: ALL, stock: "in_stock" },
   { id: "pn-soft", name: "Powernet soft", category: "powernet", price: 160, unit: "10 cm", colors: ALL, stock: "in_stock" },
   { id: "pn-fest", name: "Powernet fest, für große Größen", category: "powernet", price: 210, unit: "10 cm", colors: ["schwarz", "weiss", "creme", "bordeaux"], stock: "in_stock" },
   { id: "charm-classic", name: "Charmeuse, weich fallend", category: "charmeuse", price: 220, unit: "10 cm", colors: ALL, stock: "in_stock" },

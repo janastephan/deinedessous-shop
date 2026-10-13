@@ -40,7 +40,7 @@ const braBom = (pattern: string): BomLine[] => [
   { slot: "pattern", label: "Schnittmuster", defaultProductId: pattern, qtyBySize: q([1, 1, 1, 1, 1]), alternatives: [] },
   { slot: "lace", label: "Elastische Spitze", defaultProductId: "lace-florale", qtyBySize: q([3, 3, 4, 4, 5]), alternatives: ["lace-chantilly", "lace-grafik", "lace-rosen"] },
   { slot: "lycra", label: "Lycra", defaultProductId: "lycra-matt", qtyBySize: q([2, 2, 3, 3, 3]), alternatives: ["lycra-glanz"] },
-  { slot: "cup", label: "Cupfutter", defaultProductId: "cup-futter", qtyBySize: q([2, 2, 2, 3, 3]), alternatives: ["cup-sheer"] },
+  { slot: "cup", label: "Körbchenfutter", defaultProductId: "cup-futter", qtyBySize: q([2, 2, 2, 3, 3]), alternatives: ["cup-sheer"] },
   { slot: "powernet", label: "Powernet", defaultProductId: "pn-soft", qtyBySize: q([2, 2, 2, 3, 3]), alternatives: ["pn-fest"] },
   { slot: "ubg", label: "Unterbrustgummi", defaultProductId: "ubg-18", qtyBySize: q([1, 1, 1, 2, 2]), alternatives: ["ubg-25"] },
   { slot: "velour", label: "Velourgummi", defaultProductId: "velour-10", qtyBySize: q([2, 2, 2, 3, 3]), alternatives: [] },
