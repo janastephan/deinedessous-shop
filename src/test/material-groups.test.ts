@@ -7,6 +7,9 @@ it("places decoration immediately before wires", () => {
   expect(slugs.indexOf("veredeln")).toBe(slugs.indexOf("buegel-passbuegelsets") - 1);
   expect(slugs).toContain("veredeln");
 });
+it("offers color and code filters on the finishing page", () => {
+  expect(COLOR_FILTER_GROUPS).toContain("veredeln");
+});
 it("links finishing directly without a submenu", () => {
   const item = NAV.find((entry) => entry.to === "/materialien")?.children?.find((entry) => entry.group === "veredeln");
   expect(item?.to).toBe("/materialien/$group");

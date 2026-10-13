@@ -1,6 +1,6 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { CATEGORIES, COLORS, PRODUCTS, colorLabel } from "@/data/catalog";
-import { MATERIAL_GROUPS, getMaterialGroup } from "@/data/material-groups";
+import { COLOR_FILTER_GROUPS, MATERIAL_GROUPS, getMaterialGroup } from "@/data/material-groups";
 import { formatPrice } from "@/lib/configurator";
 import { ProductThumb, StockBadge, Swatch } from "@/components/shop/ProductThumb";
 import { PROJECTS } from "@/data/projects";
