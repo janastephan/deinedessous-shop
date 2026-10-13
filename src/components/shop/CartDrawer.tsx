@@ -9,6 +9,7 @@ import { getProduct, colorLabel, COLORS } from "@/data/catalog";
 import type { ColorId } from "@/data/types";
 import { THREAD_ID, NEEDLES_ID } from "@/lib/configurator";
 import { formatPrice } from "@/lib/configurator";
+import { formatMeter, metersFor, salesLengths, salesUnits, stepLength } from "@/lib/material-units";
 import { ProductThumb, Swatch } from "./ProductThumb";
 
 export function CartDrawer() {
@@ -39,22 +40,32 @@ export function CartDrawer() {
             {lines.map((l) => {
               const p = getProduct(l.productId);
               const digital = p.digital;
+              const lengths = salesLengths(p);
+              const meters = lengths ? metersFor(l.qty, l.unit) : undefined;
+              const prevLen = meters !== undefined ? stepLength(meters, lengths!, -1) : undefined;
+              const nextLen = meters !== undefined ? stepLength(meters, lengths!, 1) : undefined;
               return (
                 <li key={l.key} className="flex gap-3 py-4">
                   <ProductThumb product={p} color={l.color} className="size-16 shrink-0 rounded-md" />
                   <div className="min-w-0 flex-1">
                     <p className="text-sm font-normal leading-snug">{l.name}</p>
                     <p className="text-xs text-muted-foreground">
-                      {[l.color && colorLabel(l.color), `${l.qty} × ${l.unit}`, l.note].filter(Boolean).join(" · ")}
+                      {[l.color && colorLabel(l.color), meters !== undefined ? formatMeter(meters) : `${l.qty} × ${l.unit}`, l.note].filter(Boolean).join(" · ")}
                     </p>
                     <div className="mt-2 flex items-center gap-2">
-                      {!digital && (
+                      {!digital && (meters !== undefined ? (
+                        <div className="flex items-center rounded-full border border-border">
+                          <button className="p-1.5" aria-label="Weniger" disabled={prevLen === undefined} onClick={() => prevLen !== undefined && setQty(l.key, salesUnits(prevLen, l.unit))}><Minus className="size-3" /></button>
+                          <span className="w-10 text-center text-xs">{formatMeter(meters)}</span>
+                          <button className="p-1.5" aria-label="Mehr" disabled={nextLen === undefined} onClick={() => nextLen !== undefined && setQty(l.key, salesUnits(nextLen, l.unit))}><Plus className="size-3" /></button>
+                        </div>
+                      ) : (
                         <div className="flex items-center rounded-full border border-border">
                           <button className="p-1.5" aria-label="Weniger" onClick={() => setQty(l.key, l.qty - 1)}><Minus className="size-3" /></button>
                           <span className="w-6 text-center text-xs">{l.qty}</span>
                           <button className="p-1.5" aria-label="Mehr" onClick={() => setQty(l.key, l.qty + 1)}><Plus className="size-3" /></button>
                         </div>
-                      )}
+                      ))}
                       <button className="p-1.5 text-muted-foreground hover:text-destructive" aria-label="Entfernen" onClick={() => removeLine(l.key)}>
                         <Trash2 className="size-4" strokeWidth={1.5} />
                       </button>
