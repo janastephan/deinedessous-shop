@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { PRODUCTS } from "@/data/catalog";
 import { PROJECTS } from "@/data/projects";
-import { filterPatterns } from "@/lib/pattern-filters";
+import { filterCourseProjects, filterPatterns } from "@/lib/pattern-filters";
 
 describe("Schnittmuster filters", () => {
   it.each([
