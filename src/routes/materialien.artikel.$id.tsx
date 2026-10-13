@@ -5,7 +5,7 @@ import { MATERIAL_GROUPS } from "@/data/material-groups";
 import { PROJECTS } from "@/data/projects";
 import { THREAD_ID, formatPrice } from "@/lib/configurator";
 import { formatMeter, salesLengths, salesUnits } from "@/lib/material-units";
-import { missingLines, projectUsingProduct, relatedProducts } from "@/lib/product-extras";
+import { assembleLabel, missingLines, projectUsingPattern, projectUsingProduct, relatedProducts } from "@/lib/product-extras";
 import { ProductThumb, StockBadge, Swatch } from "@/components/shop/ProductThumb";
 import { MaterialCard } from "@/components/shop/MaterialCard";
 import { Todo } from "@/components/shop/LegalPage";
@@ -57,6 +57,7 @@ function ProductPage() {
   const [qty, setQty] = useState(1);
   const [len, setLen] = useState<number | undefined>(lengths?.[0]);
   const [withThread, setWithThread] = useState(false);
+  const [withPatternProject, setWithPatternProject] = useState(false);
   const [withClub, setWithClub] = useState(false);
   const [have, setHave] = useState<Record<string, boolean>>({});
   if (!product) return <ProductNotFound />;
@@ -73,6 +74,7 @@ function ProductPage() {
   ];
 
   const thread = getProduct(THREAD_ID);
+  const patternProject = product.category === "schnittmuster" ? projectUsingPattern(PROJECTS, product.id) : undefined;
   const bhProject = projectUsingProduct(PROJECTS, product.id);
   const missing = bhProject ? missingLines(bhProject, product.id) : undefined;
   const related = relatedProducts(PRODUCTS, product, group?.categories ?? [product.category]);
