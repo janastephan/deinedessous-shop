@@ -1,6 +1,7 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { useState } from "react";
 import { CATEGORIES, PRODUCTS, colorLabel, getProduct } from "@/data/catalog";
+import { averageRating, reviewsForProduct } from "@/data/reviews";
 import { MATERIAL_GROUPS } from "@/data/material-groups";
 import { PROJECTS } from "@/data/projects";
 import { THREAD_ID, formatPrice } from "@/lib/configurator";
@@ -265,7 +266,22 @@ function ProductPage() {
 
       <div className="mt-16 border-t border-border pt-10">
         <h2 className="text-3xl">Kundinnen, die dieses Produkt gekauft haben, sagen</h2>
-        <p className="mt-4 text-sm text-muted-foreground">Noch keine Bewertungen hinterlegt – echte Stimmen folgen.</p>
+        <p className="mt-4 text-sm text-muted-foreground">Testbewertungen als Beispiele – echte Kundinnenstimmen folgen.</p>
+        <ul className="mt-6 grid gap-4 sm:grid-cols-3">
+          {reviews.map((r) => (
+            <li key={r.author + r.date} className="rounded-lg border border-border p-4">
+              <div className="flex items-center gap-1" aria-label={`Bewertung: ${r.rating} von 5 Sternen`}>
+                {[1, 2, 3, 4, 5].map((n) => (
+                  <Star key={n} className={`size-4 ${n <= r.rating ? "fill-primary text-primary" : "text-muted-foreground/40"}`} aria-hidden />
+                ))}
+                <span className="ml-2 text-sm font-medium">{r.title}</span>
+              </div>
+              <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{r.text}</p>
+              <p className="mt-3 text-xs text-muted-foreground">{r.author} · {formatReviewDate(r.date)}</p>
+            </li>
+          ))}
+        </ul>
+        <p className="mt-6 text-sm">Durchschnitt: <span className="font-medium">{averageRating(reviews).toLocaleString("de-DE", { minimumFractionDigits: 1 })} von 5</span> ({reviews.length} Bewertungen)</p>
       </div>
     </section>
   );
