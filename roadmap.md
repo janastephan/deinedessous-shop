@@ -1,4 +1,5 @@
 # Requested changes
+- [ ] Spitze & Stoffe: Klebecharmeuse, Laminat und Körbchenfutter als Kategorien ergänzen, keine erfundenen Artikel.
 - [ ] Alle Materialien: Filter nach Projekt, Schwierigkeit, Farbe, Farbcode und Erfahrung (gleiche vier Level) ergänzen und prüfen.
 - [x] Schnittmuster: kombinierbare Projekt- und Schwierigkeitsfilter ergänzt, 11 Tests bestanden und Desktop/Handy im Browser geprüft.
 - [x] Verschlüsse in „Verschlüsse, Ringe & Schieber“ umbenannt; Farbe und Farbcode bei Spitze & Stoffe, Verschlüssen sowie Gummis & Bändern ergänzt und geprüft. Echte Farbcodes fehlen noch.
