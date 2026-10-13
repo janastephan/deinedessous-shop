@@ -30,10 +30,6 @@ export const NAV: MenuEntry[] = [
     { label: "Gutscheine", to: "/gutscheine" },
   ] },
   { label: "Wissenswelt", to: "/wissenswelt", children: WISSEN_MENU },
-  { label: "Community", to: "/community", children: [
-    { label: "Community", to: "/community" },
-    { label: "Sewalong", to: "/sew-a-week" },
-    { label: "BRA LETTER", to: "/", hash: "bra-letter" },
-  ] },
+  { label: "Community", to: "/community" },
   { label: "Club", to: "/abo" },
 ];
