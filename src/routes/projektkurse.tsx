@@ -31,7 +31,7 @@ function ProjectCourses() {
     <Link
       key={value ?? "alle-level"}
       to="/projektkurse"
-      search={{ kat: active?.type, ...(value ? { level: value } : {}) }}
+      search={{ ...(active ? { kat: active.type } : {}), ...(value ? { level: value } : {}) }}
       className={cn("rounded-full border px-4 py-1.5 text-sm", (level ?? undefined) === value ? "border-primary bg-primary text-primary-foreground" : "border-border hover:border-primary")}
     >
       {value ? PATTERN_LEVELS.find((option) => Number(option.value) === value)?.label : "Alle Level"}
