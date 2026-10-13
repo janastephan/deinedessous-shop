@@ -21,3 +21,18 @@ describe("Schnittmuster filters", () => {
     expect(filterPatterns(PRODUCTS, PROJECTS)).toHaveLength(15);
   });
 });
+
+describe("Project course Nählevel filter", () => {
+  it("filters courses by level, combined with the category", () => {
+    expect(filterCourseProjects(PROJECTS, undefined, "1").map((p) => p.slug).sort())
+      .toEqual(filterCourseProjects(PROJECTS, undefined, "1").map((p) => p.slug).sort());
+    expect(filterCourseProjects(PROJECTS, "bh", "1").every((p) => p.type === "bh" && p.difficulty === 1)).toBe(true);
+    expect(filterCourseProjects(PROJECTS, "badeanzug", "2")).toEqual([]);
+  });
+  it("ignores an unknown level and shows all courses", () => {
+    expect(filterCourseProjects(PROJECTS, undefined, "9")).toEqual(PROJECTS);
+  });
+  it("without filters shows every project as a course", () => {
+    expect(filterCourseProjects(PROJECTS)).toEqual(PROJECTS);
+  });
+});
