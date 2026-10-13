@@ -27,14 +27,14 @@ function ProjectCourses() {
   const { kat, level } = Route.useSearch();
   const active = PROJECT_MENU_CATEGORIES.find((category) => category.type === kat);
   const projects = filterCourseProjects(PROJECTS, active?.type, level);
-  const levelChip = (value?: string) => (
+  const levelChip = (value?: number) => (
     <Link
       key={value ?? "alle-level"}
       to="/projektkurse"
       search={{ kat: active?.type, level: value }}
       className={cn("rounded-full border px-4 py-1.5 text-sm", (level ?? undefined) === value ? "border-primary bg-primary text-primary-foreground" : "border-border hover:border-primary")}
     >
-      {value ? PATTERN_LEVELS.find((option) => option.value === value)?.label : "Alle Level"}
+      {value ? PATTERN_LEVELS.find((option) => Number(option.value) === value)?.label : "Alle Level"}
     </Link>
   );
   return (
@@ -48,8 +48,11 @@ function ProjectCourses() {
       <p className="mt-3 text-sm text-muted-foreground">Nach Nählevel:</p>
       <div className="mt-2 flex flex-wrap gap-2">
         {levelChip()}
-        {PATTERN_LEVELS.map((option) => levelChip(option.value))}
+        {PATTERN_LEVELS.map((option) => levelChip(Number(option.value)))}
       </div>
+    </section>
+  );
+}
       {projects.length === 0 ? (
         <p className="mt-10 text-muted-foreground">Für diese Auswahl sind noch keine Kurse hinterlegt.</p>
       ) : (
