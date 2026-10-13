@@ -81,21 +81,27 @@
 - [x] SEW A WEEK: Der Knopf unter den Materialkarten heißt „Rose für die SEW A WEEK individuell zusammenstellen" und führt direkt auf die Rose-Projektseite.
 
 ## SPRINT: Navigation, Startseite & Einstieg (user-uploads://SPRINT_Navigation_Startseite_Einstieg_pasted.md)
-- [ ] A1 Header: Reihenfolge Projektwelt | Materialien | Wissenswelt | Community | Club; rechts Suche, Konto, Warenkorb, SEW-A-WEEK-Button (Cherry Red); BRA LETTER als dezenter Textlink mit Brief-Icon + Tooltip neben dem Button
-- [ ] A1 Dropdowns: Projektwelt (Projekte nach Schwierigkeit: Bralette Liv, Höschen Franziska, BH Rose, BH Penelope), Materialien (Schnittmuster zuerst, Spitze & Stoffe, Gummis & Bänder, Verschlüsse, Bügel & Passbügelsets, Werkzeug & Zubehör), Wissenswelt (Alle Inhalte, Projektkurse, So misst du dich aus)
-- [ ] A1 Mobil: Burger mit denselben 5 Punkten; SEW A WEEK als Button/Topbar sichtbar
-- [ ] A1 Materialien-Kategorie-Übersichtsseiten mit Demo-Produkten anlegen
-- [ ] A2 Startseite: zweiter Hero-CTA "Kostenlos zur SEW A WEEK"; Schwierigkeits-Badge je Projektkarte
-- [ ] A2 Startseite NEU: Story "120 BHs anprobiert. Keiner hat gepasst." + Link /ueber-uns
-- [ ] A2 Startseite NEU: Wissenswelt-Teaser mit 3 Artikelkarten
-- [ ] A2 Startseite NEU: SEW-A-WEEK-Teaser + CTA
-- [ ] A2 Startseite NEU: Club-Teaser + Link /abo
-- [ ] A2 Startseite NEU: Testimonial-Platzhalter (3 Karten, als Platzhalter markiert)
-- [ ] A2 Startseite NEU: BRA LETTER-Anmeldung (Vorname, E-Mail, Datenschutz-Checkbox)
-- [ ] A3 Topbar-Text neu + CTA "Jetzt auf die Warteliste"; alle SEW-A-WEEK-CTAs einheitlich "Kostenlos auf die Warteliste"
-- [ ] A3 BH Rose: Schwierigkeit "Fortgeschritten – mit Begleitung machbar" + Hinweis SEW A WEEK / Projektkurs
-- [ ] A4 Konfigurator: Standard nur Farbe, Größengruppe, Bügel; Details in "Für Fortgeschrittene: Details anpassen" mit Empfehlungen je Größengruppe
-- [ ] A4 Typo "0,8 mm" → "8 mm"; Projektkurs automatisch im Paket (Häkchen, abwählbar), Zusammenfassung "Nähkurs: inklusive (0 €)"; SEW-A-WEEK-Text angleichen
-- [ ] A5 "BRA LETTER" Schreibweise überall (Formular /sew-a-week, Footer); Footer-Newsletter mit Überschrift "BRA LETTER" + Satz
-- [ ] A6 twitter:site "@Lovable" entfernen; Footer-Socials: nur Instagram; Meta/OG je für /, /projekte/bh-rose, /sew-a-week, /abo; KI-Bilder als solche flaggen
-- [ ] Abschluss: Änderungsliste + Platzhalterliste für Jana
+- [x] A1 Header: Reihenfolge Projektwelt | Materialien | Wissenswelt | Community | Club; rechts Suche, Konto, Warenkorb, SEW-A-WEEK-Button (Cherry Red); BRA LETTER als dezenter Textlink mit Brief-Icon + Tooltip neben dem Button
+- [x] A1 Dropdowns: Projektwelt (Projekte nach Schwierigkeit: Bralette Liv, Höschen Franziska, BH Rose, BH Penelope), Materialien (Schnittmuster zuerst, Spitze & Stoffe, Gummis & Bänder, Verschlüsse, Bügel & Passbügelsets, Werkzeug & Zubehör), Wissenswelt (Alle Inhalte, Projektkurse, So misst du dich aus)
+- [x] A1 Mobil: Burger mit denselben 5 Punkten; SEW A WEEK als Button/Topbar sichtbar
+- [x] A1 Materialien-Kategorie-Übersichtsseiten mit Demo-Produkten angelegt (/materialien/$gruppe; Layout-Korrektur: Übersichtsroute als Index-Route, damit die Gruppenseiten wirklich rendern)
+- [x] A2 Startseite: zweiter Hero-CTA "Kostenlos zur SEW A WEEK"; Schwierigkeits-Badge je Projektkarte
+- [x] A2 Startseite NEU: Story "120 BHs anprobiert. Keiner hat gepasst." + Link /ueber-uns
+- [x] A2 Startseite NEU: Wissenswelt-Teaser mit 3 Artikelkarten
+- [x] A2 Startseite NEU: SEW-A-WEEK-Teaser + CTA
+- [x] A2 Startseite NEU: Club-Teaser + Link /abo
+- [x] A2 Startseite NEU: Testimonial-Platzhalter (3 Karten, als Platzhalter markiert)
+- [x] A2 Startseite NEU: BRA LETTER-Anmeldung (Vorname, E-Mail, Datenschutz-Checkbox)
+- [x] A3 Topbar-Text neu + CTA "Jetzt auf die Warteliste"; alle SEW-A-WEEK-CTAs einheitlich "Kostenlos auf die Warteliste" (auch auf /sew-a-week)
+- [x] A3 BH Rose: Schwierigkeit "Fortgeschritten – mit Begleitung machbar" + Hinweis SEW A WEEK / Projektkurs
+- [x] A4 Konfigurator: Standard nur Farbe, Größengruppe, Bügel; Details in "Für Fortgeschrittene: Details anpassen" mit Empfehlungen je Größengruppe
+- [x] A4 Typo "0,8 mm" → "8 mm"; Projektkurs automatisch im Paket (Häkchen, abwählbar), Zusammenfassung "Nähkurs: inklusive (0 €)"; SEW-A-WEEK-Text angleichen
+- [x] A5 "BRA LETTER" Schreibweise überall (Formular /sew-a-week, Footer); Footer-Newsletter mit Überschrift "BRA LETTER" + Satz
+- [x] A6 twitter:site "@Lovable" entfernt; Footer-Socials: nur Instagram; Meta/OG je für /, /projekte/bh-rose, /sew-a-week, /abo; KI-Bilder als solche flaggen
+- [x] Abschluss: Tests (55 grün) und Preview im Browser geprüft; Änderungsliste + Platzhalterliste für Jana im Chat
+
+## Platzhalter für Jana (Stand Sprint)
+- Testimonials auf der Startseite sind gekennzeichnete Platzhalter (keine erfundenen Stimmen).
+- Alle Bilder sind KI-Beispielbilder und entsprechend beschriftet.
+- BRA LETTER: Anmeldung ist nur Demo (kein Versand angebunden); Newsletter-Service folgt.
+- Legal-/Kontodaten: weiterhin Todo (siehe "Waiting on Jana" oben).
