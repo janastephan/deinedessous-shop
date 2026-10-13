@@ -1,8 +1,8 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
-import { CATEGORIES, COLORS, PRODUCTS, colorLabel } from "@/data/catalog";
+import { CATEGORIES, COLORS, PRODUCTS } from "@/data/catalog";
 import { COLOR_FILTER_GROUPS, MATERIAL_GROUPS, getMaterialGroup } from "@/data/material-groups";
-import { formatPrice } from "@/lib/configurator";
-import { ProductThumb, StockBadge, Swatch } from "@/components/shop/ProductThumb";
+import { MaterialCard } from "@/components/shop/MaterialCard";
+import { Swatch } from "@/components/shop/ProductThumb";
 import { PROJECTS } from "@/data/projects";
 import { filterPatterns, PATTERN_LEVELS, PATTERN_PROJECT_TYPES } from "@/lib/pattern-filters";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";

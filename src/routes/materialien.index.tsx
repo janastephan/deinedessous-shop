@@ -1,7 +1,7 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
-import { CATEGORIES, COLORS, PRODUCTS, colorLabel } from "@/data/catalog";
-import { formatPrice } from "@/lib/configurator";
-import { ProductThumb, StockBadge, Swatch } from "@/components/shop/ProductThumb";
+import { createFileRoute } from "@tanstack/react-router";
+import { CATEGORIES, COLORS, PRODUCTS } from "@/data/catalog";
+import { MaterialCard } from "@/components/shop/MaterialCard";
+import { Swatch } from "@/components/shop/ProductThumb";
 import { PROJECTS } from "@/data/projects";
 import { filterCatalog } from "@/lib/catalog-filters";
 import { matchingMaterialColor } from "@/lib/material-filters";
