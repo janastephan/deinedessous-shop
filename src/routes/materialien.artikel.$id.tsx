@@ -14,7 +14,7 @@ import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
 import { useCart } from "@/lib/cart";
 import { toast } from "sonner";
-import { Minus, Plus, ShoppingBag } from "lucide-react";
+import { Minus, Plus, ShoppingBag, Star } from "lucide-react";
 import type { CartLine, ColorId } from "@/data/types";
 
 export const Route = createFileRoute("/materialien/artikel/$id")({
@@ -75,6 +75,7 @@ function ProductPage() {
   ];
 
   const thread = getProduct(THREAD_ID);
+  const reviews = reviewsForProduct(product);
   const patternProject = product.category === "schnittmuster" ? projectUsingPattern(PROJECTS, product.id) : undefined;
   const bhProject = projectUsingProduct(PROJECTS, product.id);
   const missing = bhProject ? missingLines(bhProject, product.id) : undefined;
