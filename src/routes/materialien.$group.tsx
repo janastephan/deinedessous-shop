@@ -3,11 +3,19 @@ import { CATEGORIES, PRODUCTS, colorLabel } from "@/data/catalog";
 import { MATERIAL_GROUPS, getMaterialGroup } from "@/data/material-groups";
 import { formatPrice } from "@/lib/configurator";
 import { ProductThumb, StockBadge, Swatch } from "@/components/shop/ProductThumb";
+import { PROJECTS } from "@/data/projects";
+import { filterPatterns, PATTERN_LEVELS, PATTERN_PROJECT_TYPES } from "@/lib/pattern-filters";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { Button } from "@/components/ui/button";
+import { RotateCcw } from "lucide-react";
 
 const GROUPS = MATERIAL_GROUPS;
 
 export const Route = createFileRoute("/materialien/$group")({
-  validateSearch: () => ({}),
+  validateSearch: (search: Record<string, unknown>) => ({
+    project: typeof search["project"] === "string" ? search["project"] : "",
+    level: typeof search["level"] === "string" ? search["level"] : "",
+  }),
   loader: ({ params }) => {
     const group = getMaterialGroup(params.group);
     if (!group) throw notFound();
@@ -41,22 +49,46 @@ function GroupNotFound() {
 
 function MaterialGroupPage() {
   const { group } = Route.useParams();
+  const { project, level } = Route.useSearch();
+  const navigate = Route.useNavigate();
+  const isPatterns = group === "schnittmuster";
+  const activeProject = PATTERN_PROJECT_TYPES.some((option) => option.value === project) ? project : "";
+  const activeLevel = PATTERN_LEVELS.some((option) => option.value === level) ? level : "";
   const g = getMaterialGroup(group);
   if (!g) return <GroupNotFound />;
-  const items = PRODUCTS.filter((p) =>
+  const groupItems = PRODUCTS.filter((p) =>
     (g.categories.includes(p.category) || g.extraProducts?.includes(p.id)) && !g.excludeProducts?.includes(p.id),
   );
+  const items = isPatterns ? filterPatterns(groupItems, PROJECTS, activeProject, activeLevel) : groupItems;
   return (
     <section className="mx-auto max-w-7xl px-4 py-12 lg:px-8">
       <p className="eyebrow"><Link to="/materialien" className="hover:text-primary">Materialien</Link> · {g.label}</p>
       <h1 className="mt-2 text-6xl">{g.label}</h1>
       <p className="mt-4 max-w-2xl leading-relaxed text-muted-foreground">{g.intro}</p>
       <p className="mt-2 text-xs text-muted-foreground">Demo-Produkte: Preise und Bestände sind Beispiele.</p>
-      <div className="mt-6 flex flex-wrap gap-2">
+      {isPatterns ? <div className="mt-8 flex flex-wrap items-end gap-4 border-y border-border py-5">
+        <div className="w-full sm:w-52">
+          <p id="pattern-project-label" className="mb-2 text-sm font-medium">Nach Projekt</p>
+          <Select value={activeProject || "all"} onValueChange={(value) => navigate({ search: (prev) => ({ ...prev, project: value === "all" ? "" : value }), resetScroll: false })}>
+            <SelectTrigger aria-labelledby="pattern-project-label"><SelectValue /></SelectTrigger>
+            <SelectContent><SelectItem value="all">Alle Projekte</SelectItem>{PATTERN_PROJECT_TYPES.map((option) => <SelectItem key={option.value} value={option.value}>{option.label}</SelectItem>)}</SelectContent>
+          </Select>
+        </div>
+        <div className="w-full sm:w-52">
+          <p id="pattern-level-label" className="mb-2 text-sm font-medium">Nach Schwierigkeitslevel</p>
+          <Select value={activeLevel || "all"} onValueChange={(value) => navigate({ search: (prev) => ({ ...prev, level: value === "all" ? "" : value }), resetScroll: false })}>
+            <SelectTrigger aria-labelledby="pattern-level-label"><SelectValue /></SelectTrigger>
+            <SelectContent><SelectItem value="all">Alle Level</SelectItem>{PATTERN_LEVELS.map((option) => <SelectItem key={option.value} value={option.value}>{option.label}</SelectItem>)}</SelectContent>
+          </Select>
+        </div>
+        <Button variant="ghost" size="icon" aria-label="Filter zurücksetzen" title="Filter zurücksetzen" disabled={!activeProject && !activeLevel} onClick={() => navigate({ search: { project: "", level: "" }, resetScroll: false })}><RotateCcw /></Button>
+        <p className="self-center text-sm text-muted-foreground" aria-live="polite">{items.length} Schnittmuster</p>
+      </div> : <div className="mt-6 flex flex-wrap gap-2">
         {CATEGORIES.filter((c) => items.some((p) => p.category === c.id)).map((c) => (
           <Link key={c.id} to="/materialien" className="rounded-full border border-border bg-card px-4 py-2 text-sm hover:border-primary/40 hover:text-primary">{c.label}</Link>
         ))}
-      </div>
+      </div>}
+      {items.length === 0 && <p className="mt-10 text-muted-foreground">Für diese Auswahl sind noch keine Schnittmuster hinterlegt.</p>}
       <div className="mt-8 grid grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-4">
         {items.map((p) => (
           <article key={p.id} className="overflow-hidden rounded-lg border border-border bg-card">
