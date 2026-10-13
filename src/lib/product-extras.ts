@@ -7,6 +7,22 @@ export function projectUsingProduct(projects: Project[], productId: string, type
   );
 }
 
+/** Example project for a pattern product; a BH project wins over other types (e. g. "z. B.: Rose"). */
+export function projectUsingPattern(projects: Project[], patternProductId: string) {
+  return projects.find((p) => p.patternProductId === patternProductId && p.type === "bh")
+    ?? projects.find((p) => p.patternProductId === patternProductId);
+}
+
+/** Link label for assembling the example project's set ("BH Set zusammenstellen", "Bikini zusammenstellen", …). */
+export function assembleLabel(type: Project["type"]) {
+  const labels: Record<Project["type"], string> = {
+    set: "Set zusammenstellen", bh: "BH Set zusammenstellen", hoeschen: "Höschen zusammenstellen",
+    body: "Body zusammenstellen", bikini: "Bikini zusammenstellen", badeanzug: "Badeanzug zusammenstellen",
+    korsage: "Korsage zusammenstellen",
+  };
+  return labels[type];
+}
+
 /** BOM lines still missing for the project once this product covers its own slot. */
 export function missingLines(project: Project, productId: string): { missing: BomLine[]; total: number } {
   const missing = project.bom.filter((l) => l.defaultProductId !== productId && !l.alternatives.includes(productId));

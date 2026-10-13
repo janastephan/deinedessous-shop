@@ -1,11 +1,12 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { useState } from "react";
 import { CATEGORIES, PRODUCTS, colorLabel, getProduct } from "@/data/catalog";
+import { averageRating, reviewsForProduct } from "@/data/reviews";
 import { MATERIAL_GROUPS } from "@/data/material-groups";
 import { PROJECTS } from "@/data/projects";
 import { THREAD_ID, formatPrice } from "@/lib/configurator";
 import { formatMeter, salesLengths, salesUnits } from "@/lib/material-units";
-import { missingLines, projectUsingProduct, relatedProducts } from "@/lib/product-extras";
+import { assembleLabel, missingLines, projectUsingPattern, projectUsingProduct, relatedProducts } from "@/lib/product-extras";
 import { ProductThumb, StockBadge, Swatch } from "@/components/shop/ProductThumb";
 import { MaterialCard } from "@/components/shop/MaterialCard";
 import { Todo } from "@/components/shop/LegalPage";
@@ -13,7 +14,7 @@ import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
 import { useCart } from "@/lib/cart";
 import { toast } from "sonner";
-import { Minus, Plus, ShoppingBag } from "lucide-react";
+import { Minus, Plus, ShoppingBag, Star } from "lucide-react";
 import type { CartLine, ColorId } from "@/data/types";
 
 export const Route = createFileRoute("/materialien/artikel/$id")({
@@ -39,6 +40,10 @@ export const Route = createFileRoute("/materialien/artikel/$id")({
   component: ProductPage,
 });
 
+function formatReviewDate(iso: string) {
+  return new Date(iso).toLocaleDateString("de-DE", { day: "numeric", month: "long", year: "numeric" });
+}
+
 function ProductNotFound() {
   return (
     <section className="mx-auto max-w-xl px-4 py-24 text-center lg:px-8">
@@ -57,6 +62,7 @@ function ProductPage() {
   const [qty, setQty] = useState(1);
   const [len, setLen] = useState<number | undefined>(lengths?.[0]);
   const [withThread, setWithThread] = useState(false);
+  const [withPatternProject, setWithPatternProject] = useState(false);
   const [withClub, setWithClub] = useState(false);
   const [have, setHave] = useState<Record<string, boolean>>({});
   if (!product) return <ProductNotFound />;
@@ -73,6 +79,8 @@ function ProductPage() {
   ];
 
   const thread = getProduct(THREAD_ID);
+  const reviews = reviewsForProduct(product);
+  const patternProject = product.category === "schnittmuster" ? projectUsingPattern(PROJECTS, product.id) : undefined;
   const bhProject = projectUsingProduct(PROJECTS, product.id);
   const missing = bhProject ? missingLines(bhProject, product.id) : undefined;
   const related = relatedProducts(PRODUCTS, product, group?.categories ?? [product.category]);
@@ -181,7 +189,23 @@ function ProductPage() {
             </Button>
           </div>
 
-          {thread && product.id !== thread.id && (
+          {patternProject ? (
+            <div className="mt-6 rounded-lg border border-primary/40 bg-primary/5 p-4 text-sm">
+              <label className="flex items-start gap-3">
+                <Checkbox checked={withPatternProject} onCheckedChange={(v) => setWithPatternProject(v === true)} className="mt-0.5" />
+                <span>
+                  z. B.: <span className="font-medium">{patternProject.title}</span>
+                  <Link to="/projekte" className="block text-primary underline-offset-4 hover:underline">In der Projektwelt entdecken</Link>
+                  {withPatternProject && (
+                    <span className="block text-muted-foreground">Vorgemerkt – das Projekt findest du in der Projektwelt.</span>
+                  )}
+                </span>
+              </label>
+              <Link to="/projekte/$slug" params={{ slug: patternProject.slug }} className="mt-3 inline-block text-primary underline-offset-4 hover:underline">
+                {assembleLabel(patternProject.type)}
+              </Link>
+            </div>
+          ) : thread && product.id !== thread.id && (
             <label className="mt-6 flex items-start gap-3 rounded-lg border border-primary/40 bg-primary/5 p-4 text-sm">
               <Checkbox checked={withThread} onCheckedChange={(v) => setWithThread(v === true)} className="mt-0.5" />
               <span>
@@ -247,7 +271,22 @@ function ProductPage() {
 
       <div className="mt-16 border-t border-border pt-10">
         <h2 className="text-3xl">Kundinnen, die dieses Produkt gekauft haben, sagen</h2>
-        <p className="mt-4 text-sm text-muted-foreground">Noch keine Bewertungen hinterlegt – echte Stimmen folgen.</p>
+        <p className="mt-4 text-sm text-muted-foreground">Testbewertungen als Beispiele – echte Kundinnenstimmen folgen.</p>
+        <ul className="mt-6 grid gap-4 sm:grid-cols-3">
+          {reviews.map((r) => (
+            <li key={r.author + r.date} className="rounded-lg border border-border p-4">
+              <div className="flex items-center gap-1" aria-label={`Bewertung: ${r.rating} von 5 Sternen`}>
+                {[1, 2, 3, 4, 5].map((n) => (
+                  <Star key={n} className={`size-4 ${n <= r.rating ? "fill-primary text-primary" : "text-muted-foreground/40"}`} aria-hidden />
+                ))}
+                <span className="ml-2 text-sm font-medium">{r.title}</span>
+              </div>
+              <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{r.text}</p>
+              <p className="mt-3 text-xs text-muted-foreground">{r.author} · {formatReviewDate(r.date)}</p>
+            </li>
+          ))}
+        </ul>
+        <p className="mt-6 text-sm">Durchschnitt: <span className="font-medium">{averageRating(reviews).toLocaleString("de-DE", { minimumFractionDigits: 1 })} von 5</span> ({reviews.length} Bewertungen)</p>
       </div>
     </section>
   );
