@@ -18,6 +18,7 @@ export function assembleLabel(type: Project["type"]) {
   const labels: Record<Project["type"], string> = {
     set: "Set zusammenstellen", bh: "BH Set zusammenstellen", hoeschen: "Höschen zusammenstellen",
     body: "Body zusammenstellen", bikini: "Bikini zusammenstellen", badeanzug: "Badeanzug zusammenstellen",
+    korsage: "Korsage zusammenstellen",
   };
   return labels[type];
 }
