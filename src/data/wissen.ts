@@ -201,7 +201,8 @@ export const filterArticles = (category?: string) =>
 
 export type MenuEntry = {
   label: string;
-  to: "/projekte" | "/kategorie/$cat" | "/projekte/$slug" | "/materialien" | "/materialien/$group" | "/wissenswelt" | "/projektkurse" | "/mass-nehmen" | "/buegel" | "/wissen/$slug" | "/naeh-guide/$slug" | "/community" | "/abo";
+  to: "/" | "/sew-a-week" | "/gutscheine" | "/projekte" | "/kategorie/$cat" | "/projekte/$slug" | "/materialien" | "/materialien/$group" | "/wissenswelt" | "/projektkurse" | "/mass-nehmen" | "/buegel" | "/wissen/$slug" | "/naeh-guide/$slug" | "/community" | "/abo";
+  hash?: string;
   cat?: string; slug?: string; group?: string; category?: string;
   children?: MenuEntry[];
 };

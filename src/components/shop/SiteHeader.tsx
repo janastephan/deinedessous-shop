@@ -1,6 +1,6 @@
 import logo from "@/assets/logo.png";
 import { Link, useRouterState } from "@tanstack/react-router";
-import { ChevronDown, Instagram, Mail, Menu, Search, ShoppingBag, User } from "lucide-react";
+import { ChevronDown, Instagram, Menu, Search, ShoppingBag, User } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
 import { toast } from "sonner";
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
@@ -19,12 +19,10 @@ import { cn } from "@/lib/utils";
 /**
  * Hauptnavigation (Sprint: Navigation, Startseite & Einstieg):
  * Projektwelt | Materialien | Wissenswelt | Community | Club.
- * Rechts: Suche, Konto, Warenkorb, SEW-A-WEEK-Button, BRA LETTER als Textlink.
+ * Rechts: Suche, Konto, Warenkorb, Nähbuddy-Button.
  */
 
 export { NAV } from "@/data/navigation";
-
-const SEW_A_WEEK_CTA = "Kostenlos auf die Warteliste";
 
 function SearchBox() {
   const [q, setQ] = useState("");
@@ -66,6 +64,7 @@ function SearchBox() {
 function MenuLink({ item, onClose, children, className }: { item: MenuEntry; onClose?: (() => void) | undefined; children?: ReactNode; className?: string }) {
   const shared = { onClick: onClose, className, children: children ?? item.label };
   switch (item.to) {
+    case "/": return <Link to="/" hash={item.hash ?? ""} {...shared} />;
     case "/kategorie/$cat": return <Link to={item.to} params={{ cat: item.cat ?? "" }} search={{}} {...shared} />;
     case "/projekte/$slug": return <Link to={item.to} params={{ slug: item.slug ?? "" }} {...shared} />;
     case "/wissen/$slug": return <Link to={item.to} params={{ slug: item.slug ?? "" }} {...shared} />;
@@ -156,10 +155,7 @@ export function SiteHeader() {
             <SheetHeader><SheetTitle className="font-display text-2xl tracking-[0.15em]">DEINE DESSOUS</SheetTitle></SheetHeader>
             <nav className="mt-6 space-y-1 px-4 pb-8">
               {NAV.map((n) => <MobileNavItem key={n.label} item={n} onClose={() => setMobile(false)} />)}
-              <Link to="/naehbuddy" onClick={() => setMobile(false)} className="block border-b border-border py-3 text-lg">Nähbuddy</Link>
-              <Link to="/sew-a-week" onClick={() => setMobile(false)} className="mt-4 block rounded-full bg-primary py-3 text-center text-primary-foreground">
-                SEW A WEEK · {SEW_A_WEEK_CTA}
-              </Link>
+              <Button asChild className="mt-4 w-full rounded-full"><Link to="/naehbuddy" onClick={() => setMobile(false)}>Nähbuddy</Link></Button>
             </nav>
           </SheetContent>
         </Sheet>
@@ -179,25 +175,9 @@ export function SiteHeader() {
               <span className="absolute -right-0.5 -top-0.5 flex size-5 items-center justify-center rounded-full bg-primary text-[10px] font-medium text-primary-foreground">{count}</span>
             )}
           </button>
-          <Link
-            to="/sew-a-week"
-            className="ml-1 hidden shrink-0 rounded-full bg-primary px-5 py-2.5 text-sm font-medium tracking-wide text-primary-foreground transition hover:bg-primary/90 sm:inline-block"
-          >
-            SEW A WEEK
-          </Link>
-          <span className="group/tip relative hidden lg:inline-block">
-            <Link
-              to="/"
-              hash="bra-letter"
-              aria-label="BRA LETTER – Nähtipps per Mail"
-              className="ml-1 inline-flex items-center gap-1.5 whitespace-nowrap px-2 py-2 text-xs text-muted-foreground transition hover:text-primary"
-            >
-              <Mail className="size-4" strokeWidth={1.5} /> BRA LETTER
-            </Link>
-            <span className="pointer-events-none absolute right-0 top-full z-30 mt-1 hidden w-40 rounded-md border border-border bg-popover px-3 py-2 text-center text-xs shadow-soft group-hover/tip:block">
-              Nähtipps per Mail
-            </span>
-          </span>
+          <Button asChild className="ml-1 hidden shrink-0 rounded-full px-5 sm:inline-flex">
+            <Link to="/naehbuddy">Nähbuddy</Link>
+          </Button>
         </div>
       </div>
     </header>
@@ -209,7 +189,7 @@ function NewsletterForm() {
   const [email, setEmail] = useState("");
   return (
     <form
-      id="bra-letter"
+      id="footer-bra-letter"
       className="mt-4 scroll-mt-28 space-y-2"
       onSubmit={(e) => {
         e.preventDefault();
