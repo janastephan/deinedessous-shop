@@ -1,4 +1,5 @@
 # Requested changes
+- [ ] Verschlüsse: kombinierbarer Reihenfilter 1–5 ergänzen und prüfen.
 - [ ] Spitze & Stoffe: Klebecharmeuse, Laminat und Körbchenfutter als Kategorien ergänzen, keine erfundenen Artikel.
 - [ ] Alle Materialien: Filter nach Projekt, Schwierigkeit, Farbe, Farbcode und Erfahrung (gleiche vier Level) ergänzen und prüfen.
 - [x] Schnittmuster: kombinierbare Projekt- und Schwierigkeitsfilter ergänzt, 11 Tests bestanden und Desktop/Handy im Browser geprüft.

@@ -27,7 +27,7 @@ export const MATERIAL_GROUPS: MaterialGroup[] = [
     slug: "spitze-stoffe",
     label: "Spitze & Stoffe",
     intro: "Spitzen, Lycra, Powernet, Charmeuse und Cupfutter – je nach Projekt und Lieblingsfarbe.",
-    categories: ["spitze", "lycra", "powernet", "charmeuse", "cupfutter"],
+    categories: ["spitze", "lycra", "powernet", "charmeuse", "klebecharmeuse", "laminat", "cupfutter"],
   },
   {
     slug: "gummis-baender",

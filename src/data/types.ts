@@ -18,7 +18,7 @@ export type ColorId =
   | "braun";
 
 export type CategoryId =
-  | "schnittmuster" | "spitze" | "lycra" | "powernet" | "charmeuse" | "cupfutter"
+  | "schnittmuster" | "spitze" | "lycra" | "powernet" | "charmeuse" | "cupfutter" | "klebecharmeuse" | "laminat"
   | "unterbrustgummi" | "velourgummi" | "traegergummi" | "waeschegummi" | "falzgummi"
   | "verschluesse" | "ringe-schieber" | "buegel" | "buegelband" | "zubehoer" | "kurs";
 
@@ -37,6 +37,7 @@ export interface Product {
   colors: ColorId[];
   /** Supplier colour codes per available colour; absent until real codes are supplied. */
   colorCodes?: Partial<Record<ColorId, string>>;
+  closureRows?: number;
   /** size groups this article fits; undefined = all */
   sizeGroups?: number[];
   stock: StockStatus;
