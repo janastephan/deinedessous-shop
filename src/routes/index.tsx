@@ -151,7 +151,7 @@ function Index() {
           <ol className="space-y-8">
             {[
               ["Projekt wählen", "Such dir dein Schnittmuster aus – vom ersten Höschen bis zum Bügel-BH."],
-              ["Farbe & Größe festlegen", "Wir zeigen dir alle Materialien in den richtigen Mengen."],
+              ["Set bestellen", "Farbe und Größe festlegen – wir stellen dein komplettes Materialset zusammen."],
               ["Nähen – mit Begleitung", "Mit Onlinekurs, Wissenswelt und deinem Nähbuddy."],
             ].map(([t, d], i) => (
               <li key={t} className="flex gap-5">
