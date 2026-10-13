@@ -104,6 +104,35 @@ function Index() {
         <img src={roseHero} alt="Selbstgenähter BH Rose in Bordeaux (Beispielbild)" width={1280} height={1536} className="order-1 aspect-[4/5] w-full rounded-lg object-cover lg:order-2" />
       </section>
 
+      {/* 1b – Neu hier? So startest du */}
+      <section className="bg-blush py-16">
+        <div className="mx-auto max-w-7xl px-4 lg:px-8">
+          <p className="eyebrow">Neu hier?</p>
+          <h2 className="mt-2 max-w-2xl text-4xl leading-tight sm:text-5xl">So startest du als Anfängerin – in zwei Schritten</h2>
+          <div className="mt-10 grid gap-6 md:grid-cols-2">
+            <div className="rounded-lg border border-border bg-card p-8">
+              <span className="font-display text-5xl text-primary">1</span>
+              <h3 className="mt-4 text-2xl">Projekt aussuchen</h3>
+              <p className="mt-2 leading-relaxed text-muted-foreground">
+                Wähle in der Projektwelt ein Modell, das dir gefällt. Für den Anfang empfehlen wir ein Projekt mit dem Badge „Erstes Projekt" oder „Anfänger" – zum Beispiel ein Höschen oder einen BH ohne Bügel.
+              </p>
+              <Button asChild variant="outline" className="mt-6 rounded-full px-6"><Link to="/projekte">Zur Projektwelt</Link></Button>
+            </div>
+            <div className="rounded-lg border border-border bg-card p-8">
+              <span className="font-display text-5xl text-primary">2</span>
+              <h3 className="mt-4 text-2xl">Set bestellen</h3>
+              <p className="mt-2 leading-relaxed text-muted-foreground">
+                Auf der Projektseite stellst du Farbe, Größe und Optionen ein – wir setzen daraus automatisch dein komplettes Materialset zusammen: Schnittmuster, Stoff, Spitze, Gummis und Verschlüsse in den richtigen Mengen. Dein kostenloser Nähkurs liegt schon im Paket.
+              </p>
+              <Button asChild className="mt-6 rounded-full px-6"><Link to="/projekte/bh-rose">Beispiel: BH Rose zusammenstellen</Link></Button>
+            </div>
+          </div>
+          <p className="mt-6 max-w-2xl text-sm text-muted-foreground">
+            Danach heißt es nur noch: nähen. Begleitet wirst du vom kostenlosen Kurs, der Wissenswelt und deinem Nähbuddy – du bist nie allein.
+          </p>
+        </div>
+      </section>
+
       {/* 2 – Wähle dein Nähprojekt (mit Schwierigkeits-Badge je Karte) */}
       <section className="mx-auto max-w-7xl px-4 py-16 lg:px-8">
         <div className="flex items-end justify-between">
