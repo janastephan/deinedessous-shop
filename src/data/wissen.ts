@@ -8,7 +8,7 @@ import passform from "@/assets/wissen-passform.jpg";
 import fertig from "@/assets/wissen-fertig.jpg";
 import bikini from "@/assets/wissen-bikini.jpg";
 
-export const WISSEN_CATEGORIES = ["Kurse", "Passform", "Verarbeitung", "Materialwissen", "Sonstiges"] as const;
+export const WISSEN_CATEGORIES = ["Kurse", "Passform", "Verarbeitung", "Materialwissen", "Schnittanpassung", "Sonstiges"] as const;
 export type WissenCategory = (typeof WISSEN_CATEGORIES)[number];
 
 /** A rendered article body block. Articles without a body keep the "Beitragstext folgt" placeholder. */
@@ -58,6 +58,7 @@ const AUSWAHL: Record<WissenCategory, BildSchluessel[]> = {
   Passform: ["passform", "messen", "fertig"],
   Verarbeitung: ["naehmaschine", "zuschneiden", "material"],
   Materialwissen: ["material", "fertig", "passform"],
+  Schnittanpassung: ["schnittmuster", "passform"],
   Sonstiges: ["fertig", "material", "naehmaschine"],
 };
 
@@ -160,6 +161,7 @@ const TIPPS: Record<WissenCategory, string[]> = {
   Passform: ["Notiere deine Maße und gleiche sie mit der Größentabelle ab.", "Mach lieber zuerst ein Probeteil aus günstigem Stoff.", "Kleine Änderungen am Schnitt wirken sich schnell stark aus."],
   Verarbeitung: ["Teste Stiche und Spannung immer erst an einem Stoffrest.", "Arbeite mit scharfer Schere und passenden Nadeln.", "Stecke lieber mit Klammern als mit Nadeln."],
   Materialwissen: ["Fühl das Material: Dehnung und Rückstellung zeigen die Qualität.", "Wasche Stoffe vor dem Zuschnitt so, wie du das fertige Teil pflegen willst.", "Kaufe lieber etwas mehr Material, dann bleibt Platz für Fehler."],
+  Schnittanpassung: ["Notiere deine Maße und gleiche sie mit der Größentabelle ab.", "Mach lieber zuerst ein Probeteil aus günstigem Stoff."],
   Sonstiges: ["Sammle deine Lieblingsprojekte an einem Ort.", "Frag im Zweifel unseren Nähbuddy.", "Teile deine Ergebnisse mit der Community."],
 };
 const beispielText = (title: string, category: WissenCategory): ArticleBlock[] => {
@@ -193,4 +195,34 @@ export const ARTICLES: Article[] = [
 
 export const getArticle = (slug: string) => ARTICLES.find((x) => x.slug === slug);
 export const filterArticles = (category?: string) =>
-  category ? ARTICLES.filter((x) => x.category === category) : ARTICLES;
+  category === "Schnittanpassung"
+    ? ARTICLES.filter((x) => /schnitt.*anpass|passe.*schnitt/i.test(x.title))
+    : category ? ARTICLES.filter((x) => x.category === category) : ARTICLES;
+
+export type MenuEntry = {
+  label: string;
+  to: "/projekte" | "/kategorie/$cat" | "/projekte/$slug" | "/materialien" | "/materialien/$group" | "/wissenswelt" | "/projektkurse" | "/mass-nehmen" | "/buegel" | "/wissen/$slug" | "/naeh-guide/$slug" | "/community" | "/abo";
+  cat?: string; slug?: string; group?: string; category?: string;
+  children?: MenuEntry[];
+};
+
+export const WISSEN_MENU: MenuEntry[] = [
+  { label: "Alle Wissensartikel", to: "/wissenswelt" },
+  { label: "Alle Projektkurse", to: "/projektkurse", children: [
+    { label: "Sets", to: "/projektkurse", category: "set" },
+    { label: "BHs", to: "/projektkurse", category: "bh" },
+    { label: "Höschen", to: "/projektkurse", category: "hoeschen" },
+    { label: "Bodys", to: "/projektkurse", category: "body" },
+    { label: "Bikinis", to: "/projektkurse", category: "bikini" },
+    { label: "Badeanzüge", to: "/projektkurse", category: "badeanzug" },
+  ] },
+  { label: "Erste Schritte", to: "/wissenswelt", children: [
+    { label: "Richtig Maß nehmen", to: "/mass-nehmen" },
+    { label: "Das richtige Schnittmuster wählen", to: "/wissen/$slug", slug: "das-richtige-schnittmuster-finden" },
+    { label: "Den richtigen Bügel wählen", to: "/buegel" },
+    { label: "Kurs: Dein erstes Set nähen", to: "/naeh-guide/$slug", slug: "set" },
+  ] },
+  ...["Materialwissen", "Schnittanpassung", "Verarbeitung", "Passform"].map((category): MenuEntry => ({
+    label: category, to: "/wissenswelt", category,
+  })),
+];
