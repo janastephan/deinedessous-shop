@@ -1,5 +1,4 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { cn } from "@/lib/utils";
 import { CATEGORIES, COLORS, PRODUCTS, colorLabel } from "@/data/catalog";
 import { formatPrice } from "@/lib/configurator";
 import { ProductThumb, StockBadge, Swatch } from "@/components/shop/ProductThumb";
@@ -33,7 +32,7 @@ function Materials() {
   const search = Route.useSearch();
   const navigate = Route.useNavigate();
   const cat = search.category || "alle";
-  const activeColor = COLORS.some((c) => c.id === search.color) ? search.color : "";
+  const activeColor = COLORS.some((c) => c.id === search.color) ? search.color ?? "" : "";
   const items = filterCatalog(PRODUCTS, PROJECTS, { ...search, color: activeColor });
   const update = (key: "project" | "level" | "experience" | "color", value: string) => navigate({ search: (prev) => ({ ...prev, [key]: value === "all" ? "" : value }), resetScroll: false });
   const selectors = [
@@ -49,7 +48,7 @@ function Materials() {
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
           {selectors.map((filter) => <div key={filter.key}>
             <p id={`catalog-${filter.key}`} className="mb-2 text-sm font-medium">{filter.label}</p>
-            <Select value={filter.options.some((o) => o.value === search[filter.key]) ? search[filter.key] : "all"} onValueChange={(value) => update(filter.key, value)}>
+            <Select value={filter.options.some((o) => o.value === search[filter.key]) ? search[filter.key] ?? "all" : "all"} onValueChange={(value) => update(filter.key, value)}>
               <SelectTrigger aria-labelledby={`catalog-${filter.key}`}><SelectValue /></SelectTrigger>
               <SelectContent><SelectItem value="all">{filter.all}</SelectItem>{filter.options.map((o) => <SelectItem key={o.value} value={o.value}>{o.label}</SelectItem>)}</SelectContent>
             </Select>
