@@ -31,6 +31,7 @@ import { Route as VersandRouteImport } from './routes/versand'
 import { Route as WiderrufRouteImport } from './routes/widerruf'
 import { Route as WissensweltRouteImport } from './routes/wissenswelt'
 import { Route as KategorieCatRouteImport } from './routes/kategorie.$cat'
+import { Route as MaterialienIndexRouteImport } from './routes/materialien.index'
 import { Route as MaterialienGroupRouteImport } from './routes/materialien.$group'
 import { Route as NaehGuideIndexRouteImport } from './routes/naeh-guide.index'
 import { Route as NaehGuideSlugRouteImport } from './routes/naeh-guide.$slug'
@@ -149,6 +150,11 @@ const KategorieCatRoute = KategorieCatRouteImport.update({
   path: '/kategorie/$cat',
   getParentRoute: () => rootRouteImport,
 } as any)
+const MaterialienIndexRoute = MaterialienIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => MaterialienRoute,
+} as any)
 const MaterialienGroupRoute = MaterialienGroupRouteImport.update({
   id: '/$group',
   path: '/$group',
@@ -213,6 +219,7 @@ export interface FileRoutesByFullPath {
   '/projekte/$slug': typeof ProjekteSlugRoute
   '/specials/$slug': typeof SpecialsSlugRoute
   '/wissen/$slug': typeof WissenSlugRoute
+  '/materialien/': typeof MaterialienIndexRoute
   '/naeh-guide/': typeof NaehGuideIndexRoute
   '/projekte/': typeof ProjekteIndexRoute
 }
@@ -229,7 +236,6 @@ export interface FileRoutesByTo {
   '/jobs': typeof JobsRoute
   '/kasse': typeof KasseRoute
   '/mass-nehmen': typeof MassNehmenRoute
-  '/materialien': typeof MaterialienRouteWithChildren
   '/mein-club': typeof MeinClubRoute
   '/naehbuddy': typeof NaehbuddyRoute
   '/projektkurse': typeof ProjektkurseRoute
@@ -244,6 +250,7 @@ export interface FileRoutesByTo {
   '/projekte/$slug': typeof ProjekteSlugRoute
   '/specials/$slug': typeof SpecialsSlugRoute
   '/wissen/$slug': typeof WissenSlugRoute
+  '/materialien': typeof MaterialienIndexRoute
   '/naeh-guide': typeof NaehGuideIndexRoute
   '/projekte': typeof ProjekteIndexRoute
 }
@@ -276,6 +283,7 @@ export interface FileRoutesById {
   '/projekte/$slug': typeof ProjekteSlugRoute
   '/specials/$slug': typeof SpecialsSlugRoute
   '/wissen/$slug': typeof WissenSlugRoute
+  '/materialien/': typeof MaterialienIndexRoute
   '/naeh-guide/': typeof NaehGuideIndexRoute
   '/projekte/': typeof ProjekteIndexRoute
 }
@@ -309,6 +317,7 @@ export interface FileRouteTypes {
     | '/projekte/$slug'
     | '/specials/$slug'
     | '/wissen/$slug'
+    | '/materialien/'
     | '/naeh-guide/'
     | '/projekte/'
   fileRoutesByTo: FileRoutesByTo
@@ -325,7 +334,6 @@ export interface FileRouteTypes {
     | '/jobs'
     | '/kasse'
     | '/mass-nehmen'
-    | '/materialien'
     | '/mein-club'
     | '/naehbuddy'
     | '/projektkurse'
@@ -340,6 +348,7 @@ export interface FileRouteTypes {
     | '/projekte/$slug'
     | '/specials/$slug'
     | '/wissen/$slug'
+    | '/materialien'
     | '/naeh-guide'
     | '/projekte'
   id:
@@ -371,6 +380,7 @@ export interface FileRouteTypes {
     | '/projekte/$slug'
     | '/specials/$slug'
     | '/wissen/$slug'
+    | '/materialien/'
     | '/naeh-guide/'
     | '/projekte/'
   fileRoutesById: FileRoutesById
@@ -562,6 +572,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof KategorieCatRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/materialien/': {
+      id: '/materialien/'
+      path: '/'
+      fullPath: '/materialien/'
+      preLoaderRoute: typeof MaterialienIndexRouteImport
+      parentRoute: typeof MaterialienRoute
+    }
     '/materialien/$group': {
       id: '/materialien/$group'
       path: '/$group'
@@ -616,10 +633,12 @@ declare module '@tanstack/react-router' {
 
 interface MaterialienRouteChildren {
   MaterialienGroupRoute: typeof MaterialienGroupRoute
+  MaterialienIndexRoute: typeof MaterialienIndexRoute
 }
 
 const MaterialienRouteChildren: MaterialienRouteChildren = {
   MaterialienGroupRoute: MaterialienGroupRoute,
+  MaterialienIndexRoute: MaterialienIndexRoute,
 }
 
 const MaterialienRouteWithChildren = MaterialienRoute._addFileChildren(
