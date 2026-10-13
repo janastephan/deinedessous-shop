@@ -24,10 +24,16 @@ export const NAV: MenuEntry[] = [
     ],
   },
   { label: "Materialien", to: "/materialien", children: [
+    { label: "Specials", to: "/kategorie/$cat", cat: "specials" },
+    { label: "Alle Materialien", to: "/materialien" },
     ...MATERIAL_GROUPS.map((group): MenuEntry => ({ label: group.label, to: "/materialien/$group", group: group.slug })),
-    { label: "Alle Einzelmaterialien", to: "/materialien" },
+    { label: "Gutscheine", to: "/gutscheine" },
   ] },
   { label: "Wissenswelt", to: "/wissenswelt", children: WISSEN_MENU },
-  { label: "Community", to: "/community" },
+  { label: "Community", to: "/community", children: [
+    { label: "Community", to: "/community" },
+    { label: "Sewalong", to: "/sew-a-week" },
+    { label: "BRA LETTER", to: "/", hash: "bra-letter" },
+  ] },
   { label: "Club", to: "/abo" },
 ];
