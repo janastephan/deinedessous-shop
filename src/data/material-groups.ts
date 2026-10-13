@@ -37,7 +37,7 @@ export const MATERIAL_GROUPS: MaterialGroup[] = [
   },
   {
     slug: "verschluesse",
-    label: "Verschlüsse",
+    label: "Verschlüsse, Ringe & Schieber",
     intro: "BH-Verschlüsse in verschiedenen Reihen sowie Ringe und Schieber.",
     categories: ["verschluesse", "ringe-schieber"],
   },

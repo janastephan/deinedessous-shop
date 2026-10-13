@@ -1,0 +1,23 @@
+import { expect, it } from "vitest";
+import type { Product } from "@/data/types";
+import { filterMaterials } from "@/lib/material-filters";
+
+const samples: Product[] = [
+  { id: "lace", name: "Test", category: "spitze", price: 0, unit: "m", stock: "in_stock", colors: ["rot", "blau"], colorCodes: { rot: "TEST-R", blau: "TEST-B" } },
+  { id: "elastic", name: "Test", category: "velourgummi", price: 0, unit: "m", stock: "in_stock", colors: ["blau"] },
+];
+it("filters materials by colour", () => {
+  expect(filterMaterials(samples, "rot").map((p) => p.id)).toEqual(["lace"]);
+});
+it("filters exact colour codes ignoring case and whitespace", () => {
+  expect(filterMaterials(samples, "", " test-r ").map((p) => p.id)).toEqual(["lace"]);
+});
+it("requires colour and code on the same variant", () => {
+  expect(filterMaterials(samples, "blau", "TEST-R")).toEqual([]);
+});
+it("never invents missing colour codes", () => {
+  expect(filterMaterials(samples, "", "missing")).toEqual([]);
+});
+it("resets both filters", () => {
+  expect(filterMaterials(samples)).toEqual(samples);
+});
