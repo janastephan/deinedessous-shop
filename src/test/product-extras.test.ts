@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { PROJECTS } from "@/data/projects";
 import { PRODUCTS } from "@/data/catalog";
-import { missingLines, projectUsingProduct, relatedProducts } from "@/lib/product-extras";
+import { missingLines, projectUsingPattern, projectUsingProduct, relatedProducts, assembleLabel } from "@/lib/product-extras";
 
 describe("product extras", () => {
   it("finds a BH project using a BOM product and lists the rest as missing", () => {
@@ -15,5 +15,19 @@ describe("product extras", () => {
   it("never recommends the product itself", () => {
     const p = PRODUCTS[0]!;
     expect(relatedProducts(PRODUCTS, p, [p.category]).some((x) => x.id === p.id)).toBe(false);
+  });
+  it("maps each pattern to an example project, preferring a BH", () => {
+    const patterns = PRODUCTS.filter((p) => p.category === "schnittmuster");
+    expect(patterns.length).toBeGreaterThan(0);
+    for (const pat of patterns) {
+      const project = projectUsingPattern(PROJECTS, pat.id);
+      expect(project, `no project uses ${pat.id}`).toBeDefined();
+      expect(project!.patternProductId === pat.id
+        || project!.patternParts?.some((part) => part.patternProductId === pat.id)).toBe(true);
+    }
+    expect(projectUsingPattern(PROJECTS, "pat-rose")!.slug).toBe("bh-rose");
+    expect(projectUsingPattern(PROJECTS, "pat-liv")!.slug).toBe("bh-liv");
+    expect(assembleLabel("bh")).toBe("BH Set zusammenstellen");
+    expect(assembleLabel("bikini")).toBe("Bikini zusammenstellen");
   });
 });
