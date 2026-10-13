@@ -1,6 +1,7 @@
 # Requested changes
+- [ ] Alle Materialien: Filter nach Projekt, Schwierigkeit, Farbe, Farbcode und Erfahrung (gleiche vier Level) ergänzen und prüfen.
 - [x] Schnittmuster: kombinierbare Projekt- und Schwierigkeitsfilter ergänzt, 11 Tests bestanden und Desktop/Handy im Browser geprüft.
-- [ ] Verschlüsse in „Verschlüsse, Ringe & Schieber“ umbenennen; Farbe und Farbcode bei Spitze & Stoffe, Verschlüssen sowie Gummis & Bändern filtern und prüfen. Echte Farbcodes fehlen noch.
+- [x] Verschlüsse in „Verschlüsse, Ringe & Schieber“ umbenannt; Farbe und Farbcode bei Spitze & Stoffe, Verschlüssen sowie Gummis & Bändern ergänzt und geprüft. Echte Farbcodes fehlen noch.
 - [x] Community: Sewalong und BRA LETTER; Materialien: Specials und Alle Materialien oben, Gutscheine unten; Hauptbutton Nähbuddy statt Sewalong, Desktop und Handy geprüft. Gutscheinangebot bleibt als Entwurf ohne erfundene Werte.
 - [x] Projektwelt und Wissenswelt: gewünschte verschachtelte Untermenüs auf Desktop und Handy, vorhandene Projekte und passende Wissens-/Kursziele verlinkt und im Browser geprüft; 55 Tests grün.
 - [x] Über „Du möchtest deine Materialien selbst zusammenstellen?“: zwei Knöpfe (grau links „Set weiter individualisieren und Materialien anpassen“, bordeaux rechts „Fertig! Auswahl so in den Warenkorb legen“) immer dann, wenn nicht „Individuell wählen“ gewählt ist; der Materialbereich bleibt ausgeblendet, bis der graue Knopf oder „Individuell wählen“ geklickt wurde.
