@@ -3,6 +3,7 @@ import { useState } from "react";
 import { CATEGORIES, COLORS, PRODUCTS, colorLabel } from "@/data/catalog";
 import { MATERIAL_GROUPS } from "@/data/material-groups";
 import { formatPrice } from "@/lib/configurator";
+import { formatMeter, salesLengths, salesUnits } from "@/lib/material-units";
 import { ProductThumb, StockBadge, Swatch } from "@/components/shop/ProductThumb";
 import { Button } from "@/components/ui/button";
 import { useCart } from "@/lib/cart";
@@ -47,7 +48,9 @@ function ProductPage() {
   const product = PRODUCTS.find((p) => p.id === id);
   const { addLines, setOpen } = useCart();
   const [color, setColor] = useState<ColorId | undefined>(product?.colors[0]);
+  const lengths = product ? salesLengths(product) : undefined;
   const [qty, setQty] = useState(1);
+  const [len, setLen] = useState<number | undefined>(lengths?.[0]);
   if (!product) return <ProductNotFound />;
 
   const group = MATERIAL_GROUPS.find(
