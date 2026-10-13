@@ -10,6 +10,7 @@
 <!-- LOVABLE:END -->
 
 ## Architecture rules
+- Pattern catalog filters use the pure `pattern-filters` helper and project pattern IDs (including both parts) with URL search state, so shared articles stay deduplicated and combined filters match one project.
 - Desktop and mobile navigation render one recursive menu tree from `src/data/navigation.ts` and the knowledge-menu definitions in `src/data/wissen.ts`, so category expansion and destinations stay identical across screen sizes.
 - BH dropdown, phone navigation and the category filter bar share one URL search contract (`size`, `difficulty`, plus the open panel `f`) applied by the pure `project-filters` helper, so linked and clicked selections stay consistent and shareable.
 - Domain data (projects, products, BOMs, compatibility) lives in `src/data/*` as plain typed data; UI never hardcodes materials — so Shopify/Pickware can replace the data source later.
