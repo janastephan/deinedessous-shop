@@ -16,6 +16,9 @@ export interface MaterialGroup {
   excludeProducts?: string[];
 }
 
+/** Gruppen, deren Übersichtsseite kombinierte Filter nach Farbe und Farbcode anbietet. */
+export const COLOR_FILTER_GROUPS = ["spitze-stoffe", "verschluesse", "gummis-baender", "veredeln"];
+
 export const MATERIAL_GROUPS: MaterialGroup[] = [
   {
     slug: "schnittmuster",

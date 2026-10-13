@@ -1,11 +1,14 @@
 import { expect, it } from "vitest";
-import { MATERIAL_GROUPS, getMaterialGroup } from "@/data/material-groups";
+import { COLOR_FILTER_GROUPS, MATERIAL_GROUPS, getMaterialGroup } from "@/data/material-groups";
 import { NAV } from "@/data/navigation";
 
 it("places decoration immediately before wires", () => {
   const slugs = MATERIAL_GROUPS.map((g) => g.slug);
   expect(slugs.indexOf("veredeln")).toBe(slugs.indexOf("buegel-passbuegelsets") - 1);
   expect(slugs).toContain("veredeln");
+});
+it("offers color and code filters on the finishing page", () => {
+  expect(COLOR_FILTER_GROUPS).toContain("veredeln");
 });
 it("links finishing directly without a submenu", () => {
   const item = NAV.find((entry) => entry.to === "/materialien")?.children?.find((entry) => entry.group === "veredeln");
