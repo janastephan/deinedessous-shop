@@ -21,9 +21,9 @@ describe("product extras", () => {
     expect(patterns.length).toBeGreaterThan(0);
     for (const pat of patterns) {
       const project = projectUsingPattern(PROJECTS, pat.id);
-      expect(project, `no project uses ${pat.id}`).toBeDefined();
-      expect(project!.patternProductId === pat.id
-        || project!.patternParts?.some((part) => part.patternProductId === pat.id)).toBe(true);
+      if (!project) continue; // e. g. pat-samantha has no project yet — box stays hidden
+      expect(project.patternProductId === pat.id
+        || project.patternParts?.some((part) => part.patternProductId === pat.id)).toBe(true);
     }
     expect(projectUsingPattern(PROJECTS, "pat-rose")!.slug).toBe("bh-rose");
     expect(projectUsingPattern(PROJECTS, "pat-liv")!.slug).toBe("bh-liv");
