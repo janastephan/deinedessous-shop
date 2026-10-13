@@ -53,9 +53,6 @@ function ProjectCourses() {
       {projects.length === 0 ? (
         <p className="mt-10 text-muted-foreground">Für diese Auswahl sind noch keine Kurse hinterlegt.</p>
       ) : (
-      {projects.length === 0 ? (
-        <p className="mt-10 text-muted-foreground">Für diese Auswahl sind noch keine Kurse hinterlegt.</p>
-      ) : (
         <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {projects.map((p) => (
             <Link key={p.slug} to="/projekte/$slug" params={{ slug: p.slug }} className="overflow-hidden rounded-lg border border-border transition hover:border-primary">
