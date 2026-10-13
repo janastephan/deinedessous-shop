@@ -12,9 +12,9 @@ import { RotateCcw } from "lucide-react";
 const GROUPS = MATERIAL_GROUPS;
 
 export const Route = createFileRoute("/materialien/$group")({
-  validateSearch: (search: Record<string, unknown>) => ({
-    project: typeof search["project"] === "string" ? search["project"] : "",
-    level: typeof search["level"] === "string" ? search["level"] : "",
+  validateSearch: (search: Record<string, unknown>): { project?: string; level?: string } => ({
+    ...(typeof search["project"] === "string" ? { project: search["project"] } : {}),
+    ...(typeof search["level"] === "string" || typeof search["level"] === "number" ? { level: String(search["level"]) } : {}),
   }),
   loader: ({ params }) => {
     const group = getMaterialGroup(params.group);
