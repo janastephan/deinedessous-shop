@@ -50,9 +50,9 @@ function ProjectCourses() {
         {levelChip()}
         {PATTERN_LEVELS.map((option) => levelChip(Number(option.value)))}
       </div>
-    </section>
-  );
-}
+      {projects.length === 0 ? (
+        <p className="mt-10 text-muted-foreground">Für diese Auswahl sind noch keine Kurse hinterlegt.</p>
+      ) : (
       {projects.length === 0 ? (
         <p className="mt-10 text-muted-foreground">Für diese Auswahl sind noch keine Kurse hinterlegt.</p>
       ) : (
