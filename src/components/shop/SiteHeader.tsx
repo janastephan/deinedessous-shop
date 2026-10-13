@@ -63,7 +63,7 @@ function SearchBox() {
   );
 }
 
-function MenuLink({ item, onClose, children, className }: { item: MenuEntry; onClose?: () => void; children?: ReactNode; className?: string }) {
+function MenuLink({ item, onClose, children, className }: { item: MenuEntry; onClose?: (() => void) | undefined; children?: ReactNode; className?: string }) {
   const shared = { onClick: onClose, className, children: children ?? item.label };
   switch (item.to) {
     case "/kategorie/$cat": return <Link to={item.to} params={{ cat: item.cat ?? "" }} search={{}} {...shared} />;
@@ -72,12 +72,12 @@ function MenuLink({ item, onClose, children, className }: { item: MenuEntry; onC
     case "/naeh-guide/$slug": return <Link to={item.to} params={{ slug: item.slug ?? "" }} {...shared} />;
     case "/materialien/$group": return <Link to={item.to} params={{ group: item.group ?? "" }} {...shared} />;
     case "/wissenswelt": return <Link to={item.to} search={{ kat: item.category }} {...shared} />;
-    case "/projektkurse": return <Link to={item.to} search={{ kat: item.category }} {...shared} />;
+    case "/projektkurse": return <Link to={item.to} search={item.category ? { kat: item.category } : {}} {...shared} />;
     default: return <Link to={item.to} {...shared} />;
   }
 }
 
-function MenuBranch({ item, onClose, mobile = false }: { item: MenuEntry; onClose?: () => void; mobile?: boolean }) {
+function MenuBranch({ item, onClose, mobile = false }: { item: MenuEntry; onClose?: (() => void) | undefined; mobile?: boolean }) {
   const [open, setOpen] = useState(false);
   if (!item.children?.length) {
     return <MenuLink item={item} onClose={onClose} className="block rounded px-2 py-2 text-sm hover:bg-secondary hover:text-primary" />;

@@ -5,7 +5,7 @@ import { PROJECTS } from "@/data/projects";
 
 export const Route = createFileRoute("/projektkurse")({
   validateSearch: (search: Record<string, unknown>): { kat?: string } => ({
-    kat: typeof search.kat === "string" ? search.kat : undefined,
+    ...(typeof search["kat"] === "string" ? { kat: search["kat"] } : {}),
   }),
   head: () => ({
     meta: [
