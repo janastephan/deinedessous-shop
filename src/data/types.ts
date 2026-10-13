@@ -35,6 +35,8 @@ export interface Product {
   unit: string;
   /** empty = colour neutral (patterns, needles…) */
   colors: ColorId[];
+  /** Supplier colour codes per available colour; absent until real codes are supplied. */
+  colorCodes?: Partial<Record<ColorId, string>>;
   /** size groups this article fits; undefined = all */
   sizeGroups?: number[];
   stock: StockStatus;
