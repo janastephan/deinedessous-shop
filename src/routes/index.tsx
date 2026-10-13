@@ -124,7 +124,7 @@ function Index() {
               <p className="mt-2 leading-relaxed text-muted-foreground">
                 Auf der Projektseite stellst du Farbe, Größe und Optionen ein – wir setzen daraus automatisch dein komplettes Materialset zusammen: Schnittmuster, Stoff, Spitze, Gummis und Verschlüsse in den richtigen Mengen. Dein kostenloser Nähkurs liegt schon im Paket.
               </p>
-              <Button asChild className="mt-6 rounded-full px-6"><Link to="/projekte/bh-rose">Beispiel: BH Rose zusammenstellen</Link></Button>
+              <Button asChild className="mt-6 rounded-full px-6"><Link to="/projekte/$slug" params={{ slug: "bh-rose" }}>Beispiel: BH Rose zusammenstellen</Link></Button>
             </div>
           </div>
           <p className="mt-6 max-w-2xl text-sm text-muted-foreground">
