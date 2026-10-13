@@ -73,17 +73,7 @@ function Materials() {
       </div>
       {items.length === 0 && <p className="mt-8 text-muted-foreground">Für diese Auswahl sind noch keine Materialien hinterlegt.</p>}
       <div className="mt-6 grid grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-4">
-        {items.map((p) => (
-          <Link key={p.id} to="/materialien/artikel/$id" params={{ id: p.id }} className="group block overflow-hidden rounded-lg border border-border bg-card transition-shadow hover:shadow-md">
-            <ProductThumb product={p} color={matchingMaterialColor(p, activeColor, search.code)} className="aspect-square w-full" />
-            <div className="p-4">
-              <h3 className="font-sans text-sm font-normal group-hover:text-primary">{p.name}</h3>
-              <div className="mt-2 flex flex-wrap gap-1">{p.colors.map((c) => <Swatch key={c} color={c} className="size-4" />)}</div>
-              <p className="sr-only">{p.colors.map(colorLabel).join(", ")}</p>
-              <div className="mt-2 flex justify-between"><span>{formatPrice(p.price)} <span className="text-xs text-muted-foreground">/ {p.unit}</span></span><StockBadge stock={p.stock} /></div>
-            </div>
-          </Link>
-        ))}
+        {items.map((p) => <MaterialCard key={p.id} product={p} thumbColor={matchingMaterialColor(p, activeColor, search.code)} />)}
       </div>
     </section>
   );
