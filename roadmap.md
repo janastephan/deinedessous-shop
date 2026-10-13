@@ -1,4 +1,5 @@
 # Requested changes
+- [ ] Projektwelt und Wissenswelt: gewünschte verschachtelte Untermenüs auf Desktop und Handy, vorhandene Projekte und passende Wissens-/Kursziele verlinken und prüfen.
 - [x] Über „Du möchtest deine Materialien selbst zusammenstellen?“: zwei Knöpfe (grau links „Set weiter individualisieren und Materialien anpassen“, bordeaux rechts „Fertig! Auswahl so in den Warenkorb legen“) immer dann, wenn nicht „Individuell wählen“ gewählt ist; der Materialbereich bleibt ausgeblendet, bis der graue Knopf oder „Individuell wählen“ geklickt wurde.
 - [x] Hero-Bild von Set Hannah + Liv wechselt mit der gewählten Farbe (zwölf Farbfassungen als KI-Beispiele); bei „Individuell wählen" wird das ursprüngliche Foto gezeigt, andere Projekte bleiben unverändert.
 - [x] Eigener Farbfilter mit „Alle Farben“ und zwölf Farbpunkten oberhalb des Materialkatalogs; Filter und Rücksetzen im Browser geprüft, Projektfarbe bleibt unverändert.

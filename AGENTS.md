@@ -10,6 +10,7 @@
 <!-- LOVABLE:END -->
 
 ## Architecture rules
+- Desktop and mobile navigation render one recursive menu tree from `src/data/navigation.ts` and the knowledge-menu definitions in `src/data/wissen.ts`, so category expansion and destinations stay identical across screen sizes.
 - BH dropdown, phone navigation and the category filter bar share one URL search contract (`size`, `difficulty`, plus the open panel `f`) applied by the pure `project-filters` helper, so linked and clicked selections stay consistent and shareable.
 - Domain data (projects, products, BOMs, compatibility) lives in `src/data/*` as plain typed data; UI never hardcodes materials — so Shopify/Pickware can replace the data source later.
 - Configurator logic is pure functions in `src/lib/configurator.ts` (tested in `src/test/configurator.test.ts`); all project pages render the shared `ProjectPage` template.

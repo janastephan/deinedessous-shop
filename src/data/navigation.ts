@@ -1,0 +1,33 @@
+import { PROJECTS } from "@/data/projects";
+import { MATERIAL_GROUPS } from "@/data/material-groups";
+import { WISSEN_MENU, type MenuEntry } from "@/data/wissen";
+
+export const PROJECT_MENU_CATEGORIES = [
+  { label: "Sets", cat: "sets", type: "set" },
+  { label: "BHs", cat: "bhs", type: "bh" },
+  { label: "Höschen", cat: "hoeschen", type: "hoeschen" },
+  { label: "Bodys", cat: "body", type: "body" },
+  { label: "Bikinis", cat: "bikini", type: "bikini" },
+  { label: "Badeanzüge", cat: "badeanzug", type: "badeanzug" },
+] as const;
+
+export const NAV: MenuEntry[] = [
+  {
+    label: "Projektwelt", to: "/projekte", children: [
+      { label: "Alle Projekte", to: "/projekte" },
+      ...PROJECT_MENU_CATEGORIES.map((category): MenuEntry => ({
+        label: category.label, to: "/kategorie/$cat", cat: category.cat,
+        children: PROJECTS.filter((project) => project.type === category.type).map((project) => ({
+          label: project.name, to: "/projekte/$slug", slug: project.slug,
+        })),
+      })),
+    ],
+  },
+  { label: "Materialien", to: "/materialien", children: [
+    ...MATERIAL_GROUPS.map((group): MenuEntry => ({ label: group.label, to: "/materialien/$group", group: group.slug })),
+    { label: "Alle Einzelmaterialien", to: "/materialien" },
+  ] },
+  { label: "Wissenswelt", to: "/wissenswelt", children: WISSEN_MENU },
+  { label: "Community", to: "/community" },
+  { label: "Club", to: "/abo" },
+];
