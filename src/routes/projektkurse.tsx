@@ -5,9 +5,10 @@ import { PROJECTS } from "@/data/projects";
 import { PATTERN_LEVELS, filterCourseProjects } from "@/lib/pattern-filters";
 
 export const Route = createFileRoute("/projektkurse")({
-  validateSearch: (search: Record<string, unknown>): { kat?: string; level?: string } => ({
+  validateSearch: (search: Record<string, unknown>): { kat?: string; level?: number } => ({
     ...(typeof search["kat"] === "string" ? { kat: search["kat"] } : {}),
-    ...(typeof search["level"] === "string" ? { level: search["level"] } : {}),
+    ...(typeof search["level"] === "number" ? { level: search["level"] }
+      : typeof search["level"] === "string" && /^\d+$/.test(search["level"]) ? { level: Number(search["level"]) } : {}),
   }),
   head: () => ({
     meta: [
