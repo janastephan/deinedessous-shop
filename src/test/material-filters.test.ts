@@ -22,6 +22,6 @@ it("resets both filters", () => {
   expect(filterMaterials(samples)).toEqual(samples);
 });
 it.each([1, 2, 3, 4, 5])("filters closures with %i rows", (rows) => {
-  const closures = [2, 3].map((value) => ({ ...samples[0], id: `rows-${value}`, category: "verschluesse" as const, closureRows: value }));
+  const closures: Product[] = [2, 3].map((value) => ({ id: `rows-${value}`, name: "Test", price: 0, unit: "Stück", stock: "in_stock", colors: ["rot"], category: "verschluesse", closureRows: value }));
   expect(filterMaterials(closures, "rot", "", rows).map((p) => p.id)).toEqual([2, 3].includes(rows) ? [`rows-${rows}`] : []);
 });
