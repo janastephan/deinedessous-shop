@@ -1,0 +1,81 @@
+# Requested changes
+- [x] Über „Du möchtest deine Materialien selbst zusammenstellen?“: zwei Knöpfe (grau links „Set weiter individualisieren und Materialien anpassen“, bordeaux rechts „Fertig! Auswahl so in den Warenkorb legen“) immer dann, wenn nicht „Individuell wählen“ gewählt ist; der Materialbereich bleibt ausgeblendet, bis der graue Knopf oder „Individuell wählen“ geklickt wurde.
+- [x] Hero-Bild von Set Hannah + Liv wechselt mit der gewählten Farbe (zwölf Farbfassungen als KI-Beispiele); bei „Individuell wählen" wird das ursprüngliche Foto gezeigt, andere Projekte bleiben unverändert.
+- [x] Eigener Farbfilter mit „Alle Farben“ und zwölf Farbpunkten oberhalb des Materialkatalogs; Filter und Rücksetzen im Browser geprüft, Projektfarbe bleibt unverändert.
+- [x] Bügelgrößen 1–13 (nur mit Bügel), sechs Trägerbreiten, fünf Verschlussreihen und projektabhängige Gummibreite ergänzt; 25 Tests bestanden und Auswahl im Browser geprüft. Artikelzuordnung bleibt ausdrücklich Demo.
+- [x] Place accessories before the individual material catalog.
+- [x] Offer the optional free Rose course below accessories.
+- [x] Add the first-time Rose preparation tip (recommendation only; kit articles are not in the supplied catalog).
+- [x] Verify selection and cart behavior (11 tests passed; live course selection adds one zero-price course).
+- [x] Start page: hero button now "Alle Projekte entdecken" linking to a new /projekte overview; the Einzelmaterialien button was removed.
+- [x] Project overview: filter chips (Alle, BH, Höschen, Sets, Body, Bikini, Badeanzug) above the cards, with an empty state for categories that have no pattern yet.
+- [x] Menu: "Dessous-Sets" becomes "Specials", add "Sets", labels BH/Höschen/Body/Bikini/Badeanzug; Wissenswelt as grey chip, Nähbuddy as red chip.
+- [x] Menu: remove Korsage.
+- [x] Logo (transparent PNG) replaces the wordmark in the header and in the footer; footer logo sized to about three quarters of the column, left-aligned with the text under it.
+- [x] Footer links replaced: Alle Projekte, Impressum, Datenschutz, Widerrufsbelehrung, AGB, Abbestellen — with new draft pages for the four legal/unsubscribe routes.
+- [x] Menu: add "Community" as a plain text link after the separator, before the Wissenswelt chip (desktop and phone menu); new /community page.
+- [x] Menu: add "Abo" as a plain text link before Community (desktop and phone menu); new /abo page kept empty until Jana defines the subscription contents.
+- [x] Menu: "Specials" gets a sub-menu with "Alle Specials" and "Adventskalender" (desktop dropdown and phone menu); new /adventskalender page with 24 placeholder doors.
+- [x] Header strip: replaced the claim/prototype note with the Sew a Week message and a "Jetzt für 0€ anmelden" button linking to a new /sew-a-week page (form not connected yet).
+
+- [x] BH-Menü: drei Spalten mit Alle Projekte/Rose/Liv/Penelope, Größengruppen 1–5 und vier Schwierigkeitslevel; Desktop und Handy geprüft, neun Filtertests bestanden. Profi hat noch keine Projekte in den bestehenden Demo-Daten.
+- [x] Kategorieseite: Filterleiste über den Projekten mit "Alle Projekte", "Nach Größe" (Größengruppen 1–5) und "Nach Schwierigkeitsgrad" (vier Level); Auswahl steht in der URL, 24 Tests bestanden, im Browser geprüft.
+- [x] BH-Menü: "So findest du deine Größe" über den Größengruppen (neue Seite /mass-nehmen) und vierte Spalte mit Bildbox plus Link "Zum Guide: So nähst du BH" (neue Seite /naeh-guide); Panel auf 900 px verbreitert, bei 1085 und 1280 px ohne Überlauf geprüft, Handy-Menü enthält beide Punkte.
+- [x] Specials-Menü: unter Adventskalender die Punkte "Gold trifft Silber", "Valentinstagsgruß" und "Mama & Tochter Zeit" mit eigenen Vorschauseiten; Inhalte, Termine und Preise noch offen (keine erfundenen Angaben).
+- [x] Menü-Box "Alles in einem Projekt": "Einzelmaterialien ansehen" raus, dafür "Projekt wählen, Farbe aussuchen, Lieblingsstoff hinzufügen, los nähen" und der Link "Alle Projekte ansehen" (führt auf /projekte).
+- [x] Sets-Menü: Guide-Box zeigt zwei Links "So nähst du BH" und darunter "So nähst du Höschen" (andere Kategorien bleiben bei einem Guide); im Browser geprüft.
+
+- [x] Wissenswelt-Menü: "Dein erstes Projekt" ist ein aufklappbarer Punkt; die Unterpunkte (BH, Höschen, Body, Bikini, Badeanzug) sieht man erst nach dem Aufklappen.
+- [x] Überall: "Alle Projekte ansehen" wurde durch "Jetzt dein Projekt wählen" ersetzt.
+- [x] Wissenswelt-Menü: ist noch kein erstes Projekt gewählt, zeigt die Mitte "Dein erstes Projekt:" mit BH, Höschen, Body, Bikini und Badeanzug; erst nach der Auswahl erscheinen die sieben Schritte (im Browser geprüft).
+- [x] Nähbuddy-Seite: ganz unten ein Feld „Du möchtest lieber Jana oder jemanden aus unserem Team fragen?" mit E-Mail-Knopf frage@deine.dessous.de.
+- [x] Wissenswelt-Menü: auch Passform, Verarbeitung und Materialwissen sind aufklappbare Punkte mit Pfeil (Klick öffnet/schließt, Hover nicht mehr); im Browser geprüft.
+- [x] „So findest du deine Größe" (/mass-nehmen): Höschen-Teil ergänzt – zwei Maße (Hüftumfang, Bundumfang), Hüftumfang-Tabelle, Bund-Tabelle, Hinweis + Todo für die echte Höschentabelle; im Browser geprüft.
+- [x] „So nähst du …": eigene Anleitungsseiten für BH, Höschen, Body, Bikini, Badeanzug und Set (je mit Schritten und Inhalt); Übersicht unter /naeh-guide, Menü- und Seitenlinks zeigen auf die passende Anleitung; im Browser geprüft.
+- [x] „So findest du deine Größe": über Teil 2 (Höschen) der Punkt „Alle BH Projekte" (dazu „Alle Bikini Projekte"); im Browser geprüft.
+- [x] „So findest du deine Größe" erweitert um Teil 3 „Deine Body- und Badeanzug-Größe" mit Rumpflänge, Hinweis auf die Tabellen aus Teil 1 und 2, Todo für die echten Schnitte; oben ein Feld „BH = Bikinioberteil, Höschen = Bikiniunterteil, Body = Badeanzug"; im Browser geprüft.
+- [x] „So findest du deine Größe": neben „Alle BH Projekte" steht „So nähst du BH", neben den Höschen-Projekten „So nähst du Höschen" (Teil 3 analog mit Body und Badeanzug); im Browser geprüft.
+- [x] „So findest du deine Größe": die Sprungknöpfe oben heißen jetzt „Zum BH- und Bikinioberteil-Teil", „Zum Höschen- und Bikiniunterteil-Teil" und „Zum Body- und Badeanzug-Teil"; Sprungziele im Browser geprüft.
+- [x] „So findest du deine Größe": neben „So nähst du BH" und neben „So nähst du Höschen" steht jeweils auch „So nähst du Bikini"; neben „Höschen-Projekte ansehen" steht jetzt auch „Alle Bikini Projekte"; im Browser geprüft.
+- [x] „So findest du deine Größe": ganz unten unter Teil 3 stehen zwei Bildkarten – links „Alle Projekte entdecken" (zur Projektübersicht), rechts „So nähst du …" (zu den Anleitungen); die alten Textlinks sind weg; im Browser geprüft.
+- [x] „So findest du deine Größe": über der Bildkarte „Alle Projekte entdecken" steht in Rot „Direkt los nähen", über der Bildkarte „So nähst du …" steht „Wissenswelt entdecken"; Farbe und Reihenfolge im Browser geprüft.
+- [x] „So findest du deine Größe": in allen drei Teilen steht über den Punkten 1 und 2 ein breiter Platzhalter (16:9) mit Bild, Abspielzeichen und dem Hinweis „Video-Tutorial folgt – Platzhalter"; Reihenfolge und Darstellung im Browser geprüft.
+- [x] „So findest du deine Größe": die Links unter jedem Teil sind als Ovale mit Rahmen gesetzt – Projekte rot ausgefüllt, Wissenswelt (Näh-Anleitungen) grau; das Label „Wissenswelt entdecken" unten ist ebenfalls grau; Farben im Browser geprüft.
+- [x] Nähbuddy-Seite: in der Box „Lieber persönlich?" steht unter Text und E-Mail-Knopf ein Kontaktformular-Platzhalter mit Vorname, E-Mail-Adresse und Frage (Formular noch nicht angebunden); im Browser geprüft.
+- [x] Specials-Seite: die vier Specials stehen als große, seitengroße Knöpfe untereinander – oben Adventskalender, dann Gold trifft Silber, Valentinstagsgruß und Mama & Tochter Zeit; Reihenfolge, Breite und alle vier Ziele im Browser geprüft.
+- [x] Specials-Knöpfe: vor jedem Text steht jetzt ein quadratisches Bild (Beispielbilder); Größe, Laden und Reihenfolge im Browser geprüft.
+- [x] Specials: ganz oben (Menü und Seite) der Punkt „SEW A WEEK – Eine Woche ein BH: Dein Körper, Dein Schnitt, Dein BH".
+- [x] Specials-Menü: „Sew a Week" steht als eigene bordeauxfarbene Box mit Bild links vor „Alles in einem Projekt" (Panel 880 px, drei Spalten); Klick führt auf /sew-a-week, im Browser geprüft.
+- [x] Wissenswelt-Menü: Ursache war eine 16 px Lücke zwischen Knopf und Menüfeld – behoben, und das Menü öffnet jetzt per Klick (schließt bei zweitem Klick, Escape, Klick daneben und beim Weiterklicken); im Browser geprüft.
+- [x] Beispiele für Body, Bikini und Badeanzug angelegt: Body Cleo + Wibke; Bikini Hannah + Liv, Rose + Franziska, Rosalie & Samantha; Badeanzug Eugenie, Michaela, Kora. Jeweils mit Schnittmuster im Katalog, Materialliste, eigener Anleitungszuordnung und Seitenbild; Menü-, Kategorie- und Projektseiten im Browser geprüft (27 Tests grün).
+- [x] Menüpunkt Wissenswelt per Klick auf- und zuklappbar (Hover öffnet nicht mehr); Zustände im Browser geprüft.
+
+## Waiting on Jana
+- [ ] Real company data for the legal pages (name, address, e-mail, phone, VAT ID, hosting provider, shipping costs, payment provider, competent supervisory authority).
+- [ ] Real prices, quantities and stock levels instead of demo data.
+- [ ] Content for the still empty categories Specials, Sets, Body, Bikini and Badeanzug.
+- [x] Menu: BH mega-menu logic applied to Sets, Höschen, Body, Bikini, Badeanzug with Jana's example project names (entries without a pattern link to the category page).
+- [x] Abo-Seite: Preis, Laufzeit, Kündigung, Versand, offene Antworten mit Platzhaltern
+- [x] Nähbuddy-Seite: als „Buddy, dein bester Freund" positionieren; Sew-Along-/Event-Inhalte raus; drei Kernfragen plus FAQ-Feld.
+- [x] Nähbuddy-Seite: Eyebrow-Text „Dein Freund und Helfer – Buddy" (ersetzt „Persönliche Materialberatung").
+- [x] Größenfenster im Produkt: oben unter der Überschrift der Link „So misst du dich aus" (führt zur Maßnehmen-Seite); der Nähbuddy-Hinweis unten ist klickbar (führt zur Nähbuddy-Seite); im Browser geprüft.
+- [x] Wissensartikel: jedes Artikelfeld in der Liste und jede Artikelseite zeigt ein Bild (8 neue Beispielbilder, nach Thema zugeordnet); 56 Felder im Browser geprüft, 30 Tests grün.
+- [x] Sets & Bikinis: zweites Schnittmuster als eigener Artikel im Warenkorb und in der Stückliste „Alles für…" (je eigene Größenwahl).
+
+- [x] Stückliste bei Sets & Bikinis: zwei Listen (Oberteil / Unterteil) mit schmaler Trennung
+- [x] „Stell dir dein Set zusammen": „Alle Farben" heißt jetzt „Individuell wählen" (bunter Farbkreis); Farben sind Schwarz, Weiß, Creme, Gelb, Rot, Bordeaux, Blau, Hellblau, Grün, Hellgrün, Lila, Braun; im Browser geprüft, 34 Tests grün.
+
+- [x] „Stell dir dein Set zusammen": hinter jeder Bezeichnung ein Info-i mit Aufklapp-Kästchen bei Hover (Bügel, Bügelgröße mit Link zu neuen Passbügelsets-Seite, Trägerbreite, Verschlussbreite, Bund/Unterbrustgummi – jeweils mit Beispielbild); im Browser geprüft.
+- [x] Bügelgrößen mit Seriennummer: Rose und Penelope 9.1–9.13, Set Hannah + Liv 17.1–17.13; Projekte ohne Angabe zeigen weiterhin „Größe 1–13" (Demo).
+- [x] (wurde später ersetzt) Über der Materialauswahl: grauer Knopf „Set weiter individualisieren und Materialien anpassen" (klappt die Materialauswahl aus, vorher eingeklappt) und roter Knopf „Fertig! Auswahl so in den Warenkorb legen"; „Hast du auch an alles gedacht? 🧵" ganz nach unten über „Dein Projekt ist bereit! ❤️"; Hero-Knopf heißt „Mein Set individuell zusammenstellen". Die beiden Knöpfe wurden später wieder entfernt (siehe letzter Eintrag).
+- [x] „Welche Größe brauche ich?“ ist kein Popup mehr, sondern eine schlichte, aufklappbare Zeile (ohne graue Fläche) direkt unter der Größen-Überschrift und über den Auswahlknöpfen; bei Sets und Bikinis mit eigener Tabelle für Oberteil und Unterteil; im Browser geprüft.
+- [x] Klick auf „Individuell wählen" bei den Farben öffnet die Materialauswahl sofort; die Knöpfe „Set weiter individualisieren und Materialien anpassen" und „Fertig! Auswahl so in den Warenkorb legen" entfallen. Klick und Öffnen im Browser geprüft.
+- [x] Kurs-Feld + Tipp-Feld für alle 16 Projekte mit passendem Produktnamen; Tipp mit Checkboxen und Bild für Maßkit und Passbügelset (Demo-Preise).
+- [x] Knöpfe „Set weiter individualisieren…“ (grau) und „Fertig! Auswahl so in den Warenkorb legen“ (rot) stehen immer direkt über „Hast du auch an alles gedacht?“.
+- [x] Kasse als Entwurf unter /kasse (Kontakt, Adresse, Versand/Zahlung als Platzhalter, Bestellübersicht); Warenkorb-Knopf führt dorthin.
+- [x] Warenkorb: unter der Kurs-Box zwei Boxen „Passendes Nähgarn wählen“ (mit Farbauswahl) und „Nähnadeln“.
+- [x] Über-uns: Plattform-Abschnitt heißt „Mehr als ein Onlineshop. Eine Plattform:" mit den vier Kacheln „Projekte, mit denen du wächst", „Wunderschöne Sets alle 6 Wochen direkt zu dir" (Club), „Wissen, das wir mit dir teilen" und „Eine Community, die dich mit Begeisterung ansteckt"; unten heißt der Knopf „Entdecke dein nächstes Projekt".
+- [x] Über-uns: auf der ganzen Seite Beispielbilder statt leerer Foto-Kästen (Hero, Jana, Hände beim Nähen, vier Plattform-Kacheln, Team-Gruppenfoto, sechs Team-Porträts, Abschluss) – als KI-Platzhalter gekennzeichnet.
+- [x] SEW A WEEK: Landingpage nach Jana's hochgeladener Vorlage „LOVABLE-PROMPT_Landingpage_SEW_A_WEEK“ auf /sew-a-week (drei Live-Termine, Anmeldung mit Vorname + E-Mail, Materialhinweise) – Vorlage unter user-uploads://LOVABLE-PROMPT_Landingpage_SEW_A_WEEK_für_pasted.md.
+- [x] SEW A WEEK: gemeinsames Projekt heißt „Rose" statt „Dahlia" (Überschrift, Inhalte der drei Abende, Materialkarte, FAQ, Kurs-Hinweis) und verlinkt auf die Rose-Projektseite.
+- [x] SEW A WEEK: Der Knopf unter den Materialkarten heißt „Rose für die SEW A WEEK individuell zusammenstellen" und führt direkt auf die Rose-Projektseite.

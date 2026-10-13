@@ -1,0 +1,125 @@
+/**
+ * Domain model — mirrors the future Shopify (catalog/cart) + Pickware (stock/BOM) split.
+ * All data in src/data/*.ts is LOCAL DEMO DATA. No shop or ERP is connected yet.
+ */
+
+export type ColorId =
+  | "schwarz"
+  | "weiss"
+  | "creme"
+  | "gelb"
+  | "rot"
+  | "bordeaux"
+  | "blau"
+  | "hellblau"
+  | "gruen"
+  | "hellgruen"
+  | "lila"
+  | "braun";
+
+export type CategoryId =
+  | "schnittmuster" | "spitze" | "lycra" | "powernet" | "charmeuse" | "cupfutter"
+  | "unterbrustgummi" | "velourgummi" | "traegergummi" | "waeschegummi" | "falzgummi"
+  | "verschluesse" | "ringe-schieber" | "buegel" | "buegelband" | "zubehoer" | "kurs";
+
+export type StockStatus = "in_stock" | "low" | "out";
+
+/** Single sellable article. Later: Shopify product/variant + Pickware article (shared stock). */
+export interface Product {
+  id: string; // future: Shopify product GID / Pickware article number
+  name: string;
+  category: CategoryId;
+  /** price per sales unit, in cents */
+  price: number;
+  /** sales unit, e.g. "10 cm", "1 m", "Stück", "Paar" */
+  unit: string;
+  /** empty = colour neutral (patterns, needles…) */
+  colors: ColorId[];
+  /** size groups this article fits; undefined = all */
+  sizeGroups?: number[];
+  stock: StockStatus;
+  description?: string;
+  image?: string;
+  digital?: boolean;
+  /** product facts for the info window; undefined = "folgt" */
+  composition?: string;
+  stretch?: string;
+  dimensions?: string;
+  care?: string;
+  video?: string;
+}
+
+export interface VariantOption {
+  id: string;
+  label: string;
+  /** slots removed when this option is chosen */
+  excludeSlots?: string[];
+  /** override default product of a slot */
+  slotDefaults?: Record<string, string>;
+}
+
+export interface VariantField {
+  id: string;
+  label: string;
+  visibleWhen?: { field: string; value: string };
+  options: VariantOption[];
+}
+
+/** One line of a project's bill of materials (Stückliste). */
+export interface BomLine {
+  slot: string;
+  label: string;
+  defaultProductId: string;
+  /** quantity in sales units per size group — DEMO DATA */
+  qtyBySize: Record<number, number>;
+  /** compatibility rule: which products may replace this slot */
+  alternatives: string[];
+  /** Sets & bikinis: which of the two parts this line belongs to. */
+  part?: "top" | "bottom";
+}
+
+/** One of the two pattern parts of a set or bikini — each with its own size group. */
+export interface PatternPart {
+  label: string; // e.g. "BH Liv", "Höschen Hannah"
+  name: string; // e.g. "Liv"
+  patternProductId: string;
+}
+
+export interface Project {
+  slug: string;
+  type: "bh" | "hoeschen" | "body" | "bikini" | "badeanzug" | "korsage" | "set";
+  name: string;
+  title: string;
+  tagline: string;
+  description: string;
+  cutDescription: string;
+  difficulty: 1 | 2 | 3;
+  sizeGroups: number[];
+  sizeLabels: Record<number, string>;
+  colors: ColorId[];
+  defaultColor: ColorId;
+  images: string[];
+  /** Hero image per chosen colour; falls back to images[0] when a colour has no variant. */
+  heroByColor?: Partial<Record<ColorId, string>>;
+  patternProductId: string;
+  /** Sets & bikinis: both pattern parts, each with its own size (size / size2). */
+  patternParts?: [PatternPart, PatternPart];
+  courseProductId?: string;
+  /** Demo: underwire series shown in the wireSize field, e.g. 17 → "17.1", "17.2", … */
+  wireSeries?: number;
+  variants: VariantField[];
+  bom: BomLine[];
+  ready: boolean;
+}
+
+export interface CartLine {
+  key: string;
+  productId: string;
+  name: string;
+  color?: ColorId | undefined;
+  qty: number;
+  unit: string;
+  unitPrice: number;
+  projectSlug?: string | undefined;
+  note?: string | undefined;
+}

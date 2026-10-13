@@ -1,0 +1,24 @@
+<!-- LOVABLE:BEGIN -->
+> [!IMPORTANT]
+> This project is connected to [Lovable](https://lovable.dev). Avoid rewriting
+> published git history — force pushing, or rebasing/amending/squashing commits
+> that are already pushed — as it rewrites history on Lovable's side and the
+> user will likely lose their project history.
+>
+> Commits you push to the connected branch sync back to Lovable and show up in
+> the editor, so keep the branch in a working state.
+<!-- LOVABLE:END -->
+
+## Architecture rules
+- BH dropdown, phone navigation and the category filter bar share one URL search contract (`size`, `difficulty`, plus the open panel `f`) applied by the pure `project-filters` helper, so linked and clicked selections stay consistent and shareable.
+- Domain data (projects, products, BOMs, compatibility) lives in `src/data/*` as plain typed data; UI never hardcodes materials — so Shopify/Pickware can replace the data source later.
+- Configurator logic is pure functions in `src/lib/configurator.ts` (tested in `src/test/configurator.test.ts`); all project pages render the shared `ProjectPage` template.
+- Project option definitions are derived from BOM capabilities in `src/data/project-options.ts`; conditional fields use `visibleWhen` so wire sizes appear only with wires, without fabricating catalog articles or prices.
+- Project bundles are composed of real single articles only (no bundle SKUs) — needed for per-article picking and shared stock.
+- Cart is a demo client-side store (`src/lib/cart.tsx`); integration status is documented in `INTEGRATIONS.md`.
+- Optional project courses are composed by the pure configurator alongside article selections and require the matching pattern; this keeps project selection and cart eligibility consistent.
+- Legal, account, company-info and community info areas (Impressum, Datenschutz, Widerruf, AGB, Abbestellen, Über uns, Jobs, Community FAQ) use the shared `src/components/shop/LegalPage.tsx` helpers and mark every company-specific value with `<Todo>` instead of inventing data — so the drafts stay honest until Jana supplies the real figures.
+- Wissenswelt articles, categories and menu topics live in `src/data/wissen.ts`; the Wissenswelt menu, blog filter (`?kat=`) and article pages all read from it so titles stay consistent.
+- Colour-specific hero images are opt-in per project through the optional `heroByColor` map in `src/data/projects.ts`; `ProjectPage` falls back to `images[0]`, so projects without the map keep one static hero.
+- SEW-A-WEEK-Termine, -Anmeldestatus und -Inhalte stehen in `src/data/sew-a-week.ts`; ein `null`-Feld bedeutet „noch nicht hinterlegt" und die Seite zeigt dann Warteliste statt erfundener Daten — so lässt sich jeder neue Durchgang pflegen, ohne die Seite anzufassen.
+- Jingle-Bra-Adventskalender-Daten (Preis, Farben, 24 Türchen, FAQ, Shopify-IDs als `null`) liegen in `src/data/jingle-bra.ts`; Überraschungstürchen zeigen auf der Seite nur `teaser` über `publicDoorContent` — damit der Inhalt pflegbar bleibt, ohne Überraschungen zu verraten.
