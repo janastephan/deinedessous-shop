@@ -20,7 +20,7 @@ export function MaterialCard({ product, thumbColor, showCategory }: { product: P
       productId: product.id,
       name: product.name,
       color,
-      qty: lengths ? salesUnits(lengths[0], product.unit) : 1,
+      qty: lengths ? salesUnits(lengths[0]!, product.unit) : 1,
       unit: product.unit,
       unitPrice: product.price,
     }]);
