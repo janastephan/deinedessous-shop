@@ -31,7 +31,7 @@ function ProjectCourses() {
     <Link
       key={value ?? "alle-level"}
       to="/projektkurse"
-      search={{ kat: active?.type, level: value }}
+      search={{ kat: active?.type, ...(value ? { level: value } : {}) }}
       className={cn("rounded-full border px-4 py-1.5 text-sm", (level ?? undefined) === value ? "border-primary bg-primary text-primary-foreground" : "border-border hover:border-primary")}
     >
       {value ? PATTERN_LEVELS.find((option) => Number(option.value) === value)?.label : "Alle Level"}
@@ -43,7 +43,7 @@ function ProjectCourses() {
       <h1 className="mt-2 text-6xl">Alle Projektkurse</h1>
       <div className="mt-8 flex flex-wrap gap-2">
         <Link to="/projektkurse" search={{}} className={cn("rounded-full border px-4 py-1.5 text-sm", !active && !level ? "border-primary bg-primary text-primary-foreground" : "border-border hover:border-primary")}>Alle</Link>
-        {PROJECT_MENU_CATEGORIES.map((category) => <Link key={category.type} to="/projektkurse" search={{ kat: category.type, level }} className={cn("rounded-full border px-4 py-1.5 text-sm", active?.type === category.type ? "border-primary bg-primary text-primary-foreground" : "border-border hover:border-primary")}>{category.label}</Link>)}
+        {PROJECT_MENU_CATEGORIES.map((category) => <Link key={category.type} to="/projektkurse" search={{ kat: category.type, ...(level ? { level } : {}) }} className={cn("rounded-full border px-4 py-1.5 text-sm", active?.type === category.type ? "border-primary bg-primary text-primary-foreground" : "border-border hover:border-primary")}>{category.label}</Link>)}
       </div>
       <p className="mt-3 text-sm text-muted-foreground">Nach Nählevel:</p>
       <div className="mt-2 flex flex-wrap gap-2">
