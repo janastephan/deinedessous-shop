@@ -1,6 +1,6 @@
 # Requested changes
 - [ ] Materialien: Letzte Chance direkt über Gutscheine mit ehrlicher leerer Angebotsseite ergänzen und prüfen.
-- [ ] Materialien: Verzierung vor Bügel & Passbügelsets mit Schleifen, Röschen und Charms ergänzen und prüfen.
+- [ ] Materialien: Veredeln vor Bügel & Passbügelsets als direkten Menüpunkt ohne Unterpunkte ergänzen und prüfen (ersetzt Verzierung).
 - [ ] Verschlüsse: kombinierbarer Reihenfilter 1–5 ergänzen und prüfen.
 - [ ] Spitze & Stoffe: Klebecharmeuse, Laminat und Körbchenfutter als Kategorien ergänzen, keine erfundenen Artikel.
 - [ ] Alle Materialien: Filter nach Projekt, Schwierigkeit, Farbe, Farbcode und Erfahrung (gleiche vier Level) ergänzen und prüfen.

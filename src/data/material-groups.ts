@@ -10,7 +10,6 @@ export interface MaterialGroup {
   label: string;
   intro: string;
   categories: CategoryId[];
-  subgroups?: MaterialGroup[];
   /** einzelne Demo-Produkte, die zusätzlich in die Gruppe gehören (z. B. Passbügelset) */
   extraProducts?: string[];
   /** einzelne Demo-Produkte, die ausgeschlossen bleiben (z. B. Passbügelset bei Werkzeug) */
@@ -43,15 +42,10 @@ export const MATERIAL_GROUPS: MaterialGroup[] = [
     categories: ["verschluesse", "ringe-schieber"],
   },
   {
-    slug: "verzierung",
-    label: "Verzierung",
+    slug: "veredeln",
+    label: "Veredeln",
     intro: "Schleifen, Röschen und Charms für deine Dessous-Projekte.",
     categories: ["schleifen", "roeschen", "charms"],
-    subgroups: [
-      { slug: "schleifen", label: "Schleifen", intro: "Schleifen für deine Dessous-Projekte.", categories: ["schleifen"] },
-      { slug: "roeschen", label: "Röschen", intro: "Röschen für deine Dessous-Projekte.", categories: ["roeschen"] },
-      { slug: "charms", label: "Charms", intro: "Charms für deine Dessous-Projekte.", categories: ["charms"] },
-    ],
   },
   {
     slug: "buegel-passbuegelsets",
@@ -75,4 +69,4 @@ export const MATERIAL_GROUPS: MaterialGroup[] = [
   },
 ];
 
-export const getMaterialGroup = (slug: string) => MATERIAL_GROUPS.flatMap((g) => [g, ...(g.subgroups ?? [])]).find((g) => g.slug === slug);
+export const getMaterialGroup = (slug: string) => MATERIAL_GROUPS.find((g) => g.slug === slug);

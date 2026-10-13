@@ -1,14 +1,16 @@
 import { expect, it } from "vitest";
 import { MATERIAL_GROUPS, getMaterialGroup } from "@/data/material-groups";
+import { NAV } from "@/data/navigation";
 
 it("places decoration immediately before wires", () => {
   const slugs = MATERIAL_GROUPS.map((g) => g.slug);
-  expect(slugs.indexOf("verzierung")).toBe(slugs.indexOf("buegel-passbuegelsets") - 1);
-  expect(slugs).toContain("verzierung");
+  expect(slugs.indexOf("veredeln")).toBe(slugs.indexOf("buegel-passbuegelsets") - 1);
+  expect(slugs).toContain("veredeln");
 });
-it("resolves the three decoration categories", () => {
-  expect(getMaterialGroup("verzierung")?.categories).toEqual(["schleifen", "roeschen", "charms"]);
-  for (const slug of ["schleifen", "roeschen", "charms"]) expect(getMaterialGroup(slug)?.categories).toEqual([slug]);
+it("links finishing directly without a submenu", () => {
+  const item = NAV.find((entry) => entry.to === "/materialien")?.children?.find((entry) => entry.group === "veredeln");
+  expect(item?.to).toBe("/materialien/$group");
+  expect(item?.children).toBeUndefined();
 });
 it("includes the additional fabric categories", () => {
   expect(getMaterialGroup("spitze-stoffe")?.categories).toEqual(expect.arrayContaining(["klebecharmeuse", "laminat", "cupfutter"]));
