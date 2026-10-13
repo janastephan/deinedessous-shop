@@ -72,7 +72,7 @@ function MenuLink({ item, onClose, children, className }: { item: MenuEntry; onC
     case "/materialien/$group": return <Link to={item.to} params={{ group: item.group ?? "" }} {...shared} />;
     case "/wissenswelt": return <Link to={item.to} search={{ kat: item.category }} {...shared} />;
     case "/projektkurse": return <Link to={item.to} search={item.category ? { kat: item.category } : {}} {...shared} />;
-    default: return <Link to={item.to} {...shared} />;
+    default: return <Link to={item.to} hash={item.hash ?? ""} {...shared} />;
   }
 }
 

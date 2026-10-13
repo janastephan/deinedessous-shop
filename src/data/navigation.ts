@@ -30,6 +30,17 @@ export const NAV: MenuEntry[] = [
     { label: "Gutscheine", to: "/gutscheine" },
   ] },
   { label: "Wissenswelt", to: "/wissenswelt", children: WISSEN_MENU },
-  { label: "Community", to: "/community" },
-  { label: "Club", to: "/abo" },
+  { label: "Community", to: "/community", children: [
+    { label: "BRA LETTER", to: "/", hash: "bra-letter" },
+    { label: "SEW A WEEK", to: "/sew-a-week" },
+    { label: "Events", to: "/events" },
+    { label: "Wir in Social Media", to: "/community", hash: "social" },
+    { label: "Erfolgsstories", to: "/community", hash: "erfolgsstories" },
+    { label: "FAQ", to: "/community", hash: "faq" },
+  ] },
+  { label: "Club", to: "/abo", children: [
+    { label: "BRA SEWING CLUB", to: "/abo" },
+    { label: "Club Login", to: "/mein-club" },
+    { label: "Abbestellen", to: "/abbestellen" },
+  ] },
 ];
