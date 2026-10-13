@@ -35,8 +35,8 @@ export const MATERIAL_GROUPS: MaterialGroup[] = [
   {
     slug: "gummis-baender",
     label: "Gummis & Bänder",
-    intro: "Unterbrustgummi, Velourgummi, Trägergummi, Wäschegummi und Falzgummi in allen Breiten.",
-    categories: ["unterbrustgummi", "velourgummi", "traegergummi", "waeschegummi", "falzgummi"],
+    intro: "Unterbrustgummi, Velourgummi, Trägergummi, Wäschegummi, Falzgummi und Bügelband in allen Breiten.",
+    categories: ["unterbrustgummi", "velourgummi", "traegergummi", "waeschegummi", "falzgummi", "buegelband"],
   },
   {
     slug: "verschluesse",
@@ -53,8 +53,12 @@ export const MATERIAL_GROUPS: MaterialGroup[] = [
   {
     slug: "buegel-passbuegelsets",
     label: "Bügel & Passbügelsets",
-    intro: "BH-Bügel, Bügelband und Passbügelsets, um die passende Bügelgröße zu finden.",
-    categories: ["buegel", "buegelband"],
+    intro: "BH-Bügel der Serien 1–19 sowie Passbügelsets, um die passende Bügelgröße zu finden.",
+    categories: [
+      "buegel",
+      "serie-1", "serie-2", "serie-3", "serie-4", "serie-5", "serie-6", "serie-7", "serie-8", "serie-9", "serie-10",
+      "serie-11", "serie-12", "serie-13", "serie-14", "serie-15", "serie-16", "serie-17", "serie-18", "serie-19",
+    ],
     extraProducts: ["acc-fit-wires"],
   },
   {

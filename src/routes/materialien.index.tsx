@@ -67,7 +67,7 @@ function Materials() {
         <p className="mt-2 text-xs text-muted-foreground">Hersteller-Farbcodes sind noch nicht hinterlegt.</p>
       </div>
       <div className="-mx-4 mt-8 flex gap-2 overflow-x-auto px-4 pb-2 lg:flex-wrap">
-        {[{ id: "alle", label: "Alle Produkte" }, ...CATEGORIES].map((c) => (
+        {[{ id: "alle", label: "Alle Produkte" }, ...CATEGORIES.filter((c) => PRODUCTS.some((p) => p.category === c.id))].map((c) => (
           <Button key={c.id} variant={cat === c.id ? "default" : "outline"} onClick={() => navigate({ search: (prev) => ({ ...prev, category: c.id }), resetScroll: false })} className="shrink-0 rounded-full">{c.label}</Button>
         ))}
       </div>
