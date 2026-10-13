@@ -8,6 +8,7 @@ import { Label } from "@/components/ui/label";
 import { useCart } from "@/lib/cart";
 import { getProduct, colorLabel } from "@/data/catalog";
 import { formatPrice } from "@/lib/configurator";
+import { formatMeter, metersFor, salesLengths, salesUnits, stepLength } from "@/lib/material-units";
 import { ProductThumb } from "@/components/shop/ProductThumb";
 import { Todo } from "@/components/shop/LegalPage";
 
@@ -122,22 +123,32 @@ function CheckoutPage() {
               <ul className="mt-4 divide-y divide-border">
                 {lines.map((l) => {
                   const p = getProduct(l.productId);
+                  const lengths = salesLengths(p);
+                  const meters = lengths ? metersFor(l.qty, l.unit) : undefined;
+                  const prevLen = meters !== undefined ? stepLength(meters, lengths!, -1) : undefined;
+                  const nextLen = meters !== undefined ? stepLength(meters, lengths!, 1) : undefined;
                   return (
                     <li key={l.key} className="flex gap-3 py-3">
                       <ProductThumb product={p} color={l.color} className="size-14 shrink-0 rounded-md" />
                       <div className="min-w-0 flex-1">
                         <p className="text-sm leading-snug">{l.name}</p>
                         <p className="text-xs text-muted-foreground">
-                          {[l.color && colorLabel(l.color), `${l.qty} × ${l.unit}`, l.note].filter(Boolean).join(" · ")}
+                          {[l.color && colorLabel(l.color), meters !== undefined ? formatMeter(meters) : `${l.qty} × ${l.unit}`, l.note].filter(Boolean).join(" · ")}
                         </p>
                         <div className="mt-1 flex items-center gap-3 text-xs">
-                          {!p.digital && (
+                          {!p.digital && (meters !== undefined ? (
+                            <span className="inline-flex items-center gap-2">
+                              <button type="button" aria-label="Weniger" className="px-1 disabled:opacity-40" disabled={prevLen === undefined} onClick={() => prevLen !== undefined && setQty(l.key, salesUnits(prevLen, l.unit))}>−</button>
+                              {formatMeter(meters)}
+                              <button type="button" aria-label="Mehr" className="px-1 disabled:opacity-40" disabled={nextLen === undefined} onClick={() => nextLen !== undefined && setQty(l.key, salesUnits(nextLen, l.unit))}>+</button>
+                            </span>
+                          ) : (
                             <span className="inline-flex items-center gap-2">
                               <button type="button" aria-label="Weniger" className="px-1" onClick={() => setQty(l.key, l.qty - 1)}>−</button>
                               {l.qty}
                               <button type="button" aria-label="Mehr" className="px-1" onClick={() => setQty(l.key, l.qty + 1)}>+</button>
                             </span>
-                          )}
+                          ))}
                           <button type="button" className="text-muted-foreground underline-offset-4 hover:underline" onClick={() => removeLine(l.key)}>Entfernen</button>
                         </div>
                       </div>

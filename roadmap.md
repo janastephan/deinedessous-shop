@@ -1,4 +1,5 @@
 # Requested changes
+- [x] Feste Verkaufslängen: Bänder & Gummis nur 0,6 m / 1,20 m / 2,8 m / 5 m, Stoffe nur 0,5 m / 1 m / 2 m / 5 m — Längenauswahl auf den Produktseiten, „Jetzt kaufen“ legt die kleinste Länge in den Warenkorb, Warenkorb und Kasse zeigen Meter und schalten nur durch die festen Längen.
 - [x] Projektkurse (/projektkurse): Filter nach Nählevel (Erstes Projekt, Anfänger, Fortgeschritten, Profi), kombinierbar mit den Kategorie-Chips; URL-Persistenz, leere Zustände ehrlich, 14 Filter-Tests grün.
 - [x] Material-Karten (Alle Materialien + alle Gruppenseiten): zwei Knöpfe je Karte – grau „Mehr erfahren" (zur Produktseite) und bordeaux „Jetzt kaufen" (legt die erste Farbe in den Warenkorb, Drawer öffnet sich); bei „Bald wieder da" ausgegraut.
 - [x] Community-Menü: Untermenü mit BRA LETTER (Startseiten-Abschnitt), SEW A WEEK, Events (Draft), Wir in Social Media, Erfolgsstories, FAQ (Sprünge zu Community-Abschnitten); Desktop und Handy geprüft.

@@ -3,6 +3,7 @@ import { useState } from "react";
 import { CATEGORIES, COLORS, PRODUCTS, colorLabel } from "@/data/catalog";
 import { MATERIAL_GROUPS } from "@/data/material-groups";
 import { formatPrice } from "@/lib/configurator";
+import { formatMeter, salesLengths, salesUnits } from "@/lib/material-units";
 import { ProductThumb, StockBadge, Swatch } from "@/components/shop/ProductThumb";
 import { Button } from "@/components/ui/button";
 import { useCart } from "@/lib/cart";
@@ -47,7 +48,9 @@ function ProductPage() {
   const product = PRODUCTS.find((p) => p.id === id);
   const { addLines, setOpen } = useCart();
   const [color, setColor] = useState<ColorId | undefined>(product?.colors[0]);
+  const lengths = product ? salesLengths(product) : undefined;
   const [qty, setQty] = useState(1);
+  const [len, setLen] = useState<number | undefined>(lengths?.[0]);
   if (!product) return <ProductNotFound />;
 
   const group = MATERIAL_GROUPS.find(
@@ -67,7 +70,7 @@ function ProductPage() {
       productId: product.id,
       name: product.name,
       color,
-      qty,
+      qty: lengths && len ? salesUnits(len, product.unit) : qty,
       unit: product.unit,
       unitPrice: product.price,
     }]);
@@ -126,11 +129,34 @@ function ProductPage() {
           )}
 
           <div className="mt-8 flex flex-wrap items-center gap-4">
-            <div className="flex items-center rounded-full border border-border">
-              <Button variant="ghost" size="icon" aria-label="Menge verringern" disabled={qty <= 1} onClick={() => setQty((q) => Math.max(1, q - 1))}><Minus /></Button>
-              <span className="w-8 text-center" aria-live="polite">{qty}</span>
-              <Button variant="ghost" size="icon" aria-label="Menge erhöhen" onClick={() => setQty((q) => q + 1)}><Plus /></Button>
-            </div>
+            {lengths ? (
+              <div>
+                <div className="flex flex-wrap gap-2" role="group" aria-label="Länge wählen">
+                  {lengths.map((l) => (
+                    <button
+                      key={l}
+                      type="button"
+                      aria-pressed={len === l}
+                      onClick={() => setLen(l)}
+                      className={`rounded-full border px-4 py-2 text-sm transition-colors ${len === l ? "border-primary bg-primary/10 text-primary" : "border-border hover:border-primary/60"}`}
+                    >
+                      {formatMeter(l)}
+                    </button>
+                  ))}
+                </div>
+                {len && (
+                  <p className="mt-2 text-sm text-muted-foreground" aria-live="polite">
+                    {formatMeter(len)} · {formatPrice(product.price * salesUnits(len, product.unit))}
+                  </p>
+                )}
+              </div>
+            ) : (
+              <div className="flex items-center rounded-full border border-border">
+                <Button variant="ghost" size="icon" aria-label="Menge verringern" disabled={qty <= 1} onClick={() => setQty((q) => Math.max(1, q - 1))}><Minus /></Button>
+                <span className="w-8 text-center" aria-live="polite">{qty}</span>
+                <Button variant="ghost" size="icon" aria-label="Menge erhöhen" onClick={() => setQty((q) => q + 1)}><Plus /></Button>
+              </div>
+            )}
             <Button size="lg" className="rounded-full" disabled={product.stock === "out"} onClick={addToCart}>
               <ShoppingBag /> In den Warenkorb
             </Button>
