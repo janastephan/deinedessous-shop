@@ -67,6 +67,12 @@ export const MATERIAL_GROUPS: MaterialGroup[] = [
     categories: ["zubehoer"],
     excludeProducts: ["acc-fit-wires"],
   },
+  {
+    slug: "letzte-chance",
+    label: "Letzte Chance",
+    intro: "Hier findest du künftig die letzten verfügbaren Materialien. Aktuell sind noch keine Angebote hinterlegt.",
+    categories: [],
+  },
 ];
 
 export const getMaterialGroup = (slug: string) => MATERIAL_GROUPS.flatMap((g) => [g, ...(g.subgroups ?? [])]).find((g) => g.slug === slug);

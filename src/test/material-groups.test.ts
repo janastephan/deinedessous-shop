@@ -13,3 +13,8 @@ it("resolves the three decoration categories", () => {
 it("includes the additional fabric categories", () => {
   expect(getMaterialGroup("spitze-stoffe")?.categories).toEqual(expect.arrayContaining(["klebecharmeuse", "laminat", "cupfutter"]));
 });
+it("keeps last-chance offers empty until supplied", () => {
+  expect(MATERIAL_GROUPS.at(-1)?.slug).toBe("letzte-chance");
+  expect(getMaterialGroup("letzte-chance")?.categories).toEqual([]);
+  expect(getMaterialGroup("letzte-chance")?.extraProducts ?? []).toEqual([]);
+});
