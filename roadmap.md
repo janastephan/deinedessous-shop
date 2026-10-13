@@ -1,6 +1,7 @@
 # Requested changes
 - [x] Projektkurse (/projektkurse): Filter nach Nählevel (Erstes Projekt, Anfänger, Fortgeschritten, Profi), kombinierbar mit den Kategorie-Chips; URL-Persistenz, leere Zustände ehrlich, 14 Filter-Tests grün.
 - [x] Material-Karten (Alle Materialien + alle Gruppenseiten): zwei Knöpfe je Karte – grau „Mehr erfahren" (zur Produktseite) und bordeaux „Jetzt kaufen" (legt die erste Farbe in den Warenkorb, Drawer öffnet sich); bei „Bald wieder da" ausgegraut.
+- [ ] Community-Menü: wieder ohne Unterpunkte (Direktlink, kein Aufklappen).
 
 - [x] Veredeln: Filter nach Farbe und Farbcode ergänzt (gleicher Mechanismus wie bei Spitze & Stoffe, Verschlüssen und Gummis & Bändern), Test ergänzt.
 - [x] Materialien: Letzte Chance direkt über Gutscheine mit ehrlicher leerer Angebotsseite ergänzt und auf Desktop/Handy geprüft.
