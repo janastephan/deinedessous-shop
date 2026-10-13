@@ -1,4 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { CATEGORIES, COLORS, PRODUCTS, colorLabel } from "@/data/catalog";
 import { formatPrice } from "@/lib/configurator";
 import { ProductThumb, StockBadge, Swatch } from "@/components/shop/ProductThumb";
