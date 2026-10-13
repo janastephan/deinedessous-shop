@@ -56,7 +56,7 @@ function MaterialGroupPage() {
   const { project, level, color, code, rows, category } = Route.useSearch();
   const navigate = Route.useNavigate();
   const isPatterns = group === "schnittmuster";
-  const hasColorFilters = ["spitze-stoffe", "verschluesse", "gummis-baender"].includes(group);
+  const hasColorFilters = COLOR_FILTER_GROUPS.includes(group);
   const activeColor = COLORS.some((option) => option.id === color) ? color : "";
   const activeProject = PATTERN_PROJECT_TYPES.some((option) => option.value === project) ? project : "";
   const activeLevel = PATTERN_LEVELS.some((option) => option.value === level) ? level : "";
