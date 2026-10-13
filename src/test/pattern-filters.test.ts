@@ -24,15 +24,15 @@ describe("Schnittmuster filters", () => {
 
 describe("Project course Nählevel filter", () => {
   it("filters courses by level, combined with the category", () => {
-    const erste = filterCourseProjects(PROJECTS, undefined, "1");
+    const erste = filterCourseProjects(PROJECTS, undefined, 1);
     expect(erste.length).toBeGreaterThan(0);
     expect(erste.every((p) => p.difficulty === 1)).toBe(true);
-    expect(filterCourseProjects(PROJECTS, "bh", "1").map((p) => p.slug)).toEqual(["bh-liv"]);
-    expect(filterCourseProjects(PROJECTS, "badeanzug", "1")).toEqual([]);
-    expect(filterCourseProjects(PROJECTS, "badeanzug", "3").map((p) => p.slug)).toEqual(["badeanzug-eugenie"]);
+    expect(filterCourseProjects(PROJECTS, "bh", 1).map((p) => p.slug)).toEqual(["bh-liv"]);
+    expect(filterCourseProjects(PROJECTS, "badeanzug", 1)).toEqual([]);
+    expect(filterCourseProjects(PROJECTS, "badeanzug", 3).map((p) => p.slug)).toEqual(["badeanzug-eugenie"]);
   });
   it("ignores an unknown level and shows all courses", () => {
-    expect(filterCourseProjects(PROJECTS, undefined, "9")).toEqual(PROJECTS);
+    expect(filterCourseProjects(PROJECTS, undefined, 9)).toEqual(PROJECTS);
   });
   it("without filters shows every project as a course", () => {
     expect(filterCourseProjects(PROJECTS)).toEqual(PROJECTS);
