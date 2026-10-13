@@ -40,6 +40,7 @@ import { Route as ProjekteIndexRouteImport } from './routes/projekte.index'
 import { Route as ProjekteSlugRouteImport } from './routes/projekte.$slug'
 import { Route as SpecialsSlugRouteImport } from './routes/specials.$slug'
 import { Route as WissenSlugRouteImport } from './routes/wissen.$slug'
+import { Route as MaterialienArtikelIdRouteImport } from './routes/materialien.artikel.$id'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -196,6 +197,11 @@ const WissenSlugRoute = WissenSlugRouteImport.update({
   path: '/wissen/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
+const MaterialienArtikelIdRoute = MaterialienArtikelIdRouteImport.update({
+  id: '/artikel/$id',
+  path: '/artikel/$id',
+  getParentRoute: () => MaterialienRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -229,6 +235,7 @@ export interface FileRoutesByFullPath {
   '/materialien/': typeof MaterialienIndexRoute
   '/naeh-guide/': typeof NaehGuideIndexRoute
   '/projekte/': typeof ProjekteIndexRoute
+  '/materialien/artikel/$id': typeof MaterialienArtikelIdRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -261,6 +268,7 @@ export interface FileRoutesByTo {
   '/materialien': typeof MaterialienIndexRoute
   '/naeh-guide': typeof NaehGuideIndexRoute
   '/projekte': typeof ProjekteIndexRoute
+  '/materialien/artikel/$id': typeof MaterialienArtikelIdRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -295,6 +303,7 @@ export interface FileRoutesById {
   '/materialien/': typeof MaterialienIndexRoute
   '/naeh-guide/': typeof NaehGuideIndexRoute
   '/projekte/': typeof ProjekteIndexRoute
+  '/materialien/artikel/$id': typeof MaterialienArtikelIdRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -330,6 +339,7 @@ export interface FileRouteTypes {
     | '/materialien/'
     | '/naeh-guide/'
     | '/projekte/'
+    | '/materialien/artikel/$id'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -362,6 +372,7 @@ export interface FileRouteTypes {
     | '/materialien'
     | '/naeh-guide'
     | '/projekte'
+    | '/materialien/artikel/$id'
   id:
     | '__root__'
     | '/'
@@ -395,6 +406,7 @@ export interface FileRouteTypes {
     | '/materialien/'
     | '/naeh-guide/'
     | '/projekte/'
+    | '/materialien/artikel/$id'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -648,17 +660,26 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof WissenSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/materialien/artikel/$id': {
+      id: '/materialien/artikel/$id'
+      path: '/artikel/$id'
+      fullPath: '/materialien/artikel/$id'
+      preLoaderRoute: typeof MaterialienArtikelIdRouteImport
+      parentRoute: typeof MaterialienRoute
+    }
   }
 }
 
 interface MaterialienRouteChildren {
   MaterialienGroupRoute: typeof MaterialienGroupRoute
   MaterialienIndexRoute: typeof MaterialienIndexRoute
+  MaterialienArtikelIdRoute: typeof MaterialienArtikelIdRoute
 }
 
 const MaterialienRouteChildren: MaterialienRouteChildren = {
   MaterialienGroupRoute: MaterialienGroupRoute,
   MaterialienIndexRoute: MaterialienIndexRoute,
+  MaterialienArtikelIdRoute: MaterialienArtikelIdRoute,
 }
 
 const MaterialienRouteWithChildren = MaterialienRoute._addFileChildren(
