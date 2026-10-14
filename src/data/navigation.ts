@@ -15,6 +15,7 @@ export const NAV: MenuEntry[] = [
   {
     label: "Projektwelt", to: "/projekte", children: [
       { label: "Alle Projekte", to: "/projekte" },
+      { label: "Specials", to: "/kategorie/$cat", cat: "specials" },
       ...PROJECT_MENU_CATEGORIES.map((category): MenuEntry => ({
         label: category.label, to: "/kategorie/$cat", cat: category.cat,
         children: PROJECTS.filter((project) => project.type === category.type).map((project) => ({
@@ -24,7 +25,6 @@ export const NAV: MenuEntry[] = [
     ],
   },
   { label: "Materialien", to: "/materialien", children: [
-    { label: "Specials", to: "/kategorie/$cat", cat: "specials" },
     { label: "Alle Materialien", to: "/materialien" },
     ...MATERIAL_GROUPS.map((group): MenuEntry => ({ label: group.label, to: "/materialien/$group", group: group.slug })),
     { label: "Gutscheine", to: "/gutscheine" },
@@ -33,6 +33,7 @@ export const NAV: MenuEntry[] = [
   { label: "Community", to: "/community", children: [
     { label: "BRA LETTER", to: "/", hash: "bra-letter" },
     { label: "SEW A WEEK", to: "/sew-a-week" },
+    { label: "Specials", to: "/kategorie/$cat", cat: "specials" },
     { label: "Events", to: "/events" },
     { label: "Wir in Social Media", to: "/community", hash: "social" },
     { label: "Erfolgsstories", to: "/community", hash: "erfolgsstories" },
