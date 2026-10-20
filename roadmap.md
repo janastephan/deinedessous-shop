@@ -1,4 +1,5 @@
 # Requested changes
+- [ ] Shopify: echte Materiallisten und Produktseiten, synchronisierter Warenkorb und Shopify-Kasse; unzugeordnete Projekt-Demoartikel bleiben nicht bestellbar.
 - [x] Produktseiten: je 3 gekennzeichnete Testbewertungen (src/data/reviews.ts, Pool nach Materialtyp, deterministisch pro Produkt) mit Sternen, Durchschnitt und Hinweis „echte Kundinnenstimmen folgen“; 3 Tests ergänzt, 106 grün.
 - [x] Feste Verkaufslängen: Bänder & Gummis nur 0,6 m / 1,20 m / 2,8 m / 5 m, Stoffe nur 0,5 m / 1 m / 2 m / 5 m — Längenauswahl auf den Produktseiten, „Jetzt kaufen“ legt die kleinste Länge in den Warenkorb, Warenkorb und Kasse zeigen Meter und schalten nur durch die festen Längen.
 - [x] Projektkurse (/projektkurse): Filter nach Nählevel (Erstes Projekt, Anfänger, Fortgeschritten, Profi), kombinierbar mit den Kategorie-Chips; URL-Persistenz, leere Zustände ehrlich, 14 Filter-Tests grün.
