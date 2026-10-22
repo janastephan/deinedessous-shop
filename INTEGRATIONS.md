@@ -1,16 +1,23 @@
 # Deine Dessous – Integrationsstatus
 
-Dieser Prototyp nutzt ausschließlich **lokale Demo-Daten**. Es ist **keine** Verbindung zu Shopify oder Pickware aktiv, es werden keine Bestellungen oder Zahlungen ausgelöst.
+Shopify ist verbunden: `lingerie-swim-boutique-3zmm3-gxnagjhn.myshopify.com`. Materialien lesen ausschließlich veröffentlichte Produkte über die Storefront API 2026-10. Aktuell liefert dieser Verkaufskanal keine Produkte; im Adminbereich existieren sieben Produkte (mindestens eines im Status Entwurf). Es wurden keine Produkte, Preise, Bestände oder Veröffentlichungen verändert.
 
-| Bereich | Heute (Prototyp) | Später |
-|---|---|---|
-| Produkte, Preise, Varianten | `src/data/catalog.ts` | Shopify Storefront API (Produkte/Varianten je Farbe) |
-| Lagerbestand | `stock` Feld (Demo) | Pickware → Shopify Inventory (gemeinsamer Bestand je Einzelartikel) |
-| Projekte | `src/data/projects.ts` | Shopify Metaobjects „Projekt“ |
-| Stücklisten / Mengen je Größe | `bom[].qtyBySize` (Demo) | Pickware Stücklisten oder Metaobjects |
-| Kompatibilitätsregeln | `bom[].alternatives` | Metafelder je Projekt/Slot |
-| Warenkorb | Browser-Speicher (`src/lib/cart.tsx`) | Shopify Cart API (`cartCreate`, `cartLinesAdd`) |
-| Kostenloser Kurs | Demo-Logik `pruneCourses` | Shopify Discount / Digital-Produkt + Kursplattform |
-| Checkout, Kundenkonto | deaktiviert (Hinweis) | Shopify Checkout, Customer Accounts |
+## Aktiv
+- Echte Materiallisten und Produktseiten (Shopify-Handle unter `/materialien/artikel/$id`), Bilder, Texte, Varianten, Preise und Verfügbarkeit aus Shopify.
+- Zustand-Warenkorb: `cartCreate`, `cartLinesAdd`, `cartLinesUpdate`, `cartLinesRemove`; Shopify-IDs und tatsächliche Summen.
+- Shopify-Checkout ausschließlich über die von Shopify gelieferte URL mit `channel=online_store`, in einem neuen Tab.
+- Synchronisierung bei Laden, Öffnen des Warenkorbs und Rückkehr zur Seite.
 
-Grundsatz: Ein Projektpaket besteht immer aus echten Einzelartikeln (einzeln kommissionierbar), keine künstlichen Paket-Lagerbestände.
+## Noch offen
+- Produkte im verbundenen Verkaufskanal freigeben und echte Preise/Verkaufseinheiten pflegen (nicht ungefragt durch Lovable geändert).
+- Projekt-BOMs sind weiterhin Vorschauen mit lokalen Demoartikeln. Der gemeinsame Warenkorb blockiert diese vollständig, bis explizite Artikel-/Varianten-Zuordnungen existieren; es wird kein Teilpaket bestellt.
+- Keine Pickware-Verbindung, keine Bestands-/Stücklisten-Synchronisierung, kein echter Club-/Kurs-/Kundenkontoanschluss.
+- Echte Bewertungen sind nicht angebunden; Live-Produktseiten zeigen keine Testbewertungen.
+
+## Produktdatenvertrag
+Materialgruppe aus `custom.material_category` (Kategorie-ID) oder explizitem `productType`; alternativ Gruppentag `material-group:<slug>`. Weitere Storefront-lesbare Metafelder: `custom.sales_unit`, `custom.project_type`, `custom.sewing_level`, `custom.color_code`, `custom.closure_rows`. Keine automatische Zuordnung anhand ähnlich klingender Produktnamen.
+
+Bänder/Gummis: 0,6 / 1,20 / 2,8 / 5 m. Stoffe: 0,5 / 1 / 2 / 5 m. Einkauf nur mit passender Länge-Variante oder ganzzahliger Umrechnung aus einer hinterlegten Einheit. Bei fehlender Einheit bleibt der Kauf gesperrt.
+
+## Verifikation
+Storefront-Verbindung und leerer Verkaufskanal sind live prüfbar. Vollständiger Kaufweg mit echten Artikeln bleibt bis zur Produktfreigabe unverifiziert; es werden keine Bestellungen zu Testzwecken ausgelöst.
