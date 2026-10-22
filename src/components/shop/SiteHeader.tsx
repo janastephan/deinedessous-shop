@@ -276,7 +276,7 @@ export function SiteFooter() {
         </div>
       </div>
       <p className="mx-auto max-w-7xl px-4 pb-8 text-xs text-muted-foreground lg:px-8">
-        Prototyp: Preise, Mengen und Bestände sind Demo-Daten. Shop (Shopify) und Warenwirtschaft (Pickware) sind noch nicht angebunden – es werden keine Bestellungen ausgelöst.
+        Materialien und Kasse sind mit Shopify verbunden. Projektsets sind noch nicht bestellbare Beispiele; die Warenwirtschaft ist noch nicht angebunden.
       </p>
     </footer>
   );

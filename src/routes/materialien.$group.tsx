@@ -58,5 +58,5 @@ function MaterialGroupPage() {
   const { group } = Route.useParams();
   const { rows, ...search } = Route.useSearch();
   const navigate = Route.useNavigate();
-  return <LiveMaterials group={group} filters={{ ...search, rows: rows ? String(rows) : undefined }} setFilters={({ rows, ...filters }) => navigate({ search: { ...filters, ...(rows ? { rows: Number(rows) } : {}) }, resetScroll: false })} />;
+  return <LiveMaterials group={group} filters={{ ...search, ...(rows ? { rows: String(rows) } : {}) }} setFilters={({ rows, ...filters }) => navigate({ search: { ...filters, ...(rows ? { rows: Number(rows) } : {}) }, resetScroll: false })} />;
 }

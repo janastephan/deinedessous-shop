@@ -1,4 +1,4 @@
-import { createContext, useContext, useEffect, useMemo, useState, type Context, type ReactNode } from "react";
+import { createContext, useContext, useEffect, type ReactNode } from "react";
 import { useShopifyCart } from "./shopify-cart";
 import { toast } from "sonner";
 import { getProduct } from "@/data/catalog";
@@ -7,8 +7,8 @@ import { ownPatterns } from "@/lib/configurator";
 import type { CartLine } from "@/data/types";
 
 /**
- * DEMO cart — stored in the browser only. Later replaced by Shopify Cart API
- * (cartCreate / cartLinesAdd). No orders or payments are triggered.
+ * Compatibility facade for project previews. Unmapped demo articles are rejected;
+ * live purchases use the Shopify cart exclusively.
  */
 
 /** Free course is only allowed while all of its project's patterns are in the cart. */
@@ -23,7 +23,7 @@ export function pruneCourses(lines: CartLine[]): CartLine[] {
 export function eligibleCourses(lines: CartLine[]) {
   return PROJECTS.filter(
     (p) => p.courseProductId && [...ownPatterns(p)].every((id) => lines.some((l) => l.productId === id)),
-  ).map((p) => ({ project: p, product: getProduct(p.courseProductId!) }));
+  ).flatMap((p) => p.courseProductId ? [{ project: p, product: getProduct(p.courseProductId) }] : []);
 }
 
 export function mergeLines(current: CartLine[], incoming: CartLine[]): CartLine[] {
@@ -53,12 +53,11 @@ interface CartCtx {
 // Keep one context instance across hot reloads, otherwise provider and consumers diverge.
 const g = globalThis as unknown as { __ddCartCtx?: React.Context<CartCtx | null> };
 const Ctx = (g.__ddCartCtx ??= createContext<CartCtx | null>(null));
-const KEY = "dd-demo-cart";
 
 export function CartProvider({ children }: { children: ReactNode }) {
   const live = useShopifyCart();
   useEffect(() => {
-    void useShopifyCart.persist.rehydrate().then(() => useShopifyCart.getState().syncCart());
+    void Promise.resolve(useShopifyCart.persist.rehydrate()).then(() => useShopifyCart.getState().syncCart());
     const onVisible = () => { if (document.visibilityState === "visible") void useShopifyCart.getState().syncCart(); };
     document.addEventListener("visibilitychange", onVisible);
     return () => document.removeEventListener("visibilitychange", onVisible);
