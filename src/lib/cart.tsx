@@ -1,12 +1,14 @@
-import { createContext, useContext, useEffect, useMemo, useState, type Context, type ReactNode } from "react";
+import { createContext, useContext, useEffect, type ReactNode } from "react";
+import { useShopifyCart } from "./shopify-cart";
+import { toast } from "sonner";
 import { getProduct } from "@/data/catalog";
 import { PROJECTS } from "@/data/projects";
 import { ownPatterns } from "@/lib/configurator";
 import type { CartLine } from "@/data/types";
 
 /**
- * DEMO cart — stored in the browser only. Later replaced by Shopify Cart API
- * (cartCreate / cartLinesAdd). No orders or payments are triggered.
+ * Compatibility facade for project previews. Unmapped demo articles are rejected;
+ * live purchases use the Shopify cart exclusively.
  */
 
 /** Free course is only allowed while all of its project's patterns are in the cart. */
@@ -21,7 +23,7 @@ export function pruneCourses(lines: CartLine[]): CartLine[] {
 export function eligibleCourses(lines: CartLine[]) {
   return PROJECTS.filter(
     (p) => p.courseProductId && [...ownPatterns(p)].every((id) => lines.some((l) => l.productId === id)),
-  ).map((p) => ({ project: p, product: getProduct(p.courseProductId!) }));
+  ).flatMap((p) => p.courseProductId ? [{ project: p, product: getProduct(p.courseProductId) }] : []);
 }
 
 export function mergeLines(current: CartLine[], incoming: CartLine[]): CartLine[] {
@@ -51,46 +53,22 @@ interface CartCtx {
 // Keep one context instance across hot reloads, otherwise provider and consumers diverge.
 const g = globalThis as unknown as { __ddCartCtx?: React.Context<CartCtx | null> };
 const Ctx = (g.__ddCartCtx ??= createContext<CartCtx | null>(null));
-const KEY = "dd-demo-cart";
 
 export function CartProvider({ children }: { children: ReactNode }) {
-  const [lines, setLines] = useState<CartLine[]>([]);
-  const [open, setOpen] = useState(false);
-
+  const live = useShopifyCart();
   useEffect(() => {
-    try {
-      const raw = localStorage.getItem(KEY);
-      if (raw) setLines(JSON.parse(raw));
-    } catch {
-      /* ignore */
-    }
+    void Promise.resolve(useShopifyCart.persist.rehydrate()).then(() => useShopifyCart.getState().syncCart());
+    const onVisible = () => { if (document.visibilityState === "visible") void useShopifyCart.getState().syncCart(); };
+    document.addEventListener("visibilitychange", onVisible);
+    return () => document.removeEventListener("visibilitychange", onVisible);
   }, []);
-  useEffect(() => {
-    localStorage.setItem(KEY, JSON.stringify(lines));
-  }, [lines]);
-
-  const value = useMemo<CartCtx>(() => {
-    const update = (fn: (l: CartLine[]) => CartLine[]) => setLines((l) => pruneCourses(fn(l)));
-    return {
-      lines,
-      count: lines.reduce((s, l) => s + l.qty, 0),
-      total: lines.reduce((s, l) => s + l.qty * l.unitPrice, 0),
-      open,
-      setOpen,
-      addLines: (incoming) => update((l) => mergeLines(l, incoming)),
-      removeLine: (key) => update((l) => l.filter((x) => x.key !== key)),
-      setQty: (key, qty) =>
-        update((l) => (qty <= 0 ? l.filter((x) => x.key !== key) : l.map((x) => (x.key === key ? { ...x, qty } : x)))),
-      addCourse: (productId) => {
-        const p = getProduct(productId);
-        update((l) =>
-          mergeLines(l, [{ key: `${p.id}:-`, productId: p.id, name: p.name, qty: 1, unit: p.unit, unitPrice: 0, note: "Kostenlos zum Schnittmuster" }]),
-        );
-      },
-      clear: () => setLines([]),
-    };
-  }, [lines, open]);
-
+  const unavailable = () => toast.error("Dieses Projekt ist noch nicht mit Shopify-Artikeln verknüpft und kann noch nicht bestellt werden.");
+  const value: CartCtx = {
+    lines: [], count: live.cart?.lines.nodes.reduce((sum, l) => sum + l.quantity, 0) ?? 0,
+    total: Number(live.cart?.cost.totalAmount.amount ?? 0) * 100,
+    open: live.open, setOpen: live.setOpen, addLines: unavailable, addCourse: unavailable,
+    removeLine: (id) => { void live.remove(id); }, setQty: (id, qty) => { void live.update(id, qty); }, clear: () => { void live.clear(); },
+  };
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>;
 }
 

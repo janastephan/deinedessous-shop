@@ -1,3 +1,5 @@
+import { LiveMaterials } from "@/components/shop/LiveMaterials";
+import { shopifyProductsOptions } from "@/lib/shopify";
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { CATEGORIES, COLORS, PRODUCTS } from "@/data/catalog";
 import { COLOR_FILTER_GROUPS, MATERIAL_GROUPS, getMaterialGroup } from "@/data/material-groups";
@@ -20,9 +22,10 @@ export const Route = createFileRoute("/materialien/$group")({
     ...(typeof search["color"] === "string" ? { color: search["color"] } : {}),
     ...(typeof search["code"] === "string" || typeof search["code"] === "number" ? { code: String(search["code"]) } : {}),
   }),
-  loader: ({ params }) => {
+  loader: async ({ params, context }) => {
     const group = getMaterialGroup(params.group);
     if (!group) throw notFound();
+    await context.queryClient.ensureQueryData(shopifyProductsOptions);
     return { label: group.label };
   },
   head: ({ loaderData }) => {
@@ -32,7 +35,7 @@ export const Route = createFileRoute("/materialien/$group")({
         { property: "og:type", content: "website" },
         { name: "twitter:card", content: "summary_large_image" },
         { title: `${label} einzeln kaufen – Deine Dessous` },
-        { name: "description", content: `${label} für deine Dessous-Projekte – einzeln kaufbar, auch ohne Projekt. (Demo-Produkte)` },
+        { name: "description", content: `${label} für deine Dessous-Projekte – einzeln kaufbar, auch ohne Projekt.` },
         { property: "og:title", content: `${label} – Deine Dessous` },
         { property: "og:description", content: `${label} für deine Dessous-Projekte – einzeln kaufbar, auch ohne Projekt.` },
       ],
@@ -53,79 +56,7 @@ function GroupNotFound() {
 
 function MaterialGroupPage() {
   const { group } = Route.useParams();
-  const { project, level, color, code, rows, category } = Route.useSearch();
+  const { rows, ...search } = Route.useSearch();
   const navigate = Route.useNavigate();
-  const isPatterns = group === "schnittmuster";
-  const hasColorFilters = COLOR_FILTER_GROUPS.includes(group);
-  const activeColor = COLORS.some((option) => option.id === color) ? color : "";
-  const activeProject = PATTERN_PROJECT_TYPES.some((option) => option.value === project) ? project : "";
-  const activeLevel = PATTERN_LEVELS.some((option) => option.value === level) ? level : "";
-  const g = getMaterialGroup(group);
-  if (!g) return <GroupNotFound />;
-  const groupItems = PRODUCTS.filter((p) =>
-    (g.categories.includes(p.category) || g.extraProducts?.includes(p.id)) && !g.excludeProducts?.includes(p.id),
-  );
-  const categoryItems = category && g.categories.some((c) => c === category) ? groupItems.filter((p) => p.category === category) : groupItems;
-  const items = isPatterns ? filterPatterns(categoryItems, PROJECTS, activeProject, activeLevel)
-    : hasColorFilters ? filterMaterials(categoryItems, activeColor, code, group === "verschluesse" ? rows : undefined) : categoryItems;
-  const hasCodes = groupItems.some((product) => Object.values(product.colorCodes ?? {}).some(Boolean));
-  return (
-    <section className="mx-auto max-w-7xl px-4 py-12 lg:px-8">
-      <p className="eyebrow"><Link to="/materialien" className="hover:text-primary">Materialien</Link> · {g.label}</p>
-      <h1 className="mt-2 text-4xl sm:text-6xl">{g.label}</h1>
-      <p className="mt-4 max-w-2xl leading-relaxed text-muted-foreground">{g.intro}</p>
-      <p className="mt-2 text-xs text-muted-foreground">Demo-Produkte: Preise und Bestände sind Beispiele.</p>
-      {isPatterns ? <div className="mt-8 flex flex-wrap items-end gap-4 border-y border-border py-5">
-        <div className="w-full sm:w-52">
-          <p id="pattern-project-label" className="mb-2 text-sm font-medium">Nach Projekt</p>
-          <Select value={activeProject || "all"} onValueChange={(value) => navigate({ search: (prev) => ({ ...prev, project: value === "all" ? "" : value }), resetScroll: false })}>
-            <SelectTrigger aria-labelledby="pattern-project-label"><SelectValue /></SelectTrigger>
-            <SelectContent><SelectItem value="all">Alle Projekte</SelectItem>{PATTERN_PROJECT_TYPES.map((option) => <SelectItem key={option.value} value={option.value}>{option.label}</SelectItem>)}</SelectContent>
-          </Select>
-        </div>
-        <div className="w-full sm:w-52">
-          <p id="pattern-level-label" className="mb-2 text-sm font-medium">Nach Schwierigkeitslevel</p>
-          <Select value={activeLevel || "all"} onValueChange={(value) => navigate({ search: (prev) => ({ ...prev, level: value === "all" ? "" : value }), resetScroll: false })}>
-            <SelectTrigger aria-labelledby="pattern-level-label"><SelectValue /></SelectTrigger>
-            <SelectContent><SelectItem value="all">Alle Level</SelectItem>{PATTERN_LEVELS.map((option) => <SelectItem key={option.value} value={option.value}>{option.label}</SelectItem>)}</SelectContent>
-          </Select>
-        </div>
-        <Button variant="ghost" size="icon" aria-label="Filter zurücksetzen" title="Filter zurücksetzen" disabled={!activeProject && !activeLevel} onClick={() => navigate({ search: { project: "", level: "" }, resetScroll: false })}><RotateCcw /></Button>
-        <p className="self-center text-sm text-muted-foreground" aria-live="polite">{items.length} Schnittmuster</p>
-      </div> : <div className="mt-6 flex flex-wrap gap-2">
-        {CATEGORIES.filter((c) => g.categories.includes(c.id)).map((c) => (
-          <Button key={c.id} variant={category === c.id ? "default" : "outline"} className="rounded-full" onClick={() => navigate({ search: (prev) => ({ ...prev, category: category === c.id ? "" : c.id }), resetScroll: false })}>{c.label}</Button>
-        ))}
-      </div>}
-      {hasColorFilters && <div className="mt-8 border-y border-border py-5">
-        <div className="flex flex-wrap items-end gap-4">
-          <div className="w-full sm:w-52">
-            <p id="material-color-label" className="mb-2 text-sm font-medium">Nach Farbe</p>
-            <Select value={activeColor || "all"} onValueChange={(value) => navigate({ search: (prev) => ({ ...prev, color: value === "all" ? "" : value }), resetScroll: false })}>
-              <SelectTrigger aria-labelledby="material-color-label"><SelectValue /></SelectTrigger>
-              <SelectContent><SelectItem value="all">Alle Farben</SelectItem>{COLORS.map((option) => <SelectItem key={option.id} value={option.id}><span className="flex items-center gap-2"><Swatch color={option.id} className="size-4" />{option.label}</span></SelectItem>)}</SelectContent>
-            </Select>
-          </div>
-          <div className="w-full sm:w-52">
-            <label htmlFor="material-code" className="mb-2 block text-sm font-medium">Nach Farbcode</label>
-            <Input id="material-code" placeholder="Farbcode eingeben" value={code ?? ""} maxLength={80} onChange={(event) => navigate({ search: (prev) => ({ ...prev, code: event.target.value }), resetScroll: false, replace: true })} />
-          </div>
-          {group === "verschluesse" && <div className="w-full sm:w-52">
-            <p id="material-rows-label" className="mb-2 text-sm font-medium">Nach Reihen</p>
-            <Select value={rows ? String(rows) : "all"} onValueChange={(value) => navigate({ search: (prev) => { const { rows: oldRows, ...rest } = prev; return value === "all" ? rest : { ...rest, rows: Number(value) }; }, resetScroll: false })}>
-              <SelectTrigger aria-labelledby="material-rows-label"><SelectValue /></SelectTrigger>
-              <SelectContent><SelectItem value="all">Alle Reihen</SelectItem>{[1, 2, 3, 4, 5].map((n) => <SelectItem key={n} value={String(n)}>{n}-reihig</SelectItem>)}</SelectContent>
-            </Select>
-          </div>}
-          <Button variant="ghost" size="icon" aria-label="Filter zurücksetzen" title="Filter zurücksetzen" disabled={!activeColor && !code && !rows && !category} onClick={() => navigate({ search: {}, resetScroll: false })}><RotateCcw /></Button>
-          <p className="self-center text-sm text-muted-foreground" aria-live="polite">{items.length} Materialien</p>
-        </div>
-        {!hasCodes && <p className="mt-3 text-xs text-muted-foreground">Hersteller-Farbcodes sind noch nicht hinterlegt.</p>}
-      </div>}
-      {items.length === 0 && <p className="mt-10 text-muted-foreground">{isPatterns ? "Für diese Auswahl sind noch keine Schnittmuster hinterlegt." : "Für diese Auswahl sind noch keine Materialien hinterlegt."}</p>}
-      <div className="mt-8 grid grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-4">
-        {items.map((p) => <MaterialCard key={p.id} product={p} thumbColor={hasColorFilters ? matchingMaterialColor(p, activeColor, code) : p.colors[0]} showCategory />)}
-      </div>
-    </section>
-  );
+  return <LiveMaterials group={group} filters={{ ...search, ...(rows ? { rows: String(rows) } : {}) }} setFilters={({ rows, ...filters }) => navigate({ search: { ...filters, ...(rows ? { rows: Number(rows) } : {}) }, resetScroll: false })} />;
 }

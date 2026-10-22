@@ -1,32 +1,13 @@
 import { Link } from "@tanstack/react-router";
-import { toast } from "sonner";
 import { ShoppingBag } from "lucide-react";
 import type { ColorId, Product } from "@/data/types";
 import { CATEGORIES, colorLabel } from "@/data/catalog";
 import { formatPrice } from "@/lib/configurator";
-import { salesLengths, salesUnits } from "@/lib/material-units";
-import { useCart } from "@/lib/cart";
 import { Button } from "@/components/ui/button";
 import { ProductThumb, StockBadge, Swatch } from "@/components/shop/ProductThumb";
 
 /** Material card for the catalog lists: image and name lead to the product page, with grey "Mehr erfahren" and a "Jetzt kaufen" button. */
 export function MaterialCard({ product, thumbColor, showCategory }: { product: Product; thumbColor?: ColorId | undefined; showCategory?: boolean }) {
-  const { addLines, setOpen } = useCart();
-  const color = product.colors[0];
-  const lengths = salesLengths(product);
-  const buy = () => {
-    addLines([{
-      key: `${product.id}:${color ?? "-"}`,
-      productId: product.id,
-      name: product.name,
-      color,
-      qty: lengths ? salesUnits(lengths[0]!, product.unit) : 1,
-      unit: product.unit,
-      unitPrice: product.price,
-    }]);
-    toast.success(`${product.name} liegt im Warenkorb.`);
-    setOpen(true);
-  };
   return (
     <div className="group flex flex-col overflow-hidden rounded-lg border border-border bg-card transition-shadow hover:shadow-md">
       <Link to="/materialien/artikel/$id" params={{ id: product.id }} className="block">
@@ -47,7 +28,7 @@ export function MaterialCard({ product, thumbColor, showCategory }: { product: P
           <Button variant="secondary" className="rounded-full" asChild>
             <Link to="/materialien/artikel/$id" params={{ id: product.id }}>Mehr erfahren</Link>
           </Button>
-          <Button className="rounded-full" disabled={product.stock === "out"} onClick={buy}>
+          <Button className="rounded-full" disabled title="Noch nicht mit Shopify verknüpft">
             <ShoppingBag /> Jetzt kaufen
           </Button>
         </div>

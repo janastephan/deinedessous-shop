@@ -1,5 +1,4 @@
 import { useSuspenseQuery } from "@tanstack/react-query";
-import { useState } from "react";
 import { shopifyProductsOptions, type ShopifyProduct } from "@/lib/shopify";
 import { materialCategory } from "@/lib/shopify-materials";
 import { getMaterialGroup } from "@/data/material-groups";
@@ -10,9 +9,9 @@ import { Input } from "@/components/ui/input";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { RotateCcw } from "lucide-react";
 import { ShopifyProductCard } from "./ShopifyProductCard";
-export function LiveMaterials({ group }: { group?: string }) {
+type Filters = { category?: string; project?: string; level?: string; experience?: string; rows?: string; code?: string; color?: string };
+export function LiveMaterials({ group, filters, setFilters }: { group?: string; filters: Filters; setFilters: (filters: Filters) => void }) {
   const { data: products } = useSuspenseQuery(shopifyProductsOptions);
-  const [filters, setFilters] = useState<Record<string, string>>({});
   const g = group ? getMaterialGroup(group) : undefined;
   const inGroup = (p: ShopifyProduct) => !g || g.categories.some((c) => c === materialCategory(p)) || p.tags.includes(`material-group:${g.slug}`);
   const all = products.filter(inGroup);
@@ -34,8 +33,8 @@ export function LiveMaterials({ group }: { group?: string }) {
     <p className="eyebrow">Materialien</p><h1 className="mt-2 text-4xl sm:text-6xl">{g?.label ?? "Alle Materialien"}</h1>
     {g && <p className="mt-4 max-w-2xl text-muted-foreground">{g.intro}</p>}
     <div className="mt-8 border-y border-border py-5"><div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-      {options.map((o) => <div key={o.key}><p id={`live-${o.key}`} className="mb-2 text-sm">{o.label}</p><Select value={filters[o.key] || "all"} onValueChange={(value) => setFilters((f) => ({ ...f, [o.key]: value === "all" ? "" : value }))}><SelectTrigger aria-labelledby={`live-${o.key}`}><SelectValue /></SelectTrigger><SelectContent><SelectItem value="all">Alle</SelectItem>{o.values.map((v) => <SelectItem key={v.value} value={v.value}>{v.label}</SelectItem>)}</SelectContent></Select></div>)}
-      <div><label htmlFor="live-code" className="mb-2 block text-sm">Nach Farbcode</label><Input id="live-code" value={filters.code ?? ""} onChange={(e) => setFilters((f) => ({ ...f, code: e.target.value }))} /></div>
+      {options.map((o) => <div key={o.key}><p id={`live-${o.key}`} className="mb-2 text-sm">{o.label}</p><Select value={filters[o.key as keyof Filters] || "all"} onValueChange={(value) => setFilters({ ...filters, [o.key]: value === "all" ? "" : value })}><SelectTrigger aria-labelledby={`live-${o.key}`}><SelectValue /></SelectTrigger><SelectContent><SelectItem value="all">Alle</SelectItem>{o.values.map((v) => <SelectItem key={v.value} value={v.value}>{v.label}</SelectItem>)}</SelectContent></Select></div>)}
+      <div><label htmlFor="live-code" className="mb-2 block text-sm">Nach Farbcode</label><Input id="live-code" value={filters.code ?? ""} onChange={(e) => setFilters({ ...filters, code: e.target.value })} /></div>
     </div><div className="mt-4 flex items-center gap-3"><Button variant="ghost" size="icon" aria-label="Filter zurücksetzen" onClick={() => setFilters({})}><RotateCcw /></Button><p className="text-sm text-muted-foreground">{items.length} Materialien</p></div>
     {!all.some((p) => p.colorCode) && <p className="mt-2 text-xs text-muted-foreground">Hersteller-Farbcodes sind noch nicht hinterlegt.</p>}</div>
     {items.length === 0 && <p className="mt-10 text-muted-foreground">Keine Produkte gefunden.{products.length === 0 ? " Aktuell sind keine Shopify-Produkte für diesen Verkaufskanal freigegeben." : " Für diese Auswahl sind noch keine Materialien hinterlegt."}</p>}
