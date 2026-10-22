@@ -15,6 +15,8 @@ export function MaterialCard({ product, thumbColor, showCategory }: { product: P
   const color = product.colors[0];
   const lengths = salesLengths(product);
   const buy = () => {
+    toast.error("Dieser Demoartikel ist noch nicht mit Shopify verknüpft.");
+    return;
     addLines([{
       key: `${product.id}:${color ?? "-"}`,
       productId: product.id,
@@ -47,7 +49,7 @@ export function MaterialCard({ product, thumbColor, showCategory }: { product: P
           <Button variant="secondary" className="rounded-full" asChild>
             <Link to="/materialien/artikel/$id" params={{ id: product.id }}>Mehr erfahren</Link>
           </Button>
-          <Button className="rounded-full" disabled={product.stock === "out"} onClick={buy}>
+          <Button className="rounded-full" disabled onClick={buy}>
             <ShoppingBag /> Jetzt kaufen
           </Button>
         </div>
