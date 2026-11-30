@@ -1,7 +1,8 @@
 # WordPress-Anpassungen
 - [x] Teil 1: Claim, Hauptmenü, Dropdowns und Footer aktualisiert; neue Linkziele mit „Inhalte folgen“.
 - [x] Teil 1: Cup-Teilung, Filter und Verarbeitung auf allen Projektkarten/-seiten aktualisiert; 136 Tests bestanden und Desktop/Handy geprüft; Wissensartikel und Design unverändert.
-- [ ] Teil 2–4: Inhalte der neuen Seiten und Änderungen an Abo/SEW A WEEK — warten auf Janas nächste Nachrichten; Linkziele vorerst nur mit „Inhalte folgen“.
+- [x] Teil 2: BH-Näh-Abo umbenannt, kostenlosen Club mit E-Mail-Demo und Mein-Club-Vorschau aufgebaut, Club-/Materialbox-Links getrennt; Registrierung ohne Versand/Speicherung, Guides, Tabs und Abo-FAQ auf Desktop/Tablet/Handy geprüft; Wissensartikel und Design unverändert.
+- [ ] Teil 3–4: BRA TV, Erfolgsstories, FAQ, BRAletter und SEW A WEEK — warten auf Janas nächste Nachrichten.
 
 # Requested changes
 - [x] Shopify: echte Materiallisten und Produktseiten, synchronisierter Warenkorb und Shopify-Kasse eingerichtet; unzugeordnete Projekt-Demoartikel blockiert. 30 gezielte Tests bestanden, Desktop/Handy und leerer Live-Katalog ohne Laufzeitfehler geprüft.

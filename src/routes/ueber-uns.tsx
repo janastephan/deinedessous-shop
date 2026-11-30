@@ -73,10 +73,10 @@ const offers = [
   },
   {
     title: "Wunderschöne Sets alle 6 Wochen direkt zu dir",
-    text: "Im BRA Sewing Club bekommst du alle sechs Wochen ein aufeinander abgestimmtes Set mit Schnittmustern und Materialien nach Hause – und wächst mit jedem Projekt.",
+    text: "Im BH-Näh-Abo bekommst du alle sechs Wochen ein aufeinander abgestimmtes Set mit Schnittmustern und Materialien nach Hause – und wächst mit jedem Projekt.",
     photo: "Versandbox mit Schnittmustern, Stoffen und Kurzwaren",
     img: kachelClub,
-    cta: "Zum BRA Sewing Club",
+    cta: "Zum BH-Näh-Abo",
     to: "/abo" as const,
   },
   {

@@ -56,7 +56,7 @@ function CommunityPage() {
             <p className="eyebrow">Community</p>
             <h1 className="mt-2 text-5xl lg:text-6xl">Schritt für Schritt zur eigenen Unterwäsche- und Bademoden-Garderobe.</h1>
             <p className="mt-6 max-w-2xl text-lg text-muted-foreground">Gemeinsam nähen, statt allein zweifeln.</p>
-            <Link to="/abo" className="mt-8 inline-block rounded-full bg-primary px-7 py-3 text-sm font-medium text-primary-foreground">
+            <Link to="/club" className="mt-8 inline-block rounded-full bg-primary px-7 py-3 text-sm font-medium text-primary-foreground">
               Komm in den BRA SEWING CLUB ❤️
             </Link>
           </div>

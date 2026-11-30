@@ -35,3 +35,4 @@
 
 - Project cards, info boxes and category/pattern/course/catalog filters share explicit `cupType` and `processing` data and `project-classifications`; Shopify uses explicit `custom.cup_type` rather than reinterpreting old sewing-level values, so classification is consistent without inferred product mappings.
 - New navigation destinations awaiting supplied content have minimal leaf routes with metadata and an honest pending-content state, so links work without fabricated page content.
+- The club registration uses the shared ClubRegistration dialog and transient React state only; the club dashboard remains an explicitly labelled preview with no session, persistence, email delivery or fabricated downloads, so demo interactions cannot imply a real membership.

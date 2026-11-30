@@ -1,5 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { toast } from "sonner";
+import { Button } from "@/components/ui/button";
 import { BookOpen, Gift, Heart, Scissors, Sparkles, Users, Vote, Check } from "lucide-react";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { Todo } from "@/components/shop/LegalPage";
@@ -12,14 +13,14 @@ import materialsImg from "@/assets/rose-materials.jpg";
 import sewingImg from "@/assets/rose-sewing.jpg";
 
 const DESC =
-  "BRA SEWING CLUB von Deine Dessous: alle 6 Wochen eine Überraschungsbox mit Stoffen, Spitze und Kurzwaren für 79,90 € – plus FIRST TO SEW und weitere Clubvorteile.";
+  "BH-Näh-Abo von Deine Dessous: alle 6 Wochen eine Überraschungsbox mit Stoffen, Spitze und Kurzwaren für 79,90 € – plus FIRST TO SEW und weitere Abo-Vorteile.";
 
 export const Route = createFileRoute("/abo")({
   head: () => ({
     meta: [
-      { title: "BRA SEWING CLUB – Dessous-Material-Abo | Deine Dessous" },
+      { title: "BH-Näh-Abo – Dessous-Material-Abo | Deine Dessous" },
       { name: "description", content: DESC },
-      { property: "og:title", content: "BRA SEWING CLUB – Dessous-Material-Abo | Deine Dessous" },
+      { property: "og:title", content: "BH-Näh-Abo – Dessous-Material-Abo | Deine Dessous" },
       { property: "og:description", content: DESC },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -31,27 +32,27 @@ export const Route = createFileRoute("/abo")({
 function join() {
   toast("Vorschau – Abo ist noch nicht angebunden", {
     description:
-      "Der BRA SEWING CLUB kann im Prototyp noch nicht abgeschlossen werden. Es wird nichts bestellt und nichts berechnet. Die Anbindung an Shopify folgt.",
+      "Das BH-Näh-Abo kann im Prototyp noch nicht abgeschlossen werden. Es wird nichts bestellt und nichts berechnet. Die Anbindung an Shopify folgt.",
   });
 }
 
 function JoinButton({ children, variant = "primary" }: { children: React.ReactNode; variant?: "primary" | "light" }) {
   return (
-    <button
+    <Button
       type="button"
       onClick={join}
       className={
-        "inline-flex items-center justify-center rounded-full px-8 py-3.5 text-sm font-medium tracking-wide transition hover:opacity-90 " +
+        "inline-flex items-center justify-center h-auto min-h-12 whitespace-normal rounded-full px-8 py-3.5 text-sm font-medium tracking-wide transition hover:opacity-90 " +
         (variant === "primary" ? "bg-primary text-primary-foreground" : "bg-background text-foreground")
       }
     >
       {children}
-    </button>
+    </Button>
   );
 }
 
 const STEPS = [
-  { t: "Mitglied werden", d: "Du entscheidest dich für den BRA SEWING CLUB und sicherst dir deine Überraschungsbox alle sechs Wochen." },
+  { t: "Mitglied werden", d: "Du entscheidest dich für das BH-Näh-Abo und sicherst dir deine Überraschungsbox alle sechs Wochen." },
   { t: "Wir stellen deine Edition zusammen", d: "Wir wählen die Stoffe, Spitze und passenden Kurzwaren für das jeweilige Dessous-Projekt aus." },
   { t: "Überraschung auspacken", d: "Deine Box kommt zu dir nach Hause und du entdeckst, welches Projekt und welche Materialien diesmal auf dich warten." },
   { t: "Dein Lieblingsstück nähen", d: "Du schnappst dir deine Nähmaschine und machst aus den Materialien etwas ganz Besonderes." },
@@ -91,7 +92,7 @@ const PERKS = [
   },
   {
     icon: Users, img: roseImg, n: "CLUB COMMUNITY", h: "Gemeinsam nähen macht einfach mehr Spaß.",
-    d: "In unserer exklusiven Community zeigst du deine fertigen Projekte, tauschst dich mit anderen Clubmitgliedern aus, stellst Fragen zu den Editionen und lässt dich inspirieren.",
+    d: "In unserer exklusiven Community zeigst du deine fertigen Projekte, tauschst dich mit anderen Abonnentinnen aus, stellst Fragen zu den Editionen und lässt dich inspirieren.",
   },
   {
     icon: Gift, img: materialsImg, n: "CLUB EXTRAS", h: "Manchmal steckt noch ein bisschen mehr in deiner Box.",
@@ -115,29 +116,29 @@ const PRICE_LIST = [
 ];
 
 const FAQ: { q: string; a: React.ReactNode }[] = [
-  { q: "Was ist der BRA SEWING CLUB?", a: <>Ein Stoff- und Material-Abo für alle, die ihre Dessous selbst nähen. Alle sechs Wochen bekommst du eine kuratierte Überraschungsbox mit Stoffen, Spitze und Kurzwaren für ein Dessous-Projekt – dazu exklusive Clubvorteile wie FIRST TO SEW.</> },
+  { q: "Was ist das BH-Näh-Abo?", a: <>Ein Stoff- und Material-Abo für alle, die ihre Dessous selbst nähen. Alle sechs Wochen bekommst du eine kuratierte Überraschungsbox mit Stoffen, Spitze und Kurzwaren für ein Dessous-Projekt – dazu exklusive Abo-Vorteile wie FIRST TO SEW.</> },
   { q: "Wie oft bekomme ich eine Box?", a: <>Alle sechs Wochen.</> },
   { q: "Was kostet das Abo?", a: <>79,90 € pro Box, abgerechnet je Box im Abstand von sechs Wochen, zuzüglich gegebenenfalls anfallender Versandkosten (<Todo>Versandkosten noch festlegen</Todo>).</> },
   { q: "Wie viele Boxen muss ich mindestens abnehmen?", a: <>Drei Boxen. Der Gesamtpreis der Mindestabnahme beträgt 239,70 € zuzüglich gegebenenfalls anfallender Versandkosten.</> },
   { q: "Kann ich die Farben selbst auswählen?", a: <>Nein. Jede Edition wird von uns kuratiert und ist eine Überraschung – eine individuelle Farbwahl gibt es nicht.</> },
   { q: "Weiß ich vorher, welches Projekt enthalten ist?", a: <>Nein. Die Projekte wechseln, z. B. BH, Höschen, Dessous-Set oder ein anderes Dessous-Projekt. Du erfährst es beim Auspacken.</> },
-  { q: "Ist ein Schnittmuster enthalten?", a: <>Nein, Schnittmuster sind nicht Bestandteil der Box. Über FIRST TO SEW bekommst du als Mitglied aber neue, für den Club freigegebene Schnittmuster kostenlos als digitale Vorabversion.</> },
+  { q: "Ist ein Schnittmuster enthalten?", a: <>Nein, Schnittmuster sind nicht Bestandteil der Box. Über FIRST TO SEW bekommst du als Abonnentin aber neue, für das Abo freigegebene Schnittmuster kostenlos als digitale Vorabversion.</> },
   { q: "Welche Materialien sind in der Box?", a: <>Das hängt von der Edition ab. Je nach Projekt können z. B. Lycra, Spitze, Gummis, Verschlüsse, Ringe, Schieber und weitere Kurzwaren enthalten sein – nicht jede Box enthält alle diese Materialien. Spezielle Werkzeuge und Nähmaschinenzubehör sind nicht automatisch enthalten.</> },
   { q: "Sind die Materialien für meine Größe geeignet?", a: <Todo>Antwort noch festlegen</Todo> },
   { q: "Wann kommt meine erste Box?", a: <Todo>Antwort noch festlegen</Todo> },
   { q: "Wie kann ich mein Abo kündigen?", a: <Todo>Kündigungsbedingungen noch festlegen</Todo> },
   { q: "Was passiert nach den ersten drei Boxen?", a: <Todo>Verlängerungsbedingungen noch festlegen</Todo> },
   { q: "Kann ich eine Lieferung pausieren?", a: <Todo>Antwort noch festlegen</Todo> },
-  { q: "Kann ich den Club auch verschenken?", a: <Todo>Antwort noch festlegen</Todo> },
-  { q: "Welche zusätzlichen Vorteile habe ich als Clubmitglied?", a: <>FIRST TO SEW, CLUB GUIDE, CLUB FIRST, CLUB COMMUNITY, CLUB VOTING und gelegentliche CLUB EXTRAS.</> },
-  { q: "Bekomme ich neue Schnittmuster kostenlos?", a: <>Ja – neue Schnittmuster, die während deiner aktiven Mitgliedschaft für FIRST TO SEW freigegeben werden, bekommst du kostenlos als Vorab- und später als finale Version. Bereits veröffentlichte Schnittmuster sind nicht automatisch kostenlos enthalten.</> },
-  { q: "Wie funktioniert FIRST TO SEW?", a: <>Sobald ein neuer Schnitt für den Club freigegeben ist, kannst du die digitale Vorabversion herunterladen und in deinem Tempo nähen. Nach Abschluss der Entwicklung bekommst du die finale Version. Neue Schnitte erscheinen nach Entwicklungsstand, nicht zwingend alle sechs Wochen, und ohne garantierte Anzahl pro Jahr.</> },
+  { q: "Kann ich das Abo auch verschenken?", a: <Todo>Antwort noch festlegen</Todo> },
+  { q: "Welche zusätzlichen Vorteile habe ich als Abonnentin?", a: <>FIRST TO SEW, CLUB GUIDE, CLUB FIRST, CLUB COMMUNITY, CLUB VOTING und gelegentliche CLUB EXTRAS.</> },
+  { q: "Bekomme ich neue Schnittmuster kostenlos?", a: <>Ja – neue Schnittmuster, die während deiner aktiven Abo-Laufzeit für FIRST TO SEW freigegeben werden, bekommst du kostenlos als Vorab- und später als finale Version. Bereits veröffentlichte Schnittmuster sind nicht automatisch kostenlos enthalten.</> },
+  { q: "Wie funktioniert FIRST TO SEW?", a: <>Sobald ein neuer Schnitt für das Abo freigegeben ist, kannst du die digitale Vorabversion herunterladen und in deinem Tempo nähen. Nach Abschluss der Entwicklung bekommst du die finale Version. Neue Schnitte erscheinen nach Entwicklungsstand, nicht zwingend alle sechs Wochen, und ohne garantierte Anzahl pro Jahr.</> },
   { q: "Muss ich Feedback zu neuen Schnittmustern geben?", a: <>Nein. Feedback ist freiwillig und keine Voraussetzung für den Erhalt der Schnittmuster – aber für uns unglaublich wertvoll.</> },
   { q: "Darf ich die Schnittmuster nach meiner Kündigung behalten?", a: <>Ja. Bereits erhaltene digitale Schnittmuster bleiben auch nach einer Kündigung für dich verfügbar.</> },
-  { q: "Wie funktioniert die Club Community?", a: <>Clubmitglieder bekommen Zugang zu einer exklusiven Community zum Austauschen, Fragen stellen und Projekte zeigen. <Todo>Plattform und Zugang noch festlegen</Todo></> },
+  { q: "Wie funktioniert die Abo-Community?", a: <>Abonnentinnen bekommen Zugang zu einer exklusiven Community zum Austauschen, Fragen stellen und Projekte zeigen. <Todo>Plattform und Zugang noch festlegen</Todo></> },
   { q: "Kann ich über neue Schnittmuster abstimmen?", a: <>Ja, bei ausgewählten Entscheidungen über CLUB VOTING. Ein Anspruch auf Umsetzung eines bestimmten Vorschlags besteht nicht.</> },
   { q: "Sind in jeder Box zusätzliche Geschenke enthalten?", a: <>Nein. CLUB EXTRAS sind gelegentliche, freiwillige Überraschungen und nicht Bestandteil jeder Lieferung.</> },
-  { q: "Wie funktioniert der frühere Zugang zu neuen Stoffen?", a: <>Clubmitglieder erhalten 48 Stunden früher Zugang zu ausgewählten Neuheiten im Shop – nicht automatisch zum gesamten Sortiment.</> },
+  { q: "Wie funktioniert der frühere Zugang zu neuen Stoffen?", a: <>Abonnentinnen erhalten 48 Stunden früher Zugang zu ausgewählten Neuheiten im Shop – nicht automatisch zum gesamten Sortiment.</> },
 ];
 
 function AboPage() {
@@ -146,7 +147,7 @@ function AboPage() {
       {/* Hero */}
       <section className="mx-auto grid max-w-6xl items-center gap-10 px-4 py-14 lg:grid-cols-2 lg:px-8 lg:py-20">
         <div className="order-2 lg:order-1">
-          <p className="eyebrow">BRA SEWING CLUB</p>
+          <p className="eyebrow">BH-NÄH-ABO</p>
           <h1 className="mt-3 text-5xl leading-tight lg:text-6xl">Alle 6 Wochen ein neues Dessous-Abenteuer. ❤️</h1>
           <p className="mt-6 text-lg text-muted-foreground">
             Du liebst schöne Stoffe, besondere Spitze und dieses Gefühl, wenn aus ein paar Materialien dein nächstes
@@ -157,7 +158,7 @@ function AboPage() {
             aufeinander abgestimmten Farben und ganz viel Liebe zum Detail. Du weißt vorher nicht, was dich erwartet.
             Aber du kannst dich darauf freuen.
           </p>
-          <div className="mt-8"><JoinButton>Jetzt Clubmitglied werden</JoinButton></div>
+          <div className="mt-8"><JoinButton>Jetzt BH-Näh-Abo abschließen</JoinButton></div>
           <ul className="mt-6 space-y-2 text-sm">
             {["Alle 6 Wochen eine neue Überraschung", "Wechselnde Dessous-Projekte", "Liebevoll zusammengestellte Materialien"].map((t) => (
               <li key={t} className="flex items-center gap-2"><Check className="h-4 w-4 text-primary" />{t}</li>
@@ -170,7 +171,7 @@ function AboPage() {
       {/* Steps */}
       <section className="bg-card py-16">
         <div className="mx-auto max-w-6xl px-4 lg:px-8">
-          <h2 className="text-4xl">So funktioniert der Club</h2>
+          <h2 className="text-4xl">So funktioniert das Abo</h2>
           <ol className="mt-10 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
             {STEPS.map((s, i) => (
               <li key={s.t} className="border-t border-border pt-5">
@@ -207,7 +208,7 @@ function AboPage() {
         <h2 className="text-4xl">Nicht immer das Gleiche. Sondern immer wieder etwas Neues.</h2>
         <p className="mt-4 max-w-2xl text-muted-foreground">
           Heute ein BH. Beim nächsten Mal vielleicht ein wunderschönes Höschen oder ein ganz anderes Dessous-Projekt.
-          Mit dem BRA SEWING CLUB möchten wir dich inspirieren, neue Materialien auszuprobieren und deine Dessous-Welt
+          Mit dem BH-Näh-Abo möchten wir dich inspirieren, neue Materialien auszuprobieren und deine Dessous-Welt
           Stück für Stück zu erweitern.
         </p>
         <div className="mt-8 grid grid-cols-2 gap-4 md:grid-cols-5">
@@ -229,7 +230,7 @@ function AboPage() {
           <h2 className="text-4xl leading-tight">Manchmal sind die schönsten Dinge die, mit denen wir nicht gerechnet haben.</h2>
           <div className="mt-6 space-y-3 text-muted-foreground">
             <p>Wir verbringen oft Stunden damit, Stoffe zu vergleichen, Farben abzustimmen und nach dem passenden Gummi zu suchen. Und manchmal entscheiden wir uns am Ende doch wieder für die gleichen Farben.</p>
-            <p>Mit dem BRA SEWING CLUB möchten wir dich aus deiner gewohnten Stoffwelt entführen. Vielleicht liegt in deiner nächsten Box eine Spitze, die du dir selbst nie ausgesucht hättest. Vielleicht entdeckst du eine Farbe, die dich vollkommen überrascht.</p>
+            <p>Mit dem BH-Näh-Abo möchten wir dich aus deiner gewohnten Stoffwelt entführen. Vielleicht liegt in deiner nächsten Box eine Spitze, die du dir selbst nie ausgesucht hättest. Vielleicht entdeckst du eine Farbe, die dich vollkommen überrascht.</p>
             <p className="font-display text-2xl text-foreground">Und vielleicht wird genau daraus dein nächstes Lieblingsstück.</p>
           </div>
         </div>
@@ -237,10 +238,10 @@ function AboPage() {
 
       {/* Perks */}
       <section className="mx-auto max-w-6xl px-4 py-16 lg:px-8">
-        <p className="eyebrow">Deine Clubvorteile</p>
+        <p className="eyebrow">DEINE ABO-VORTEILE</p>
         <h2 className="mt-2 text-4xl">Mehr als eine Box. Dein Platz in unserer Dessous-Welt. ❤️</h2>
         <p className="mt-4 max-w-2xl text-muted-foreground">
-          Im BRA SEWING CLUB geht es um mehr als wunderschöne Stoffe. Es geht darum, Neues auszuprobieren, gemeinsam
+          Im BH-Näh-Abo geht es um mehr als wunderschöne Stoffe. Es geht darum, Neues auszuprobieren, gemeinsam
           kreativ zu werden und Teil einer Community zu sein, die ihre Dessous selbst näht.
         </p>
         <div className="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
@@ -267,12 +268,12 @@ function AboPage() {
             <h2 className="mt-2 text-4xl">Unsere neuen Schnittmuster. Zuerst für dich.</h2>
             <div className="mt-5 space-y-3 text-muted-foreground">
               <p>Stell dir vor, du bekommst ein brandneues Schnittmuster, das es offiziell noch gar nicht zu kaufen gibt. Du darfst es als eine der Ersten ausprobieren, nähen und entdecken.</p>
-              <p>Du bekommst neue, für den Club freigegebene Schnitte kostenlos als digitale Vorabversion und nähst sie in deinem eigenen Tempo. Wenn du möchtest, erzählst du uns, wie dir das Modell gefällt – dein Feedback ist freiwillig, aber für uns unglaublich wertvoll.</p>
+              <p>Du bekommst neue, für das Abo freigegebene Schnitte kostenlos als digitale Vorabversion und nähst sie in deinem eigenen Tempo. Wenn du möchtest, erzählst du uns, wie dir das Modell gefällt – dein Feedback ist freiwillig, aber für uns unglaublich wertvoll.</p>
               <p>Nach Abschluss der Entwicklung bekommst du selbstverständlich auch die finale Version kostenlos.</p>
             </div>
             <p className="mt-5 font-display text-2xl">Denn die besten Schnittmuster entstehen gemeinsam.</p>
             <p className="mt-4 text-xs text-muted-foreground">
-              Exklusiv für aktive Clubmitglieder. Neue Schnittmuster erscheinen nach Entwicklungsstand, nicht zwingend
+              Exklusiv für aktive Abonnentinnen. Neue Schnittmuster erscheinen nach Entwicklungsstand, nicht zwingend
               alle sechs Wochen und ohne garantierte Anzahl pro Jahr. Bereits veröffentlichte Schnittmuster sind nicht
               automatisch enthalten. Erhaltene Schnittmuster bleiben auch nach einer Kündigung verfügbar.
             </p>
@@ -283,7 +284,7 @@ function AboPage() {
       {/* Price */}
       <section className="mx-auto max-w-xl px-4 py-16">
         <div className="rounded-2xl border border-border bg-background p-8 shadow-sm">
-          <p className="eyebrow">BRA SEWING CLUB</p>
+          <p className="eyebrow">BH-NÄH-ABO</p>
           <p className="mt-3 font-display text-5xl text-primary">79,90 €</p>
           <p className="text-sm font-medium">alle 6 Wochen</p>
           <p className="mt-6 text-sm font-medium">Deine Mitgliedschaft beinhaltet:</p>
@@ -301,12 +302,12 @@ function AboPage() {
             <p className="text-muted-foreground">Kündigung: <Todo>Frist und Weg noch festlegen</Todo></p>
             <p className="text-muted-foreground">Erste Lieferung: <Todo>noch festlegen</Todo></p>
           </div>
-          <div className="mt-6"><JoinButton>Jetzt BRA SEWING CLUB Mitglied werden ❤️</JoinButton></div>
+          <div className="mt-6"><JoinButton>Jetzt BH-Näh-Abo Mitglied werden</JoinButton></div>
           <p className="mt-3 text-xs text-muted-foreground">Die genauen Verlängerungs- und Kündigungsbedingungen findest du vor Abschluss deiner Bestellung.</p>
           <p className="mt-2 text-xs text-muted-foreground">Vorschau: Der Abschluss ist im Prototyp noch nicht möglich.</p>
         </div>
         <p className="mt-4 text-center text-sm">
-          <Link to="/mein-club" className="text-primary underline-offset-4 hover:underline">Vorschau: Mein BRA SEWING CLUB →</Link>
+          <Link to="/mein-club" className="text-primary underline-offset-4 hover:underline">Vorschau: Dein Club-Bereich →</Link>
         </p>
       </section>
 
@@ -332,7 +333,7 @@ function AboPage() {
           <p className="mt-5">Alle sechs Wochen eine neue Überraschung. Neue Farben. Neue Materialien. Neue Ideen.</p>
           <p className="mt-2">Wir suchen die Stoffe aus. Du machst etwas Wunderschönes daraus.</p>
           <p className="mt-6 text-sm">Und mit FIRST TO SEW nähst du unsere neuesten Schnittmuster, bevor es alle anderen können.</p>
-          <p className="mt-2 font-display text-2xl">Nicht einfach ein Stoff-Abo. Dein ganz persönlicher Dessous-Club. ❤️</p>
+          <p className="mt-2 font-display text-2xl">Nicht einfach ein Stoff-Abo. Deine ganz persönliche Dessous-Überraschung.</p>
           <p className="mt-4 text-sm font-medium">79,90 € alle 6 Wochen. Mindestabnahme 3 Boxen.</p>
           <div className="mt-8"><JoinButton variant="light">Ich möchte dabei sein! <Heart className="ml-2 h-4 w-4" /></JoinButton></div>
         </div>

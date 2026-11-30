@@ -237,7 +237,7 @@ function Index() {
             <p className="mt-4 max-w-xl leading-relaxed text-muted-foreground">
               Alle sechs Wochen eine frisch zusammengestellte Box mit Stoffen, Spitze und Kurzwaren für dein nächstes Dessous-Projekt – als FIRST TO SEW bist du dabei, bevor das Projekt im Shop erscheint.
             </p>
-            <Button asChild size="lg" variant="outline" className="mt-6 h-12 rounded-full px-8"><Link to="/abo">Club entdecken</Link></Button>
+            <Button asChild size="lg" variant="outline" className="mt-6 h-12 rounded-full px-8"><Link to="/club">Club entdecken</Link></Button>
           </div>
           <img src={clubBox} alt="Geöffnete Überraschungsbox mit Dessous-Materialien (Beispielbild)" loading="lazy" width={1024} height={768} className="aspect-[4/3] w-full rounded-lg object-cover" />
         </div>
