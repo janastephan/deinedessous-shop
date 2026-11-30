@@ -14,8 +14,8 @@ export const Route = createFileRoute("/wissen/$slug")({
   },
   head: ({ loaderData }) => {
     if (!loaderData) return { meta: [{ title: "Beitrag nicht gefunden" }, { name: "robots", content: "noindex" }] };
-    const t = `${loaderData.article.title} | Wissenswelt Deine Dessous`;
-    const d = `Wissenswelt-Beitrag aus dem Bereich ${loaderData.article.category}.`;
+    const t = loaderData.article.seoTitle ?? `${loaderData.article.title} | Wissenswelt Deine Dessous`;
+    const d = loaderData.article.description ?? `Wissenswelt-Beitrag aus dem Bereich ${loaderData.article.category}.`;
     return { meta: [{ title: t }, { name: "description", content: d }, { property: "og:title", content: t }, { property: "og:description", content: d }, { property: "og:type", content: "article" }, { name: "twitter:card", content: "summary" }] };
   },
   notFoundComponent: () => <p className="mx-auto max-w-3xl px-4 py-16">Diesen Beitrag gibt es nicht.</p>,
@@ -66,8 +66,10 @@ function ArticlePage() {
   const { intro, chapters } = useMemo(() => splitBody(body), [body]);
   const summary = intro.find((b) => b.type === "ul") ?? chapters.flatMap((c) => c.blocks).find((b) => b.type === "ul");
   const lead = intro.find((b) => b.type === "p");
-  const minutes = Math.max(1, Math.round(words(body) / 200));
-  const related = ARTICLES.filter((x) => x.category === article.category && x.slug !== article.slug).slice(0, 3);
+  const minutes = article.readMinutes ?? Math.max(1, Math.round(words(body) / 200));
+  const related = article.relatedSlugs
+    ? article.relatedSlugs.flatMap((s) => ARTICLES.filter((x) => x.slug === s))
+    : ARTICLES.filter((x) => x.category === article.category && x.slug !== article.slug).slice(0, 3);
   const [active, setActive] = useState(chapters[0]?.id);
   const [tocOpen, setTocOpen] = useState(false);
   const [feedback, setFeedback] = useState<"ja" | "nein" | null>(null);
@@ -129,7 +131,7 @@ function ArticlePage() {
             <span className="rounded-full bg-blush px-4 py-1">{article.category}</span>
             <span className="rounded-full bg-card px-4 py-1">{minutes} Min. Lesezeit</span>
           </div>
-          <h1 className="mt-5 text-5xl leading-tight">{article.title}</h1>
+          <h1 className="mt-5 text-5xl leading-tight">{article.h1 ?? article.title}</h1>
           {lead && "text" in lead && <p className="mt-5 text-xl text-muted-foreground">{lead.text}</p>}
           <p className="mt-6 text-sm text-muted-foreground">von <Todo>Autorin folgt</Todo> · aktualisiert am <Todo>Datum folgt</Todo></p>
           <button type="button" onClick={share} className="mt-6 inline-flex min-h-11 items-center gap-2 rounded-full border px-5 text-sm hover:bg-card">

@@ -22,6 +22,8 @@ export type ArticleBlock =
 export type Article = {
   slug: string; title: string; category: WissenCategory; image: string; imageAlt: string;
   body?: ArticleBlock[]; /** Optional full example text (marked as Beispiel on the page). */
+  /** Optional editorial fields supplied by Jana; the page falls back to title/derived values. */
+  h1?: string; seoTitle?: string; description?: string; readMinutes?: number; relatedSlugs?: string[];
 };
 
 type Bild = { src: string; alt: string };
@@ -184,13 +186,36 @@ const beispielText = (title: string, category: WissenCategory): ArticleBlock[] =
   ];
 };
 
+const TEXT_FOLGT: ArticleBlock = { type: "note", text: "Text folgt – wird wörtlich aus Janas Vorlage übernommen." };
+const kapitel = (titles: string[]): ArticleBlock[] => [TEXT_FOLGT, ...titles.flatMap((t): ArticleBlock[] => [{ type: "h2", text: t }, TEXT_FOLGT])];
+
+/** Redaktionelle Angaben von Jana; Fließtexte stehen noch aus. */
+const REDAKTION: Record<string, Partial<Article>> = {
+  "lycra-erklaert": {
+    h1: "lycra erklärt: warum dein bh dehnbar ist und trotzdem hält",
+    seoTitle: "Lycra erklärt: Was ist Elastan und wie pflegst du es?",
+    description: "Lycra, Elastan, Spandex: Was steckt dahinter? So erkennst du gute Dehnbarkeit in BHs und Slips und pflegst sie richtig, damit sie lange sitzen.",
+    readMinutes: 6,
+    relatedSlugs: ["spitze-erklaert", "wie-vermesse-ich-mich-richtig"],
+    body: kapitel(["was ist lycra eigentlich?", "wo steckt elastan in dessous?", "wie viel elastan ist gut?", "woran erkennst du gute qualität?", "so pflegst du elastan richtig", "wann ist der bh durch?"]),
+  },
+  "spitze-erklaert": {
+    h1: "spitze erklärt: von zart bis edel, und wie sie lange schön bleibt",
+    seoTitle: "Spitze erklärt: Arten, Qualität und richtige Pflege",
+    description: "Chantilly, Leavers, Guipure oder Raschel? So erkennst du die Spitzenarten bei Dessous, woran du gute Qualität siehst und wie du sie sanft wäschst.",
+    readMinutes: 7,
+    relatedSlugs: ["lycra-erklaert", "wie-vermesse-ich-mich-richtig"],
+    body: kapitel(["wie entsteht spitze?", "die wichtigsten spitzenarten", "woran erkennst du gute spitze?", "unter kleidung tragen", "so pflegst du spitze richtig", "typische fehler"]),
+  },
+};
+
 export const ARTICLES: Article[] = [
   ...FIRST_PROJECT_TYPES.flatMap(firstProjectSteps),
   ...TOPICS.flatMap((t) => [...t.mainArticles, ...t.moreArticles]),
 ].map((x) =>
   x.slug === "wie-vermesse-ich-mich-fuer-einen-bikini"
     ? { ...x, body: BEISPIEL_BIKINI_VERMESSEN }
-    : { ...x, body: beispielText(x.title, x.category) },
+    : { ...x, body: beispielText(x.title, x.category), ...REDAKTION[x.slug] },
 );
 
 export const getArticle = (slug: string) => ARTICLES.find((x) => x.slug === slug);
