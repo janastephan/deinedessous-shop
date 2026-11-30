@@ -10,7 +10,7 @@
 <!-- LOVABLE:END -->
 
 ## Architecture rules
-- All-material catalog filters derive project eligibility from patterns and BOM defaults/alternatives through `catalog-filters`; difficulty and experience intersect on the same project without inventing article ratings.
+- All-material catalog filters derive project eligibility from patterns and BOM defaults/alternatives through `catalog-filters`; cup classification and experience intersect on the same project without inventing article ratings.
 - Material colour/code filters match both criteria on one article variant through `material-filters`, intersected with explicit closure row data; supplier codes are optional product data, never inferred from swatch colours.
 - Material groups live in `material-groups` and feed navigation and group lookup, so menu destinations share one source without invented products.
 - Pattern catalog filters use the pure `pattern-filters` helper and project pattern IDs (including both parts) with URL search state, so shared articles stay deduplicated and combined filters match one project.
@@ -32,3 +32,6 @@
 - Every catalog article has a detail page at `/materialien/artikel/$id` (`src/routes/materialien.artikel.$id.tsx`); material list cards link there. Optional Product fields (image, video, description, facts, colorCodes) render only when present — never fill them with invented content.
 - Wissenswelt article pages derive layout (intro, numbered chapters, TOC with scroll-spy, "Kurz & knapp") from the article body blocks in `src/data/wissen.ts`; they keep the brand look, not the uploaded lounge colours/fonts — so new articles need no new code.
 - Article TOC tracking uses `article-chapters` and chapter starts at the viewport's upper-third reading line (below the anchor offset), not section intersection, so it neither lags at the top edge nor jumps to a chapter lower down.
+
+- Project cards, info boxes and category/pattern/course/catalog filters share explicit `cupType` and `processing` data and `project-classifications`; Shopify uses explicit `custom.cup_type` rather than reinterpreting old sewing-level values, so classification is consistent without inferred product mappings.
+- New navigation destinations awaiting supplied content have minimal leaf routes with metadata and an honest pending-content state, so links work without fabricated page content.

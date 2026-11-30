@@ -8,7 +8,7 @@ export function filterCatalog(products: Product[], projects: Project[], filters:
   const level = PATTERN_LEVELS.some((o) => o.value === filters.level) ? Number(filters.level) : undefined;
   const experience = PATTERN_LEVELS.some((o) => o.value === filters.experience) ? Number(filters.experience) : undefined;
   const eligible = projects.filter((p) => (!type || p.type === type)
-    && (!level || p.difficulty === level) && (!experience || p.difficulty === experience));
+    && (!level || p.cupType === level) && (!experience || p.cupType === experience));
   const ids = new Set(eligible.flatMap((p) => [p.patternProductId,
     ...(p.patternParts?.map((part) => part.patternProductId) ?? []),
     ...p.bom.flatMap((line) => [line.defaultProductId, ...line.alternatives])]));

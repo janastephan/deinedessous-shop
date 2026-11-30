@@ -1,3 +1,8 @@
+# WordPress-Anpassungen
+- [x] Teil 1: Claim, Hauptmenü, Dropdowns und Footer aktualisiert; neue Linkziele mit „Inhalte folgen“.
+- [x] Teil 1: Cup-Teilung, Filter und Verarbeitung auf allen Projektkarten/-seiten aktualisiert; 136 Tests bestanden und Desktop/Handy geprüft; Wissensartikel und Design unverändert.
+- [ ] Teil 2–4: Inhalte der neuen Seiten und Änderungen an Abo/SEW A WEEK — warten auf Janas nächste Nachrichten; Linkziele vorerst nur mit „Inhalte folgen“.
+
 # Requested changes
 - [x] Shopify: echte Materiallisten und Produktseiten, synchronisierter Warenkorb und Shopify-Kasse eingerichtet; unzugeordnete Projekt-Demoartikel blockiert. 30 gezielte Tests bestanden, Desktop/Handy und leerer Live-Katalog ohne Laufzeitfehler geprüft.
 - [ ] Shopify-Kaufweg mit echtem Produkt abschließend prüfen — blockiert: kein Produkt im verbundenen Verkaufskanal freigegeben; Freigabe und echte Preise/Verkaufseinheiten benötigen Jana.

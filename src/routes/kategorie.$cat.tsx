@@ -1,14 +1,15 @@
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { type ReactNode } from "react";
 import { PROJECTS } from "@/data/projects";
-import { MENU_PROJECTS } from "@/data/menu-projects";
+import { PROJECT_CUP_TYPES } from "@/data/project-classifications";
+import { Button } from "@/components/ui/button";
 import { ProjectCard } from "@/components/shop/ProjectCard";
 import { SpecialButtons } from "@/components/shop/SpecialButtons";
 import type { Project } from "@/data/types";
 import { filterCategoryProjects } from "@/lib/project-filters";
 import { cn } from "@/lib/utils";
 
-const LEVELS = ["Erstes BH Projekt", "Anfänger", "Fortgeschritten", "Profi"];
+const LEVELS = PROJECT_CUP_TYPES.map((option) => option.label);
 const SIZES = [1, 2, 3, 4, 5];
 
 type Panel = "size" | "difficulty";
@@ -32,7 +33,7 @@ export const Route = createFileRoute("/kategorie/$cat")({
     return {
       ...(f ? { f } : {}),
       ...(Number.isInteger(size) && size >= 1 && size <= 5 ? { size } : {}),
-      ...(Number.isInteger(difficulty) && difficulty >= 1 && difficulty <= 4 ? { difficulty } : {}),
+      ...(Number.isInteger(difficulty) && difficulty >= 1 && difficulty <= 3 ? { difficulty } : {}),
     };
   },
   head: ({ params }) => {
@@ -56,7 +57,7 @@ function CategoryPage() {
   const { f, size, difficulty } = Route.useSearch();
   const navigate = useNavigate({ from: "/kategorie/$cat" });
   const c = CATS[cat] ?? { label: "Projekte", type: "bh" };
-  const levels = [MENU_PROJECTS[cat]?.firstLevel ?? LEVELS[0], ...LEVELS.slice(1)];
+  const levels = LEVELS;
   const hasProjects = PROJECTS.some((p) => p.type === c.type);
   const sizeOpen = f === "size" || size !== undefined;
   const difficultyOpen = f === "difficulty" || difficulty !== undefined;
@@ -90,7 +91,7 @@ function CategoryPage() {
               Nach Größe
             </Chip>
             <Chip pressed={difficultyOpen} onClick={() => togglePanel("difficulty")}>
-              Nach Schwierigkeitsgrad
+              Nach Cup-Teilung
             </Chip>
           </div>
 
@@ -105,7 +106,7 @@ function CategoryPage() {
           )}
 
           {difficultyOpen && (
-            <div className="flex flex-wrap gap-2" role="group" aria-label="Nach Schwierigkeitsgrad filtern">
+            <div className="flex flex-wrap gap-2" role="group" aria-label="Nach Cup-Teilung filtern">
               {levels.map((label, index) => (
                 <Chip key={label} small pressed={difficulty === index + 1} onClick={() => pickDifficulty(index + 1)}>
                   {label}
@@ -159,7 +160,8 @@ function Chip({
   children: ReactNode;
 }) {
   return (
-    <button
+    <Button
+      variant="outline"
       type="button"
       onClick={onClick}
       aria-pressed={pressed}
@@ -172,6 +174,6 @@ function Chip({
       )}
     >
       {children}
-    </button>
+    </Button>
   );
 }

@@ -14,7 +14,7 @@ describe("BH menu filters", () => {
     [2, ["bh-rose"]],
     [3, ["bh-penelope"]],
     [4, []],
-  ])("filters difficulty %i using existing demo classifications", (difficulty, slugs) => {
+  ])("filters cup classification %i using explicit project values", (difficulty, slugs) => {
     expect(filterCategoryProjects(PROJECTS, "bh", undefined, difficulty as number).map((project) => project.slug)).toEqual(slugs);
 });
 
@@ -25,6 +25,10 @@ describe("Category filter bar", () => {
       "bh-penelope",
       "bh-liv",
     ]);
+  });
+  it("uses three-part cups for Rosalie rather than the old difficulty", () => {
+    expect(filterCategoryProjects(PROJECTS, "bikini", undefined, 3).map((project) => project.slug)).toEqual(["bikini-rosalie-samantha"]);
+    expect(filterCategoryProjects(PROJECTS, "bikini", undefined, 2).map((project) => project.slug)).toEqual(["bikini-rose-franziska"]);
   });
 
   it("keeps only projects matching both the size group and the difficulty", () => {

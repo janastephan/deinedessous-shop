@@ -13,8 +13,12 @@ it.each([["1", "pat-liv"], ["2", "pat-rose"], ["3", "pat-penelope"]])("experienc
   const patterns = filterCatalog(PRODUCTS, PROJECTS, { project: "bh", experience, category: "schnittmuster" });
   expect(patterns.map((p) => p.id)).toEqual([id]);
 });
-it("Profi has no fabricated articles", () => {
-  expect(filterCatalog(PRODUCTS, PROJECTS, { experience: "4" })).toEqual([]);
+it("ignores the removed fourth classification rather than assigning articles to it", () => {
+  expect(filterCatalog(PRODUCTS, PROJECTS, { experience: "4" })).toEqual(filterCatalog(PRODUCTS, PROJECTS, {}));
+});
+it("catalog eligibility matches the Rosalie three-part bikini for both filters", () => {
+  expect(filterCatalog(PRODUCTS, PROJECTS, { project: "bikini", level: "3", experience: "3", category: "schnittmuster" }).map((p) => p.id)).toEqual(["pat-rosalie", "pat-samantha"]);
+  expect(filterCatalog(PRODUCTS, PROJECTS, { project: "bikini", level: "2", experience: "3" })).toEqual([]);
 });
 it("combines difficulty and experience", () => {
   expect(filterCatalog(PRODUCTS, PROJECTS, { level: "1", experience: "2" })).toEqual([]);

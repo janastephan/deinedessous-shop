@@ -21,7 +21,7 @@ export const Route = createFileRoute("/")({
     meta: [
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
-      { title: "Deine Dessous – Du kannst BH nähen. Wir zeigen dir, wie." },
+      { title: "Deine Dessous – Du kannst BHs nähen. Wir zeigen dir, wie." },
       { name: "description", content: "Projekt wählen, Farben und Größen einstellen, Materialien zusammenstellen: Schnittmuster, Spitze, Gummis, kostenlose SEW A WEEK und dein Nähbuddy." },
       { property: "og:title", content: "Deine Dessous – Selbst nähen beginnt hier" },
       { property: "og:description", content: "Schnittmuster, Materialpakete, kostenlose SEW A WEEK, Wissenswelt und dein Nähbuddy – alles für deinen ersten selbstgenähten BH." },
@@ -94,7 +94,7 @@ function Index() {
       <section className="mx-auto grid max-w-7xl items-center gap-10 px-4 py-10 lg:grid-cols-2 lg:gap-16 lg:px-8 lg:py-16">
         <div className="order-2 lg:order-1">
           <p className="eyebrow">Dessous selbst nähen</p>
-          <h1 className="mt-4 text-6xl leading-[0.95] sm:text-8xl">Du kannst BH nähen.<br /><em className="text-primary">Wir zeigen dir, wie.</em></h1>
+          <h1 className="mt-4 text-6xl leading-[0.95] sm:text-8xl">Du kannst BHs nähen.<br /><em className="text-primary">Wir zeigen dir, wie.</em></h1>
           <p className="mt-6 max-w-md leading-relaxed text-muted-foreground">Such dir dein Projekt aus – wir kümmern uns darum, dass du alles hast: Schnittmuster, Spitze, Gummis, Verschlüsse und eine Anleitung, die dich ans Ziel bringt.</p>
           <div className="mt-8 flex flex-wrap gap-3">
             <Button asChild size="lg" className="h-12 rounded-full px-8"><Link to="/projekte">Alle Projekte entdecken</Link></Button>
@@ -114,7 +114,7 @@ function Index() {
               <span className="font-display text-5xl text-primary">1</span>
               <h3 className="mt-4 text-2xl">Projekt aussuchen</h3>
               <p className="mt-2 leading-relaxed text-muted-foreground">
-                Wähle in der Projektwelt ein Modell, das dir gefällt. Für den Anfang empfehlen wir ein Projekt mit dem Badge „Erstes Projekt" oder „Anfänger" – zum Beispiel ein Höschen oder einen BH ohne Bügel.
+                Wähle in der Projektwelt ein Modell, das dir gefällt. Für den Anfang empfehlen wir ein Projekt mit dem Badge „Geeignet für Einsteigerinnen“ – zum Beispiel ein Höschen oder einen BH ohne Bügel.
               </p>
               <Button asChild variant="outline" className="mt-6 rounded-full px-6"><Link to="/projekte">Zur Projektwelt</Link></Button>
             </div>
@@ -133,7 +133,7 @@ function Index() {
         </div>
       </section>
 
-      {/* 2 – Wähle dein Nähprojekt (mit Schwierigkeits-Badge je Karte) */}
+      {/* 2 – Wähle dein Nähprojekt (mit Cup-Teilung je Karte) */}
       <section className="mx-auto max-w-7xl px-4 py-16 lg:px-8">
         <div className="flex items-end justify-between">
           <h2 className="text-4xl sm:text-5xl">Wähle dein Nähprojekt</h2>

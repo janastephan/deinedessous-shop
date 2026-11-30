@@ -542,7 +542,7 @@ export const filterArticles = (category?: string) =>
 
 export type MenuEntry = {
   label: string;
-  to: "/" | "/sew-a-week" | "/gutscheine" | "/projekte" | "/kategorie/$cat" | "/projekte/$slug" | "/materialien" | "/materialien/$group" | "/wissenswelt" | "/projektkurse" | "/mass-nehmen" | "/buegel" | "/wissen/$slug" | "/naeh-guide/$slug" | "/community" | "/events" | "/mein-club" | "/abbestellen" | "/abo";
+  to: "/" | "/sew-a-week" | "/gutscheine" | "/projekte" | "/kategorie/$cat" | "/projekte/$slug" | "/materialien" | "/materialien/$group" | "/wissenswelt" | "/projektkurse" | "/mass-nehmen" | "/buegel" | "/wissen/$slug" | "/naeh-guide/$slug" | "/community" | "/events" | "/mein-club" | "/abbestellen" | "/abo" | "/club" | "/braletter" | "/bra-tv" | "/erfolgsstories" | "/faq";
   hash?: string;
   cat?: string; slug?: string; group?: string; category?: string;
   children?: MenuEntry[];

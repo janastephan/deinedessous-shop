@@ -17,7 +17,7 @@ export function LiveMaterials({ group, filters, setFilters }: { group?: string; 
   const all = products.filter(inGroup);
   const options = [
     { key: "category", label: "Kategorie", values: CATEGORIES.filter((c) => all.some((p) => materialCategory(p) === c.id)).map((c) => ({ value: c.id, label: c.label })) },
-    ...(!group || group === "schnittmuster" ? [{ key: "project", label: "Nach Projekt", values: PATTERN_PROJECT_TYPES }, { key: "level", label: "Nach Nählevel", values: PATTERN_LEVELS }] : []),
+    ...(!group || group === "schnittmuster" ? [{ key: "project", label: "Nach Projekt", values: PATTERN_PROJECT_TYPES }, { key: "level", label: "Nach Cup-Teilung", values: PATTERN_LEVELS }] : []),
     ...(!group ? [{ key: "experience", label: "Nach Erfahrung", values: PATTERN_LEVELS }] : []),
     { key: "color", label: "Nach Farbe", values: [...new Set(all.flatMap((p) => p.variants.nodes.flatMap((v) => v.selectedOptions.filter((o) => /^(farbe|color|colour)$/i.test(o.name)).map((o) => o.value))))].map((value) => ({ value, label: value })) },
     ...(group === "verschluesse" ? [{ key: "rows", label: "Nach Reihen", values: [1, 2, 3, 4, 5].map((n) => ({ value: String(n), label: `${n}-reihig` })) }] : []),

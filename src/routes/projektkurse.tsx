@@ -15,7 +15,7 @@ export const Route = createFileRoute("/projektkurse")({
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
       { title: "Alle Projektkurse | Deine Dessous" },
-      { name: "description", content: "Nähkurse zu jedem Projekt: Rose, Liv, Penelope, Franziska, Hannah und mehr – filterbar nach Kategorie und Nählevel." },
+      { name: "description", content: "Nähkurse zu jedem Projekt: Rose, Liv, Penelope, Franziska, Hannah und mehr – filterbar nach Kategorie und Cup-Teilung." },
       { property: "og:title", content: "Alle Projektkurse – Deine Dessous" },
       { property: "og:description", content: "Zu jedem Schnitt der passende Nähkurs." },
     ],
@@ -34,7 +34,7 @@ function ProjectCourses() {
       search={{ ...(active ? { kat: active.type } : {}), ...(value ? { level: value } : {}) }}
       className={cn("rounded-full border px-4 py-1.5 text-sm", (level ?? undefined) === value ? "border-primary bg-primary text-primary-foreground" : "border-border hover:border-primary")}
     >
-      {value ? PATTERN_LEVELS.find((option) => Number(option.value) === value)?.label : "Alle Level"}
+      {value ? PATTERN_LEVELS.find((option) => Number(option.value) === value)?.label : "Alle Cup-Teilungen"}
     </Link>
   );
   return (
@@ -45,7 +45,7 @@ function ProjectCourses() {
         <Link to="/projektkurse" search={{}} className={cn("rounded-full border px-4 py-1.5 text-sm", !active && !level ? "border-primary bg-primary text-primary-foreground" : "border-border hover:border-primary")}>Alle</Link>
         {PROJECT_MENU_CATEGORIES.map((category) => <Link key={category.type} to="/projektkurse" search={{ kat: category.type, ...(level ? { level } : {}) }} className={cn("rounded-full border px-4 py-1.5 text-sm", active?.type === category.type ? "border-primary bg-primary text-primary-foreground" : "border-border hover:border-primary")}>{category.label}</Link>)}
       </div>
-      <p className="mt-3 text-sm text-muted-foreground">Nach Nählevel:</p>
+      <p className="mt-3 text-sm text-muted-foreground">Nach Cup-Teilung:</p>
       <div className="mt-2 flex flex-wrap gap-2">
         {levelChip()}
         {PATTERN_LEVELS.map((option) => levelChip(Number(option.value)))}

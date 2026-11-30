@@ -18,7 +18,7 @@ import { cn } from "@/lib/utils";
 
 /**
  * Hauptnavigation (Sprint: Navigation, Startseite & Einstieg):
- * Projektwelt | Materialien | Wissenswelt | Community | Club.
+ * Projektwelt | Materialien | Wissenswelt | Community | Club | BH-Näh-Abo.
  * Rechts: Suche, Konto, Warenkorb, Nähbuddy-Button.
  */
 
@@ -88,7 +88,7 @@ function MenuBranch({ item, onClose, mobile = false }: { item: MenuEntry; onClos
         <span>{item.label}</span><ChevronDown className={cn("shrink-0 transition", open && "rotate-180")} />
       </Button>
       {open && <div className="my-1 ml-3 space-y-0.5 border-l border-border pl-3">
-        {item.to !== "/wissenswelt" && <MenuLink item={item} onClose={onClose} className="block px-2 py-2 text-sm font-medium text-primary">{item.label === "Alle Projektkurse" ? "Alle Projektkurse ansehen" : `Alle ${item.label} ansehen`}</MenuLink>}
+        {item.to !== "/wissenswelt" && item.label !== "Community" && item.label !== "Club" && <MenuLink item={item} onClose={onClose} className="block px-2 py-2 text-sm font-medium text-primary">{item.label === "Alle Projektkurse" ? "Alle Projektkurse ansehen" : `Alle ${item.label} ansehen`}</MenuLink>}
         {item.children.map((child) => <MenuBranch key={child.label} item={child} onClose={onClose} mobile={mobile} />)}
       </div>}
     </div>
@@ -103,7 +103,7 @@ function DesktopNav() {
     return () => document.removeEventListener("keydown", close);
   }, []);
   return (
-    <nav aria-label="Hauptnavigation" className="ml-2 hidden flex-1 items-center gap-1.5 text-sm lg:flex xl:ml-4 xl:gap-3.5">
+    <nav aria-label="Hauptnavigation" className="ml-2 hidden flex-1 items-center gap-3 text-sm xl:flex">
       {NAV.map((item) => item.children ? (
         <div key={item.label} className="relative" onBlur={(event) => { if (!event.currentTarget.contains(event.relatedTarget)) setActive(null); }}>
           <Button variant="ghost" aria-expanded={active === item.label} onClick={() => setActive(active === item.label ? null : item.label)}
@@ -148,7 +148,7 @@ export function SiteHeader() {
       </div>
       <div className="mx-auto flex h-16 max-w-7xl items-center gap-3 px-4 lg:px-8">
         <Sheet open={mobile} onOpenChange={setMobile}>
-          <SheetTrigger className="-ml-2 rounded-full p-2 lg:hidden" aria-label="Menü">
+          <SheetTrigger className="-ml-2 rounded-full p-2 xl:hidden" aria-label="Menü">
             <Menu className="size-5" strokeWidth={1.5} />
           </SheetTrigger>
           <SheetContent side="left" className="w-80 overflow-y-auto">
@@ -221,12 +221,14 @@ export function SiteFooter() {
       <div className="mx-auto grid max-w-7xl gap-10 px-4 py-12 text-sm text-muted-foreground sm:grid-cols-2 lg:grid-cols-[1.1fr_1fr_1fr_1fr] lg:px-8">
         <div>
           <img src={logo} alt="Deine Dessous" className="h-auto w-3/4" />
-          <p className="mt-2">Du kannst BH nähen. Wir zeigen dir, wie.</p>
+          <p className="mt-2">Du kannst BHs nähen. Wir zeigen dir, wie.</p>
         </div>
         <nav className="space-y-5" aria-label="Quicklinks">
           <div className="space-y-1">
-            <Link to="/abo" className={linkCls}>BRA Sewing Club</Link>
+            <Link to="/club" className={linkCls}>BRA Sewing Club</Link>
+            <Link to="/abo" className={linkCls}>BH-Näh-Abo</Link>
             <Link to="/sew-a-week" className={linkCls}>SEW A WEEK</Link>
+            <Link to="/bra-tv" className={linkCls}>BRA TV</Link>
           </div>
           <div className="space-y-1">
             <Link to="/projekte" className={linkCls}>Alle Projekte</Link>
@@ -235,8 +237,9 @@ export function SiteFooter() {
           </div>
           <div className="space-y-1">
             <Link to="/wissenswelt" className={linkCls}>Alle Wissenswelt Inhalte</Link>
-            <Link to="/projektkurse" className={linkCls}>Alle Projektkurse</Link>
             <Link to="/mass-nehmen" className={linkCls}>So misst du dich aus</Link>
+            <Link to="/wissen/$slug" params={{ slug: "das-richtige-schnittmuster-finden" }} className={linkCls}>So findest du dein Nähprojekt</Link>
+            <Link to="/naeh-guide/$slug" params={{ slug: "set" }} className={linkCls}>Kurs: Dein erstes Set</Link>
             <Link to="/buegel" className={linkCls}>Unsere Bügel &amp; Passbügelsets</Link>
           </div>
         </nav>
@@ -250,6 +253,7 @@ export function SiteFooter() {
             <Link to="/versand" hash="versandkosten" className={linkCls}>Versandkosten</Link>
           </div>
           <div className="space-y-1">
+            <Link to="/faq" className={linkCls}>FAQ</Link>
             <Link to="/impressum" className={linkCls}>Impressum</Link>
             <Link to="/datenschutz" className={linkCls}>Datenschutz</Link>
             <Link to="/agb" className={linkCls}>AGB</Link>

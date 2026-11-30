@@ -14,10 +14,15 @@ import { Route as AbbestellenRouteImport } from './routes/abbestellen'
 import { Route as AboRouteImport } from './routes/abo'
 import { Route as AdventskalenderRouteImport } from './routes/adventskalender'
 import { Route as AgbRouteImport } from './routes/agb'
+import { Route as BraTvRouteImport } from './routes/bra-tv'
+import { Route as BraletterRouteImport } from './routes/braletter'
 import { Route as BuegelRouteImport } from './routes/buegel'
+import { Route as ClubRouteImport } from './routes/club'
 import { Route as CommunityRouteImport } from './routes/community'
 import { Route as DatenschutzRouteImport } from './routes/datenschutz'
+import { Route as ErfolgsstoriesRouteImport } from './routes/erfolgsstories'
 import { Route as EventsRouteImport } from './routes/events'
+import { Route as FaqRouteImport } from './routes/faq'
 import { Route as GutscheineRouteImport } from './routes/gutscheine'
 import { Route as ImpressumRouteImport } from './routes/impressum'
 import { Route as JobsRouteImport } from './routes/jobs'
@@ -68,9 +73,24 @@ const AgbRoute = AgbRouteImport.update({
   path: '/agb',
   getParentRoute: () => rootRouteImport,
 } as any)
+const BraTvRoute = BraTvRouteImport.update({
+  id: '/bra-tv',
+  path: '/bra-tv',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BraletterRoute = BraletterRouteImport.update({
+  id: '/braletter',
+  path: '/braletter',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const BuegelRoute = BuegelRouteImport.update({
   id: '/buegel',
   path: '/buegel',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ClubRoute = ClubRouteImport.update({
+  id: '/club',
+  path: '/club',
   getParentRoute: () => rootRouteImport,
 } as any)
 const CommunityRoute = CommunityRouteImport.update({
@@ -83,9 +103,19 @@ const DatenschutzRoute = DatenschutzRouteImport.update({
   path: '/datenschutz',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ErfolgsstoriesRoute = ErfolgsstoriesRouteImport.update({
+  id: '/erfolgsstories',
+  path: '/erfolgsstories',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const EventsRoute = EventsRouteImport.update({
   id: '/events',
   path: '/events',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FaqRoute = FaqRouteImport.update({
+  id: '/faq',
+  path: '/faq',
   getParentRoute: () => rootRouteImport,
 } as any)
 const GutscheineRoute = GutscheineRouteImport.update({
@@ -215,10 +245,15 @@ export interface FileRoutesByFullPath {
   '/abo': typeof AboRoute
   '/adventskalender': typeof AdventskalenderRoute
   '/agb': typeof AgbRoute
+  '/bra-tv': typeof BraTvRoute
+  '/braletter': typeof BraletterRoute
   '/buegel': typeof BuegelRoute
+  '/club': typeof ClubRoute
   '/community': typeof CommunityRoute
   '/datenschutz': typeof DatenschutzRoute
+  '/erfolgsstories': typeof ErfolgsstoriesRoute
   '/events': typeof EventsRoute
+  '/faq': typeof FaqRoute
   '/gutscheine': typeof GutscheineRoute
   '/impressum': typeof ImpressumRoute
   '/jobs': typeof JobsRoute
@@ -250,10 +285,15 @@ export interface FileRoutesByTo {
   '/abo': typeof AboRoute
   '/adventskalender': typeof AdventskalenderRoute
   '/agb': typeof AgbRoute
+  '/bra-tv': typeof BraTvRoute
+  '/braletter': typeof BraletterRoute
   '/buegel': typeof BuegelRoute
+  '/club': typeof ClubRoute
   '/community': typeof CommunityRoute
   '/datenschutz': typeof DatenschutzRoute
+  '/erfolgsstories': typeof ErfolgsstoriesRoute
   '/events': typeof EventsRoute
+  '/faq': typeof FaqRoute
   '/gutscheine': typeof GutscheineRoute
   '/impressum': typeof ImpressumRoute
   '/jobs': typeof JobsRoute
@@ -285,10 +325,15 @@ export interface FileRoutesById {
   '/abo': typeof AboRoute
   '/adventskalender': typeof AdventskalenderRoute
   '/agb': typeof AgbRoute
+  '/bra-tv': typeof BraTvRoute
+  '/braletter': typeof BraletterRoute
   '/buegel': typeof BuegelRoute
+  '/club': typeof ClubRoute
   '/community': typeof CommunityRoute
   '/datenschutz': typeof DatenschutzRoute
+  '/erfolgsstories': typeof ErfolgsstoriesRoute
   '/events': typeof EventsRoute
+  '/faq': typeof FaqRoute
   '/gutscheine': typeof GutscheineRoute
   '/impressum': typeof ImpressumRoute
   '/jobs': typeof JobsRoute
@@ -322,10 +367,15 @@ export interface FileRouteTypes {
     | '/abo'
     | '/adventskalender'
     | '/agb'
+    | '/bra-tv'
+    | '/braletter'
     | '/buegel'
+    | '/club'
     | '/community'
     | '/datenschutz'
+    | '/erfolgsstories'
     | '/events'
+    | '/faq'
     | '/gutscheine'
     | '/impressum'
     | '/jobs'
@@ -357,10 +407,15 @@ export interface FileRouteTypes {
     | '/abo'
     | '/adventskalender'
     | '/agb'
+    | '/bra-tv'
+    | '/braletter'
     | '/buegel'
+    | '/club'
     | '/community'
     | '/datenschutz'
+    | '/erfolgsstories'
     | '/events'
+    | '/faq'
     | '/gutscheine'
     | '/impressum'
     | '/jobs'
@@ -391,10 +446,15 @@ export interface FileRouteTypes {
     | '/abo'
     | '/adventskalender'
     | '/agb'
+    | '/bra-tv'
+    | '/braletter'
     | '/buegel'
+    | '/club'
     | '/community'
     | '/datenschutz'
+    | '/erfolgsstories'
     | '/events'
+    | '/faq'
     | '/gutscheine'
     | '/impressum'
     | '/jobs'
@@ -427,10 +487,15 @@ export interface RootRouteChildren {
   AboRoute: typeof AboRoute
   AdventskalenderRoute: typeof AdventskalenderRoute
   AgbRoute: typeof AgbRoute
+  BraTvRoute: typeof BraTvRoute
+  BraletterRoute: typeof BraletterRoute
   BuegelRoute: typeof BuegelRoute
+  ClubRoute: typeof ClubRoute
   CommunityRoute: typeof CommunityRoute
   DatenschutzRoute: typeof DatenschutzRoute
+  ErfolgsstoriesRoute: typeof ErfolgsstoriesRoute
   EventsRoute: typeof EventsRoute
+  FaqRoute: typeof FaqRoute
   GutscheineRoute: typeof GutscheineRoute
   ImpressumRoute: typeof ImpressumRoute
   JobsRoute: typeof JobsRoute
@@ -491,11 +556,32 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AgbRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/bra-tv': {
+      id: '/bra-tv'
+      path: '/bra-tv'
+      fullPath: '/bra-tv'
+      preLoaderRoute: typeof BraTvRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/braletter': {
+      id: '/braletter'
+      path: '/braletter'
+      fullPath: '/braletter'
+      preLoaderRoute: typeof BraletterRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/buegel': {
       id: '/buegel'
       path: '/buegel'
       fullPath: '/buegel'
       preLoaderRoute: typeof BuegelRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/club': {
+      id: '/club'
+      path: '/club'
+      fullPath: '/club'
+      preLoaderRoute: typeof ClubRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/community': {
@@ -512,11 +598,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DatenschutzRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/erfolgsstories': {
+      id: '/erfolgsstories'
+      path: '/erfolgsstories'
+      fullPath: '/erfolgsstories'
+      preLoaderRoute: typeof ErfolgsstoriesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/events': {
       id: '/events'
       path: '/events'
       fullPath: '/events'
       preLoaderRoute: typeof EventsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/faq': {
+      id: '/faq'
+      path: '/faq'
+      fullPath: '/faq'
+      preLoaderRoute: typeof FaqRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/gutscheine': {
@@ -712,10 +812,15 @@ const rootRouteChildren: RootRouteChildren = {
   AboRoute: AboRoute,
   AdventskalenderRoute: AdventskalenderRoute,
   AgbRoute: AgbRoute,
+  BraTvRoute: BraTvRoute,
+  BraletterRoute: BraletterRoute,
   BuegelRoute: BuegelRoute,
+  ClubRoute: ClubRoute,
   CommunityRoute: CommunityRoute,
   DatenschutzRoute: DatenschutzRoute,
+  ErfolgsstoriesRoute: ErfolgsstoriesRoute,
   EventsRoute: EventsRoute,
+  FaqRoute: FaqRoute,
   GutscheineRoute: GutscheineRoute,
   ImpressumRoute: ImpressumRoute,
   JobsRoute: JobsRoute,

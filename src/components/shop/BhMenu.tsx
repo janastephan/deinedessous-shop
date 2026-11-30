@@ -1,11 +1,14 @@
 import { Link } from "@tanstack/react-router";
 import { MENU_PROJECTS } from "@/data/menu-projects";
 import { GUIDE_BY_LABEL, GUIDES } from "@/data/guides";
+import { PROJECT_CUP_TYPES } from "@/data/project-classifications";
 import guideImage from "@/assets/rose-sewing.jpg";
 
 export function BhMenu({ cat = "bhs" }: { cat?: string }) {
-  const menu = MENU_PROJECTS[cat] ?? MENU_PROJECTS["bhs"]!;
-  const mainGuide = GUIDE_BY_LABEL[menu.guides?.[0] ?? menu.label] ?? GUIDES[0]!;
+  const menu = MENU_PROJECTS[cat] ?? MENU_PROJECTS["bhs"];
+  if (!menu) return null;
+  const mainGuide = GUIDE_BY_LABEL[menu.guides?.[0] ?? menu.label] ?? GUIDES[0];
+  if (!mainGuide) return null;
   return (
     <div className="grid gap-6 lg:grid-cols-4 lg:gap-6">
       <div className="space-y-3">
@@ -28,9 +31,9 @@ export function BhMenu({ cat = "bhs" }: { cat?: string }) {
       </div>
 
       <div className="space-y-3 lg:border-l lg:border-border lg:pl-6">
-        <p className="text-sm font-medium">Nach Schwierigkeitslevel</p>
-        {[menu.firstLevel, "Anfänger", "Fortgeschritten", "Profi"].map((label, index) => (
-          <Link key={label} to="/kategorie/$cat" params={{ cat }} search={{ difficulty: index + 1 }} className="block text-sm text-muted-foreground hover:text-primary">{label}</Link>
+        <p className="text-sm font-medium">Nach Cup-Teilung</p>
+        {PROJECT_CUP_TYPES.map(({ value, label }) => (
+          <Link key={label} to="/kategorie/$cat" params={{ cat }} search={{ difficulty: Number(value) }} className="block text-sm text-muted-foreground hover:text-primary">{label}</Link>
         ))}
       </div>
 

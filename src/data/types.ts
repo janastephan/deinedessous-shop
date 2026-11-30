@@ -3,6 +3,8 @@
  * All data in src/data/*.ts is LOCAL DEMO DATA. No shop or ERP is connected yet.
  */
 
+import type { CupType } from "./project-classifications";
+
 export type ColorId =
   | "schwarz"
   | "weiss"
@@ -100,6 +102,8 @@ export interface Project {
   tagline: string;
   description: string;
   cutDescription: string;
+  cupType: CupType;
+  processing: string;
   difficulty: 1 | 2 | 3;
   /** Optional finer label for the difficulty on the project page (demo: BH Rose). */
   difficultyLabel?: string;

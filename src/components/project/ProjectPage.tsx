@@ -1,11 +1,12 @@
 import { useMemo, useState } from "react";
 import { Link } from "@tanstack/react-router";
-import { ArrowRight, Check, ChevronDown, Heart, Ruler, ShoppingBag, RotateCcw, Repeat2, GraduationCap, Lightbulb } from "lucide-react";
+import { ArrowRight, Check, ChevronDown, Ruler, ShoppingBag, RotateCcw, Repeat2, GraduationCap, Lightbulb } from "lucide-react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Sheet, SheetContent, SheetHeader, SheetTitle } from "@/components/ui/sheet";
 import { cn } from "@/lib/utils";
+import { cupTypeLabel } from "@/data/project-classifications";
 import { useCart } from "@/lib/cart";
 import { CATEGORIES, COLORS, colorLabel, getProduct } from "@/data/catalog";
 import { isHipPart, sizeLabel, type SizeKind } from "@/data/sizes";
@@ -67,7 +68,7 @@ function FieldLabel({ label, info }: { label: string; info?: ((typeof FIELD_INFO
   );
 }
 
-const DIFF = ["", "Einsteigerin", "Fortgeschritten", "Für Erfahrene"];
+
 
 /** Accusative phrasing used in the configurator and checklist headings, per project type. */
 const YOUR_THING: Record<Project["type"], string> = {
@@ -315,12 +316,8 @@ export function ProjectPage({ project }: { project: Project }) {
           <p className="mt-5 leading-relaxed text-muted-foreground">{project.description}</p>
           <dl className="mt-8 grid grid-cols-2 gap-px overflow-hidden rounded-lg border border-border bg-border text-sm">
             <div className="bg-card p-4">
-              <dt className="eyebrow">Schwierigkeit</dt>
-              <dd className="mt-1 flex items-center gap-2">
-                <span className="flex gap-0.5">{[1, 2, 3].map((n) => <Heart key={n} className={cn("size-3.5", n <= project.difficulty ? "fill-primary text-primary" : "text-border")} />)}</span>
-                {project.difficultyLabel ?? DIFF[project.difficulty]}
-              </dd>
-              {project.difficultyNote && <dd className="mt-1 text-xs leading-relaxed text-muted-foreground">{project.difficultyNote}</dd>}
+              <dt className="eyebrow">Verarbeitung</dt>
+              <dd className="mt-1 leading-relaxed">{project.processing}</dd>
             </div>
             <div className="bg-card p-4">
               <dt className="eyebrow">Größen</dt>
@@ -328,7 +325,11 @@ export function ProjectPage({ project }: { project: Project }) {
             </div>
             <div className="col-span-2 bg-card p-4">
               <dt className="eyebrow">Der Schnitt</dt>
-              <dd className="mt-1 leading-relaxed text-muted-foreground">{project.cutDescription}</dd>
+              <dd className="mt-1 leading-relaxed">
+                <strong className="block text-foreground">{cupTypeLabel(project.cupType)}</strong>
+                <p className="mt-1 text-muted-foreground">{project.cutDescription}</p>
+                <p className="mt-2 text-muted-foreground">Perfekt für deinen Einstieg mit der SEW A WEEK oder dem kostenlosen Projektkurs.</p>
+              </dd>
             </div>
           </dl>
           <div className="mt-6">
@@ -505,7 +506,7 @@ export function ProjectPage({ project }: { project: Project }) {
         <div className="mt-6 flex flex-col gap-4 rounded-lg bg-secondary p-6 sm:flex-row sm:items-center sm:justify-between">
           <div>
             <p className="font-display text-2xl">Dein individuell zusammengestelltes Materialpaket</p>
-            <p className="text-sm text-muted-foreground">{materialLines.length} Artikel ausgewählt · Mengen sind Demo-Werte</p>
+            <p className="text-sm text-muted-foreground">{materialLines.length} Artikel ausgewählt</p>
           </div>
           <div className="flex items-center gap-4">
             <button onClick={() => setS(initialState(project))} className="inline-flex items-center gap-1.5 text-sm text-muted-foreground hover:text-foreground">

@@ -106,6 +106,7 @@ const base = {
 export const PROJECTS: Project[] = ([
   {
     ...base,
+    cupType: 2, processing: "Elastische Spitze, Powernet, Bügel",
     slug: "bh-rose", type: "bh", name: "Rose", title: "BH Rose",
     tagline: "Nähe deinen BH Rose – genau so, wie du ihn haben möchtest.",
     description: "Hier findest du dein Schnittmuster, alle passenden Materialien und alles, was du brauchst, um deinen BH selbst zu nähen. Wir haben bereits alles für dich zusammengestellt. Du entscheidest, was du benötigst und was du schon zu Hause hast.",
@@ -120,6 +121,7 @@ export const PROJECTS: Project[] = ([
   },
   {
     ...base,
+    cupType: 3, processing: "Spitze, fester Stoff, Bügel",
     slug: "bh-penelope", type: "bh", name: "Penelope", title: "BH Penelope",
     tagline: "Dreiteilige Cups, perfekter Halt – dein Penelope.",
     description: "Ein Vollschalen-BH für alle, die Halt und Eleganz verbinden möchten. Alle Materialien haben wir schon für dich zusammengestellt.",
@@ -131,6 +133,7 @@ export const PROJECTS: Project[] = ([
   },
   {
     ...base,
+    cupType: 1, processing: "Elastische Spitze, ohne Bügel",
     slug: "bh-liv", type: "bh", name: "Liv", title: "Bralette Liv",
     tagline: "Leicht, weich, ohne Bügel – deine Liv.",
     description: "Ein Bralette für jeden Tag – perfekt für dein erstes Nähprojekt.",
@@ -141,6 +144,7 @@ export const PROJECTS: Project[] = ([
   },
   {
     ...base,
+    cupType: 1, processing: "Spitze, Charmeuse",
     slug: "hoeschen-franziska", type: "hoeschen", name: "Franziska", title: "Höschen Franziska",
     tagline: "Dein Lieblingshöschen – aus deiner Lieblingsspitze.",
     description: "Ein klassisches Spitzenhöschen, das in einem Nachmittag fertig ist.",
@@ -151,6 +155,7 @@ export const PROJECTS: Project[] = ([
   },
   {
     ...base,
+    cupType: 1, processing: "Elastischer Stoff, Falzgummi",
     slug: "hoeschen-hannah", type: "hoeschen", name: "Hannah", title: "Höschen Hannah",
     tagline: "Hoch geschnitten, ganz bequem – deine Hannah.",
     description: "Ein High-Waist-Höschen mit weicher Bundkante.",
@@ -161,6 +166,7 @@ export const PROJECTS: Project[] = ([
   },
   {
     ...base,
+    cupType: 2, processing: "Elastische Spitze, Powernet, Charmeuse",
     slug: "body-cleo", type: "body", name: "Cleo", title: "Body Cleo",
     tagline: "Spitze vom Dekolleté bis zur Hüfte – dein Body Cleo.",
     description: "Ein Body mit Spitzencups und hohem Beinausschnitt. Schnittmuster und alle passenden Materialien haben wir schon für dich zusammengestellt.",
@@ -171,6 +177,7 @@ export const PROJECTS: Project[] = ([
   },
   {
     ...base,
+    cupType: 3, processing: "Futterstoff, Powernet",
     slug: "body-wibke", type: "body", name: "Wibke", title: "Body Wibke",
     tagline: "Mehr Halt, mehr Fläche – dein Body Wibke.",
     description: "Ein Body mit höher geschnittenem Ausschnitt und vollständig gefüttertem Vorderteil. Du entscheidest, was du schon zu Hause hast.",
@@ -181,6 +188,7 @@ export const PROJECTS: Project[] = ([
   },
   {
     ...base,
+    cupType: 1, processing: "Spitze, Bikinistoff, ohne Bügel",
     slug: "bikini-hannah-liv", type: "bikini", name: "Hannah + Liv", title: "Bikini Hannah + Liv",
     tagline: "Bralette und Höschen im Duo – dein Bikini Hannah + Liv.",
     description: "Ein Bikini für den Einstieg: das weiche Triangel-Oberteil Liv mit dem Hüfthöschen Hannah. Beide Schnittmuster und alle Materialien findest du hier.",
@@ -195,6 +203,7 @@ export const PROJECTS: Project[] = ([
   },
   {
     ...base,
+    cupType: 2, processing: "Spitze, Charmeuse",
     slug: "bikini-rose-franziska", type: "bikini", name: "Rose + Franziska", title: "Bikini Rose + Franziska",
     tagline: "Spitzencups und Hüfthöschen – dein Bikini Rose + Franziska.",
     description: "Der Bikini aus zwei bekannten Schnitten: das Spitzencup-Oberteil Rose mit dem klassischen Hüfthöschen Franziska.",
@@ -209,6 +218,7 @@ export const PROJECTS: Project[] = ([
   },
   {
     ...base,
+    cupType: 3, processing: "Bikinistoff, Wäschegummi",
     slug: "bikini-rosalie-samantha", type: "bikini", name: "Rosalie & Samantha", title: "Bikini Rosalie & Samantha",
     tagline: "Breite Träger, sicherer Halt – dein Bikini Rosalie & Samantha.",
     description: "Ein Bikini mit etwas mehr Deckung: ein Oberteil mit dreiteiligen Cups und ein Slip mit hohem Beinausschnitt.",
@@ -223,6 +233,7 @@ export const PROJECTS: Project[] = ([
   },
   {
     ...base,
+    cupType: 3, processing: "Badestoff, Powernet, Bügel",
     slug: "badeanzug-eugenie", type: "badeanzug", name: "Eugenie", title: "Badeanzug Eugenie",
     tagline: "Ein Teil, das alles hält – dein Badeanzug Eugenie.",
     description: "Ein Badeanzug mit Bügeln und vollständig gefüttertem Vorderteil. Alle Materialien haben wir für dich zusammengestellt.",
@@ -233,6 +244,7 @@ export const PROJECTS: Project[] = ([
   },
   {
     ...base,
+    cupType: 2, processing: "Badestoff, Spitze, Powernet",
     slug: "badeanzug-michaela", type: "badeanzug", name: "Michaela", title: "Badeanzug Michaela",
     tagline: "Spitze am Ausschnitt – dein Badeanzug Michaela.",
     description: "Ein Badeanzug mit Spitzeneinsatz am Dekolleté und verstellbaren Trägern – perfekt für den ersten selbst genähten Einteiler.",
@@ -243,6 +255,7 @@ export const PROJECTS: Project[] = ([
   },
   {
     ...base,
+    cupType: 2, processing: "Badestoff, Velourgummi, ohne Bügel",
     slug: "badeanzug-kora", type: "badeanzug", name: "Kora", title: "Badeanzug Kora",
     tagline: "Klare Linien, tiefer Ausschnitt – dein Badeanzug Kora.",
     description: "Ein Badeanzug ohne Bügel mit weichem Cupbereich und schmalem Abschluss – dein Projekt, wenn du schon einen BH genäht hast.",
@@ -253,6 +266,7 @@ export const PROJECTS: Project[] = ([
   },
   {
     ...base,
+    cupType: 1, processing: "Elastische Spitze, elastischer Stoff, ohne Bügel",
     slug: "set-hannah-liv", type: "set", name: "Hannah + Liv", title: "Set Hannah + Liv",
     tagline: "BH und Höschen im Partnerlook – dein Set Hannah + Liv.",
     description: "Das Einsteiger-Set: weiches Bralette Liv und bequemes Höschen Hannah, passend zusammengestellt.",
@@ -283,6 +297,7 @@ export const PROJECTS: Project[] = ([
   },
   {
     ...base,
+    cupType: 2, processing: "Spitze, Stoff, Bügel",
     slug: "set-sandra-samantha", type: "set", name: "Sandra + Samantha", title: "Set Sandra + Samantha",
     tagline: "BH und Höschen im Partnerlook – dein Set Sandra + Samantha.",
     description: "Ein Set aus BH Sandra und Höschen Samantha – gleiche Spitze, gleiche Farbe.",
@@ -297,6 +312,7 @@ export const PROJECTS: Project[] = ([
   },
   {
     ...base,
+    cupType: 3, processing: "Spitze, Stoff, Bügel",
     slug: "set-lydia-leonie", type: "set", name: "Lydia + Leonie", title: "Set Lydia + Leonie",
     tagline: "BH und Höschen im Partnerlook – dein Set Lydia + Leonie.",
     description: "Das Set für Fortgeschrittene: BH Lydia mit Bügeln und Höschen Leonie aus Spitze.",

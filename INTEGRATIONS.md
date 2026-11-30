@@ -15,7 +15,7 @@ Shopify ist verbunden: `lingerie-swim-boutique-3zmm3-gxnagjhn.myshopify.com`. Ma
 - Echte Bewertungen sind nicht angebunden; Live-Produktseiten zeigen keine Testbewertungen.
 
 ## Produktdatenvertrag
-Materialgruppe aus `custom.material_category` (Kategorie-ID) oder explizitem `productType`; alternativ Gruppentag `material-group:<slug>`. Weitere Storefront-lesbare Metafelder: `custom.sales_unit`, `custom.project_type`, `custom.sewing_level`, `custom.color_code`, `custom.closure_rows`. Keine automatische Zuordnung anhand ähnlich klingender Produktnamen.
+Materialgruppe aus `custom.material_category` (Kategorie-ID) oder explizitem `productType`; alternativ Gruppentag `material-group:<slug>`. Weitere Storefront-lesbare Metafelder: `custom.sales_unit`, `custom.project_type`, `custom.cup_type` (1 = Geeignet für Einsteigerinnen, 2 = 2-geteilter Cup, 3 = 3-geteilter Cup; ersetzt Nählevel, alte sewing_level-Werte werden nicht umgedeutet), `custom.color_code`, `custom.closure_rows`. Keine automatische Zuordnung anhand ähnlich klingender Produktnamen.
 
 Bänder/Gummis: 0,6 / 1,20 / 2,8 / 5 m. Stoffe: 0,5 / 1 / 2 / 5 m. Einkauf nur mit passender Länge-Variante oder ganzzahliger Umrechnung aus einer hinterlegten Einheit. Bei fehlender Einheit bleibt der Kauf gesperrt.
 

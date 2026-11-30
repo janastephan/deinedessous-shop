@@ -10,6 +10,7 @@ export type ShopifyProduct = {
   images: { nodes: { url: string; altText: string | null }[] };
   variants: { nodes: ShopifyVariant[] };
   category: { value: string } | null; unit: { value: string } | null; project: { value: string } | null;
+  /** Explicit custom.cup_type, never reinterpreted sewing_level. */
   level: { value: string } | null; colorCode: { value: string } | null; rows: { value: string } | null;
 };
 export async function storefrontApiRequest<T>(query: string, variables: Record<string, unknown> = {}): Promise<T> {
@@ -27,7 +28,7 @@ const PRODUCT_FIELDS = `id handle title description productType tags images(firs
   category: metafield(namespace: "custom", key: "material_category") { value }
   unit: metafield(namespace: "custom", key: "sales_unit") { value }
   project: metafield(namespace: "custom", key: "project_type") { value }
-  level: metafield(namespace: "custom", key: "sewing_level") { value }
+  level: metafield(namespace: "custom", key: "cup_type") { value }
   colorCode: metafield(namespace: "custom", key: "color_code") { value }
   rows: metafield(namespace: "custom", key: "closure_rows") { value }`;
 export const shopifyProductsOptions = queryOptions({
