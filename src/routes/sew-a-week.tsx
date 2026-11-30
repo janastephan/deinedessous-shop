@@ -23,14 +23,14 @@ function WaitlistButton() {
 function SewAWeek() {
   return <div>
     <section className="relative overflow-hidden">
-      <img src={heroImg} alt="BH aus bordeauxfarbener Spitze mit Schnittmuster und Maßband – Beispielbild" className="absolute inset-0 h-full w-full object-cover" /><div className="absolute inset-0 bg-ink/70" />
-      <div className="relative mx-auto max-w-6xl px-4 py-12 text-ink-foreground lg:px-8 lg:py-16">
+      <img src={heroImg} alt="BH aus bordeauxfarbener Spitze mit Schnittmuster und Maßband – Beispielbild" className="absolute inset-0 h-full w-full object-cover" />
+      <div className="relative mx-auto max-w-6xl px-4 py-12 lg:px-8 lg:py-16"><div className="max-w-2xl rounded-lg bg-background/90 p-6 text-foreground shadow-lg backdrop-blur-sm lg:p-8">
         <p className="text-xs font-medium uppercase tracking-[0.2em]">DIE WARTELISTE IST GEÖFFNET</p><h1 className="mt-3 text-6xl leading-tight lg:text-7xl">SEW A WEEK</h1>
         <p className="mt-4 font-display text-3xl">Dein Körper. Dein Schnitt. Dein BH.</p><p className="mt-5 text-lg">Dein erster selbstgenähter BH. Und ich nähe ihn mit dir. ♡</p>
         <p className="mt-6 max-w-2xl font-display text-2xl font-bold">{START_ANNOUNCEMENT}</p><p className="mt-3 max-w-xl">Trage dich jetzt ein, du bekommst die Einladung, sobald es losgeht.</p>
         <p className="mt-4 max-w-xl leading-relaxed">Du möchtest bei der nächsten SEW A WEEK mitnähen? Trage dich jetzt auf die Warteliste ein. Ich informiere dich per E-Mail, sobald es losgeht.</p><WaitlistButton />
         <p className="mt-4 text-sm">Noch nie einen BH genäht? Perfekt. Genau dafür ist die SEW A WEEK da.</p>
-      </div>
+      </div></div>
     </section>
     <section className="bg-ink py-16 text-ink-foreground"><div className="mx-auto max-w-3xl px-4 lg:px-8">
       <p className="text-xs font-medium uppercase tracking-[0.2em] text-rose">VIELLEICHT KENNST DU DAS …</p>
