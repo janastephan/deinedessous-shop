@@ -45,7 +45,7 @@ function WissenPage() {
               <span className="block p-6">
                 <span className="eyebrow block">{x.category}</span>
                 <span className="mt-2 block font-display text-2xl">{x.title}</span>
-                <span className="mt-3 block text-xs text-muted-foreground">Beitrag folgt</span>
+                <span className="mt-3 block text-xs text-muted-foreground">{x.description ?? "Beitrag folgt"}</span>
               </span>
             </Link>
           ))}
