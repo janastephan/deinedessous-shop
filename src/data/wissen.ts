@@ -411,7 +411,12 @@ const REDAKTION: Record<string, Partial<Article>> = {
     faq: [
       { q: "Kann ich Picot und Paspel kombinieren?", a: "Ja, zum Beispiel Picot am Beinabschluss und Paspel am Taillenbund." },
       { q: "Ist Picot dehnbar?", a: "Das hängt vom Band ab. Achte auf den Elastan-Anteil in der Beschreibung." },
+      { q: "Wie erkenne ich den Unterschied im Shop?", a: "Schau auf das Produktfoto der Kante und lies die Beschreibung." },
     ],
+    fazit: "Picot steht für Verspieltheit, Paspel für Klarheit. Welche Kante besser passt, hängt vom Look ab, den du nähen willst. Wenn du unsicher bist, bestell ein kleines Stück zum Ausprobieren.",
+    pinTitle: "Picot oder Paspel?",
+    pinSubtitle: "Der Unterschied · wann welche Kante passt",
+    relatedSlugs: ["velourgummi-erklaert", "spitze-erklaert", "schulterband-erklaert"],
   },
   "woran-erkenne-ich-velourgummi": {
     h1: "Woran erkenne ich Velourgummi?",
