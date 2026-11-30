@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
-import { ChevronDown, Share2, ThumbsUp, ThumbsDown } from "lucide-react";
+import { Check, ChevronDown, Info, Share2, ThumbsUp, ThumbsDown } from "lucide-react";
 import { toast } from "sonner";
 import { ARTICLES, getArticle, type ArticleBlock } from "@/data/wissen";
 import { ArticleComments } from "@/components/shop/ArticleComments";
@@ -16,7 +16,7 @@ export const Route = createFileRoute("/wissen/$slug")({
     if (!loaderData) return { meta: [{ title: "Beitrag nicht gefunden" }, { name: "robots", content: "noindex" }] };
     const t = loaderData.article.seoTitle ?? `${loaderData.article.title} | Wissenswelt Deine Dessous`;
     const d = loaderData.article.description ?? `Wissenswelt-Beitrag aus dem Bereich ${loaderData.article.category}.`;
-    return { meta: [{ title: t }, { name: "description", content: d }, { property: "og:title", content: t }, { property: "og:description", content: d }, { property: "og:type", content: "article" }, { name: "twitter:card", content: "summary" }] };
+    return { meta: [{ title: t }, { name: "description", content: d }, { property: "og:title", content: loaderData.article.pinTitle ?? t }, { property: "og:description", content: d }, { property: "og:type", content: "article" }, { name: "twitter:card", content: "summary" }] };
   },
   notFoundComponent: () => <p className="mx-auto max-w-3xl px-4 py-16">Diesen Beitrag gibt es nicht.</p>,
   component: ArticlePage,
@@ -37,7 +37,7 @@ function splitBody(body: ArticleBlock[]) {
 }
 
 const words = (body: ArticleBlock[]) =>
-  body.map((b) => ("text" in b ? b.text : b.items.map((i) => (typeof i === "string" ? i : i.label)).join(" "))).join(" ").split(/\s+/).length;
+  body.map((b) => ("text" in b ? b.text : b.items.map((i) => (typeof i === "string" ? i : "label" in i ? i.label : `${i.title} ${i.text}`)).join(" "))).join(" ").split(/\s+/).length;
 
 const pad = (n: number) => String(n).padStart(2, "0");
 
@@ -45,6 +45,28 @@ function Block({ block }: { block: ArticleBlock }) {
   switch (block.type) {
     case "ul":
       return <ul className="list-disc space-y-2 pl-6">{block.items.map((item, j) => <li key={j}>{item}</li>)}</ul>;
+    case "ol":
+      return (
+        <ol className="space-y-3">
+          {block.items.map((item, j) => (
+            <li key={j} className="flex gap-4"><span className="grid size-8 shrink-0 place-items-center rounded-full bg-primary text-sm text-primary-foreground">{j + 1}</span><span className="min-w-0 pt-0.5">{item}</span></li>
+          ))}
+        </ol>
+      );
+    case "check":
+      return (
+        <ul className="space-y-3 rounded-3xl bg-card p-6 text-base">
+          {block.items.map((item, j) => <li key={j} className="flex gap-3"><Check className="mt-1 size-4 shrink-0 text-primary" /><span className="min-w-0">{item}</span></li>)}
+        </ul>
+      );
+    case "cards":
+      return (
+        <div className="grid gap-4 sm:grid-cols-2">
+          {block.items.map((c) => <div key={c.title} className="rounded-3xl bg-card p-5 text-base"><p className="font-medium">{c.title}</p><p className="mt-1 text-muted-foreground">{c.text}</p></div>)}
+        </div>
+      );
+    case "info":
+      return <p className="flex gap-3 rounded-3xl bg-blush p-5 text-base"><Info className="mt-1 size-4 shrink-0" /><span className="min-w-0">{block.text}</span></p>;
     case "note":
       return <p className="rounded-lg border border-dashed bg-card px-4 py-3 text-base"><Todo>{block.text}</Todo></p>;
     case "links":
@@ -169,6 +191,28 @@ function ArticlePage() {
                 {c.blocks.filter((b) => b !== summary).map((b, j) => <Block key={j} block={b} />)}
               </section>
             ))}
+
+            {article.faq && (
+              <section className="space-y-3">
+                <h2 className="text-3xl">fragen &amp; antworten</h2>
+                {article.faq.map((f) => (
+                  <details key={f.q} className="group rounded-2xl bg-card px-5 py-4 text-base">
+                    <summary className="flex cursor-pointer list-none items-center justify-between gap-3 font-medium">{f.q}<ChevronDown className="size-4 shrink-0 transition group-open:rotate-180" /></summary>
+                    <p className="mt-3 text-muted-foreground">{f.a}</p>
+                  </details>
+                ))}
+              </section>
+            )}
+            {article.fazit && (
+              <section className="rounded-3xl bg-blush p-6">
+                <h2 className="text-3xl">fazit</h2>
+                <p className="mt-3">{article.fazit}</p>
+                <div className="mt-5 flex flex-wrap gap-3 text-base">
+                  <Link to="/materialien" className="inline-flex min-h-11 items-center rounded-full bg-primary px-5 text-primary-foreground">Materialien ansehen</Link>
+                  <Link to="/wissenswelt" className="inline-flex min-h-11 items-center rounded-full border border-primary px-5">Mehr Wissen</Link>
+                </div>
+              </section>
+            )}
 
             <section className="flex flex-wrap items-center gap-3 rounded-3xl bg-card p-6 text-base">
               {feedback ? <p>Danke für dein Feedback!</p> : (

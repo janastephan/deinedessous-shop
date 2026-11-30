@@ -17,13 +17,18 @@ export type ArticleBlock =
   | { type: "h2"; text: string }
   | { type: "ul"; items: string[] }
   | { type: "note"; text: string }
-  | { type: "links"; items: { label: string; to: string }[] };
+  | { type: "links"; items: { label: string; to: string }[] }
+  | { type: "ol"; items: string[] }
+  | { type: "check"; items: string[] }
+  | { type: "cards"; items: { title: string; text: string }[] }
+  | { type: "info"; text: string };
 
 export type Article = {
   slug: string; title: string; category: WissenCategory; image: string; imageAlt: string;
   body?: ArticleBlock[]; /** Optional full example text (marked as Beispiel on the page). */
   /** Optional editorial fields supplied by Jana; the page falls back to title/derived values. */
   h1?: string; seoTitle?: string; description?: string; readMinutes?: number; relatedSlugs?: string[];
+  faq?: { q: string; a: string }[]; fazit?: string; pinTitle?: string; pinSubtitle?: string;
 };
 
 type Bild = { src: string; alt: string };
@@ -186,10 +191,11 @@ const beispielText = (title: string, category: WissenCategory): ArticleBlock[] =
   ];
 };
 
-const TEXT_FOLGT: ArticleBlock = { type: "note", text: "Text folgt – wird wörtlich aus Janas Vorlage übernommen." };
-const kapitel = (titles: string[]): ArticleBlock[] => [TEXT_FOLGT, ...titles.flatMap((t): ArticleBlock[] => [{ type: "h2", text: t }, TEXT_FOLGT])];
+type B = ArticleBlock;
+const p = (text: string): B => ({ type: "p", text });
+const h = (text: string): B => ({ type: "h2", text });
 
-/** Redaktionelle Angaben von Jana; Fließtexte stehen noch aus. */
+/** Redaktionelle Texte von Jana, wörtlich übernommen; [Platzhalter] bleiben sichtbar. */
 const REDAKTION: Record<string, Partial<Article>> = {
   "lycra-erklaert": {
     h1: "lycra erklärt: warum dein bh dehnbar ist und trotzdem hält",
@@ -197,7 +203,59 @@ const REDAKTION: Record<string, Partial<Article>> = {
     description: "Lycra, Elastan, Spandex: Was steckt dahinter? So erkennst du gute Dehnbarkeit in BHs und Slips und pflegst sie richtig, damit sie lange sitzen.",
     readMinutes: 6,
     relatedSlugs: ["spitze-erklaert", "wie-vermesse-ich-mich-richtig"],
-    body: kapitel(["was ist lycra eigentlich?", "wo steckt elastan in dessous?", "wie viel elastan ist gut?", "woran erkennst du gute qualität?", "so pflegst du elastan richtig", "wann ist der bh durch?"]),
+    pinTitle: "lycra erklärt: so bleibt dein bh in form",
+    pinSubtitle: "was elastan kann · 7 pflegeregeln · wann er durch ist",
+    body: [
+      p("Du kennst das: Ein BH sitzt am ersten Tag perfekt und nach ein paar Monaten ist das Band ausgeleiert. Meistens liegt das an einem winzigen Bestandteil, den du auf dem Etikett leicht übersiehst: Elastan, oft Lycra genannt. Hier erfährst du, was das ist, wofür es gut ist und wie du es lange fit hältst."),
+      { type: "ul", items: [
+        "Lycra ist ein Markenname. Das Material dahinter heißt Elastan (in den USA: Spandex).",
+        "Elastan dehnt sich stark und zieht sich danach wieder zusammen. Deshalb sitzen Bänder und Slips eng, ohne zu drücken.",
+        "Es steckt nie allein im Stoff, sondern als kleiner Anteil in Mischungen mit Nylon, Polyester oder Baumwolle.",
+        "Hitze, Weichspüler und Körperfett greifen die Fasern an. Mit der richtigen Pflege hält dein Set deutlich länger.",
+      ] },
+      h("was ist lycra eigentlich?"),
+      p("Lycra ist der Handelsname für eine Elastanfaser, die ein Hersteller in den 1950er-Jahren entwickelt hat und die seit den 1960ern auf dem Markt ist. Ähnlich wie bei „Tempo“ und Taschentuch ist der Markenname im Alltag zum Begriff geworden. Auf dem Etikett steht deshalb meist „Elastan“. Nur wenn ein Hersteller die Marke lizenziert hat, darf er „Lycra“ dazuschreiben."),
+      p("Elastan besteht aus extrem elastischen Fäden. Sie lassen sich um ein Vielfaches ihrer Länge dehnen und springen danach wieder in die Ausgangsform zurück. Das kann kein anderes gängiges Material in dieser Form."),
+      h("wo steckt elastan in dessous?"),
+      p("Fast überall, wo etwas mitgehen muss:"),
+      { type: "cards", items: [
+        { title: "Unterbrustband und Träger", text: "halten die Form, ohne einzuschneiden" },
+        { title: "Cups und Futter", text: "passen sich der Brust an" },
+        { title: "Spitze und Mesh", text: "machen Spitze weich und dehnbar statt steif" },
+        { title: "Slips und Bodys", text: "liegen glatt an, ohne zu verrutschen" },
+        { title: "Bralettes und Sport-BHs", text: "sind ohne Bügel komplett vom Stretch abhängig" },
+      ] },
+      h("wie viel elastan ist gut?"),
+      p("Eine feste Zahl gibt es nicht, es kommt auf den Einsatz an. Bei Alltagsunterwäsche ist es meist ein kleiner einstelliger bis niedriger zweistelliger Prozentanteil, bei Sport-BHs und Shapewear eher mehr. [Eure Zahlen je Produktgruppe hier ergänzen.] Mehr Elastan heißt mehr Halt und Rückstellkraft, weniger heißt oft mehr Atmungsaktivität und ein natürlicheres Hautgefühl."),
+      h("woran erkennst du gute qualität?"),
+      { type: "check", items: [
+        "Der Stoff springt nach dem Dehnen sofort zurück, ohne Wellen.",
+        "Das Band fühlt sich weich an, nicht gummiartig oder kratzig.",
+        "Die Nähte sind gleichmäßig und dehnen mit.",
+        "Auf dem Etikett steht ein Elastan-Anteil, nicht nur „Stretch“.",
+      ] },
+      h("so pflegst du elastan richtig"),
+      p("Elastan altert durch Wärme, Schweiß, Hautfette, Sonnencreme und Chemie. Diese Gewohnheiten helfen:"),
+      { type: "ol", items: [
+        "Kalt oder lauwarm waschen (laut Pflegeetikett, meist höchstens 30 °C).",
+        "Kein Weichspüler. Er legt einen Film auf die Fasern und schwächt die Dehnung.",
+        "Kein Trockner, keine Heizung. Besser flach oder auf der Leine trocknen.",
+        "Nicht auswringen, sondern in ein Handtuch drücken.",
+        "Keine Chlorbleiche.",
+        "BHs abwechseln. Ein Set braucht nach dem Tragen etwa einen Tag Pause, damit sich die Fasern erholen.",
+        "Verschlüsse schließen und ein Wäschenetz nutzen.",
+      ] },
+      h("wann ist der bh durch?"),
+      { type: "info", text: "Wenn das Band auch auf dem engsten Häkchen locker sitzt, ist das Elastan müde. Bei regelmäßigem Tragen merken viele das nach einigen Monaten bis zu einem Jahr. Das ist ein Erfahrungswert und kein fester Wert. Messe dann neu nach (unser Größenrechner im Artikel „bh-größe messen“) und ersetze den BH." },
+      { type: "links", items: [{ label: "Größenrechner", to: "/mass-nehmen" }] },
+    ],
+    faq: [
+      { q: "Ist Lycra besser als Elastan?", a: "Chemisch ist es dasselbe Prinzip. Lycra ist die Markenfaser, Elastan der allgemeine Begriff. Entscheidend sind Qualität und Anteil." },
+      { q: "Ist Elastan unangenehm auf der Haut?", a: "Reiner Elastan-Anteil im Stoff ist für die meisten unproblematisch. Hautreizungen kommen eher von Nähten, Färbungen oder Waschmittelresten. Bei bekannten Allergien ein Produkt mit Prüfsiegel wählen. [Eure Siegel nur nennen, wenn vorhanden.]" },
+      { q: "Warum leiert mein BH-Band aus?", a: "Hitze, Weichspüler, Dauertragen und Alter. Siehe Pflege oben." },
+      { q: "Darf ich Sport-BHs in die Maschine?", a: "Meist ja im Schonwaschgang bei niedriger Temperatur, aber immer nach Etikett." },
+    ],
+    fazit: "Elastan ist das unsichtbare Geheimnis hinter gutem Sitz. Mit kühlem Wasser, ohne Weichspüler und mit etwas Pause zwischen den Tragetagen hält es dein Lieblingsset deutlich länger. Und wenn das Band doch müde wird: neu messen, neu verlieben.",
   },
   "spitze-erklaert": {
     h1: "spitze erklärt: von zart bis edel, und wie sie lange schön bleibt",
@@ -205,7 +263,62 @@ const REDAKTION: Record<string, Partial<Article>> = {
     description: "Chantilly, Leavers, Guipure oder Raschel? So erkennst du die Spitzenarten bei Dessous, woran du gute Qualität siehst und wie du sie sanft wäschst.",
     readMinutes: 7,
     relatedSlugs: ["lycra-erklaert", "wie-vermesse-ich-mich-richtig"],
-    body: kapitel(["wie entsteht spitze?", "die wichtigsten spitzenarten", "woran erkennst du gute spitze?", "unter kleidung tragen", "so pflegst du spitze richtig", "typische fehler"]),
+    pinTitle: "spitze erklärt: die 5 wichtigsten arten",
+    pinSubtitle: "chantilly · leavers · guipure · raschel · pflegeregeln",
+    body: [
+      p("Spitze ist das Material, bei dem Dessous sofort nach Dessous aussehen. Sie wirkt zart, romantisch und edel. Aber nicht jede Spitze ist gleich: Es gibt feine, schwere, dehnbare und steife Varianten. Hier lernst du die wichtigsten kennen und erfährst, wie du Qualität erkennst und Spitze richtig pflegst."),
+      { type: "ul", items: [
+        "Spitze ist ein durchbrochenes Gewebe mit Muster, bei Dessous meist aus Nylon (Polyamid), Polyester, Baumwolle oder Seide, oft mit Elastan.",
+        "Die bekanntesten Arten sind Chantilly, Leavers, Alençon, Guipure und Raschelspitze.",
+        "Gute Spitze erkennst du an sauberem Muster, weichen Rändern und gleichmäßiger Dichte.",
+        "Pflege: von Hand oder im Schonprogramm, im Wäschenetz, nie in den Trockner.",
+      ] },
+      h("wie entsteht spitze?"),
+      p("Echte Spitze entsteht, indem Fäden zu einem Muster verschlungen, verknüpft oder verwebt werden, früher komplett von Hand. Heute wird der Großteil auf Maschinen gefertigt. Die klassischen Zentren der Spitzenherstellung liegen in Frankreich (Calais, Caudry), aber auch Italien und andere Länder haben lange Traditionen. [Herkunft eurer Spitze ergänzen, nur wenn zutreffend.]"),
+      h("die wichtigsten spitzenarten"),
+      { type: "cards", items: [
+        { title: "Chantilly", text: "sehr fein und zart, mit Blüten- und Ranken-Mustern, die meist von einem dünnen Faden umrandet sind. Der Klassiker für romantische Dessous und Brautwäsche." },
+        { title: "Leavers", text: "auf sogenannten Leavers-Maschinen gefertigt, sehr fein und detailreich. Gilt als besonders hochwertig und ist entsprechend teurer." },
+        { title: "Alençon", text: "benannt nach der französischen Stadt Alençon. Typisch ist die Umrandung der Muster mit einer feinen Kordel, die ihnen Plastizität gibt." },
+        { title: "Guipure", text: "schwere, kräftige Spitze ohne Netzgrund. Die Motive hängen direkt zusammen. Wirkt grafisch und ist weniger dehnbar." },
+        { title: "Raschelspitze", text: "maschinell gestrickte Spitze, meist mit Elastan. Sie ist dehnbar, pflegeleicht und deshalb in Alltags-BHs und Bralettes am häufigsten." },
+        { title: "Tüllspitze", text: "Muster, die auf feinem Netzgrund aufgestickt oder aufgebracht sind. Leicht und durchscheinend." },
+      ] },
+      h("woran erkennst du gute spitze?"),
+      { type: "check", items: [
+        "Das Muster ist sauber und gleichmäßig, ohne verzogene Stellen.",
+        "Die Ränder (oft als Bogenkante) sind weich und fransen nicht aus.",
+        "Die Spitze fühlt sich angenehm auf der Haut an, nicht kratzig. Bei BHs kommt dazu ein weiches Gummiband an Kanten.",
+        "Es gibt keine losen Fäden und keine Löcher.",
+        "Bei Dehnung geht sie gleichmäßig zurück.",
+      ] },
+      h("unter kleidung tragen"),
+      p("Spitze kann sich durch enge Kleidung abzeichnen. Unter weißen oder eng anliegenden Oberteilen sind glatte Schalen-BHs mit Spitzenakzent sicherer. Spitze in deinem Hautton fällt weniger auf als Weiß."),
+      h("so pflegst du spitze richtig"),
+      { type: "ol", items: [
+        "Von Hand waschen mit mildem Waschmittel in lauwarmem Wasser, oder im Wäschenetz im Schonprogramm.",
+        "Verschlüsse schließen, damit sich die Spitze nicht verhakt.",
+        "Nicht rubbeln und nicht auswringen. Wasser vorsichtig ausdrücken.",
+        "Kein Weichspüler, kein Chlor.",
+        "Flach trocknen, nicht auf der Heizung und nicht im Trockner.",
+        "Nicht bügeln. Falls nötig, nur mit Tuch und niedriger Stufe, laut Etikett.",
+      ] },
+      { type: "info", text: "Halte dich im Zweifel immer an das Pflegeetikett, denn jede Spitze und jeder Mix verhält sich etwas anders." },
+      h("typische fehler"),
+      { type: "cards", items: [
+        { title: "Zu heißes Waschen", text: "lässt Spitze steif werden." },
+        { title: "Haken und Reißverschlüsse", text: "in der Maschine ziehen Fäden." },
+        { title: "Jeden Tag dasselbe Set", text: "Ein Set, das jeden Tag getragen wird, verliert schneller die Form. Wechsel durch." },
+      ] },
+    ],
+    faq: [
+      { q: "Ist Spitze kratzig?", a: "Gute Spitze nicht. Eine weiche Kante und ein Futter aus Tüll oder Baumwolle machen den Unterschied." },
+      { q: "Welche Spitze ist am dehnbarsten?", a: "Raschelspitze mit Elastan." },
+      { q: "Kann ich Spitze in die Waschmaschine geben?", a: "Meist im Schonprogramm im Wäschenetz. Prüfe das Etikett." },
+      { q: "Ist Spitze etwas für jeden Tag?", a: "Ja, wenn sie weich verarbeitet ist. Für den Alltag eignen sich dehnbare Raschelspitzen, für besondere Anlässe feine Chantilly- oder Leavers-Spitze." },
+      { q: "Welche Spitze für Brautdessous?", a: "Meist feine, glatt aufliegende Spitze wie Chantilly. Wähle sie so, dass sie unter dem Kleid nicht aufträgt. [Verlinkung zum Brautdessous-Guide, vorerst Platzhalter-Link.]" },
+    ],
+    fazit: "Spitze ist kein Einheitsstoff. Wer die Arten kennt, findet leichter die richtige: fein und romantisch, kräftig und grafisch oder dehnbar für jeden Tag. Mit sanfter Pflege bleibt sie lange schön.",
   },
 };
 
