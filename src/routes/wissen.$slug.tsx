@@ -5,6 +5,7 @@ import { toast } from "sonner";
 import { ARTICLES, getArticle, type ArticleBlock } from "@/data/wissen";
 import { ArticleComments } from "@/components/shop/ArticleComments";
 import { Todo } from "@/components/shop/LegalPage";
+import { activeArticleChapter } from "@/lib/article-chapters";
 
 export const Route = createFileRoute("/wissen/$slug")({
   loader: ({ params }) => {
@@ -30,8 +31,11 @@ function splitBody(body: ArticleBlock[]) {
   const chapters: Chapter[] = [];
   for (const b of body) {
     if (b.type === "h2") chapters.push({ id: `kapitel-${chapters.length + 1}`, title: b.text, blocks: [] });
-    else if (chapters.length) chapters[chapters.length - 1]!.blocks.push(b);
-    else intro.push(b);
+    else {
+      const chapter = chapters[chapters.length - 1];
+      if (chapter) chapter.blocks.push(b);
+      else intro.push(b);
+    }
   }
   return { intro, chapters };
 }
@@ -99,12 +103,30 @@ function ArticlePage() {
   useEffect(() => {
     setFeedback(null);
     const els = chapters.map((c) => document.getElementById(c.id)).filter((e): e is HTMLElement => !!e);
-    const io = new IntersectionObserver(
-      (entries) => entries.forEach((e) => e.isIntersecting && setActive(e.target.id)),
-      { rootMargin: "-20% 0px -70% 0px" },
-    );
-    els.forEach((e) => io.observe(e));
-    return () => io.disconnect();
+    let frame = 0;
+    const update = () => {
+      frame = 0;
+      // Match scroll-mt-24: a visible next section is not yet the current chapter.
+      const readingLine = Number.parseFloat(getComputedStyle(els[0] ?? document.documentElement).scrollMarginTop) || 96;
+      setActive(activeArticleChapter(
+        els.map((el) => ({ id: el.id, top: el.getBoundingClientRect().top })),
+        readingLine + 1,
+      ));
+    };
+    const schedule = () => {
+      if (!frame) frame = window.requestAnimationFrame(update);
+    };
+    update();
+    window.addEventListener("scroll", schedule, { passive: true });
+    window.addEventListener("resize", schedule);
+    const resizeObserver = new ResizeObserver(schedule);
+    els.forEach((el) => resizeObserver.observe(el));
+    return () => {
+      window.cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", schedule);
+      window.removeEventListener("resize", schedule);
+      resizeObserver.disconnect();
+    };
   }, [chapters]);
 
   const share = async () => {
@@ -129,7 +151,7 @@ function ArticlePage() {
       <ol className={`mt-4 space-y-1 ${tocOpen ? "" : "hidden lg:block"}`}>
         {chapters.map((c, i) => (
           <li key={c.id}>
-            <a href={`#${c.id}`} onClick={(e) => { e.preventDefault(); document.getElementById(c.id)?.scrollIntoView({ behavior: "smooth" }); setActive(c.id); }}
+            <a href={`#${c.id}`} aria-current={active === c.id ? "location" : undefined} onClick={(e) => { e.preventDefault(); document.getElementById(c.id)?.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" }); }}
               className={`block rounded-xl px-3 py-2 text-sm ${active === c.id ? "bg-blush font-medium" : "hover:bg-muted"}`}>
               {pad(i + 1)} · {c.title}
             </a>
