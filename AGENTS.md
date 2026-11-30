@@ -23,7 +23,7 @@
 - Live materials use Storefront queries in `src/lib/shopify.ts` and a persisted Zustand Shopify cart; the legacy cart facade rejects unmapped project lines so demo prices never enter checkout.
 - Shopify material categories, units and project filters require explicit product metadata; fixed metre lengths require length variants or integer unit conversion, never invented prices or inferred article mappings.
 - Optional project courses are composed by the pure configurator alongside article selections and require the matching pattern; this keeps project selection and cart eligibility consistent.
-- Legal, account, company-info and community info areas (Impressum, Datenschutz, Widerruf, AGB, Abbestellen, Über uns, Jobs, Community FAQ) use the shared `src/components/shop/LegalPage.tsx` helpers and mark every company-specific value with `<Todo>` instead of inventing data — so the drafts stay honest until Jana supplies the real figures.
+- Legal, account and company-info areas (Impressum, Datenschutz, Widerruf, AGB, Abbestellen, Über uns, Jobs) use the shared `src/components/shop/LegalPage.tsx` helpers and mark every company-specific value with `<Todo>` instead of inventing data — so the drafts stay honest until Jana supplies the real figures.
 - Wissenswelt articles, categories and menu topics live in `src/data/wissen.ts`; the Wissenswelt menu, blog filter (`?kat=`) and article pages all read from it so titles stay consistent.
 - Colour-specific hero images are opt-in per project through the optional `heroByColor` map in `src/data/projects.ts`; `ProjectPage` falls back to `images[0]`, so projects without the map keep one static hero.
 - SEW-A-WEEK-Termine, -Anmeldestatus und -Inhalte stehen in `src/data/sew-a-week.ts`; ein `null`-Feld bedeutet „noch nicht hinterlegt" und die Seite zeigt dann Warteliste statt erfundener Daten — so lässt sich jeder neue Durchgang pflegen, ohne die Seite anzufassen.
@@ -36,3 +36,6 @@
 - Project cards, info boxes and category/pattern/course/catalog filters share explicit `cupType` and `processing` data and `project-classifications`; Shopify uses explicit `custom.cup_type` rather than reinterpreting old sewing-level values, so classification is consistent without inferred product mappings.
 - New navigation destinations awaiting supplied content have minimal leaf routes with metadata and an honest pending-content state, so links work without fabricated page content.
 - The club registration uses the shared ClubRegistration dialog and transient React state only; the club dashboard remains an explicitly labelled preview with no session, persistence, email delivery or fabricated downloads, so demo interactions cannot imply a real membership.
+
+- Community FAQ/schedule/social data use `community.ts`; shared `CommunityFaq` and `CommunityProjects` keep both pages identical.
+- BRAletter/photo forms are transient demos; YouTube loads only after consent with a supplied privacy-enhanced URL, preventing silent submissions or tracking.

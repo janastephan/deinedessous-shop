@@ -1,11 +1,6 @@
-import { useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { Todo } from "@/components/shop/LegalPage";
-import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
-import roseImg from "@/assets/rose-hero.jpg";
-import setImg from "@/assets/set-black.jpg";
-import pantyImg from "@/assets/panty-cream.jpg";
-import sewingImg from "@/assets/rose-sewing.jpg";
+import { CustomerVoices, ProjectGallery, GalleryUpload } from "@/components/shop/CommunityProjects";
+import { CommunityFaq } from "@/components/shop/CommunityFaq";
 import heroImg from "@/assets/community-hero.jpg";
 import wissenImg from "@/assets/wissen.jpg";
 import step1 from "@/assets/step-1.jpg";
@@ -35,17 +30,6 @@ const SOCIALS = [
   { n: "YouTube", Icon: FaYoutube },
   { n: "Pinterest", Icon: FaPinterestP },
 ];
-const REVIEWS = [
-  { q: "Ich hatte nie gedacht, dass ich einen BH nähen kann. Mit dem Guide hat es beim ersten Mal geklappt – und er sitzt perfekt!", n: "Anna, Beispiel-Bewertung" },
-  { q: "Die Materialliste ist so übersichtlich. Alles kam zusammen an, ich musste nichts mehr suchen. Ich bin begeistert.", n: "Miriam, Beispiel-Bewertung" },
-  { q: "Die Community ist unglaublich lieb. Wenn ich nicht weiterkam, hatte ich innerhalb kurzer Zeit eine Antwort.", n: "Sophie, Beispiel-Bewertung" },
-];
-const GALLERY = [
-  { img: roseImg, t: "BH Rose" },
-  { img: setImg, t: "Set in Schwarz" },
-  { img: pantyImg, t: "Höschen in Creme" },
-  { img: sewingImg, t: "Beim Nähen" },
-];
 
 function CommunityPage() {
   return (
@@ -67,16 +51,7 @@ function CommunityPage() {
       <section id="erfolgsstories" className="scroll-mt-24 mx-auto max-w-5xl px-4 py-16 lg:px-8">
         <p className="eyebrow">Stimmen</p>
         <h2 className="mt-2 text-4xl">Das sagen unsere Kundinnen</h2>
-        <div className="mt-8 grid gap-4 sm:grid-cols-3">
-          {REVIEWS.map((r) => (
-            <div key={r.n} className="rounded-lg bg-blush p-6">
-              <p className="text-lg text-primary" aria-label="5 von 5 Sternen">★★★★★</p>
-              <p className="mt-2 font-display text-xl">„{r.q}“</p>
-              <p className="mt-4 text-xs text-muted-foreground">{r.n}</p>
-            </div>
-          ))}
-        </div>
-        <p className="mt-4 text-xs text-muted-foreground"><Todo>Platzhalter-Bewertungen – vor Livegang durch echte Kundinnenstimmen ersetzen</Todo></p>
+        <CustomerVoices />
       </section>
 
       <section id="social" className="scroll-mt-24 bg-card py-16">
@@ -95,15 +70,7 @@ function CommunityPage() {
       <section className="mx-auto max-w-5xl px-4 py-16 lg:px-8">
         <p className="eyebrow">Galerie</p>
         <h2 className="mt-2 text-4xl">Eure genähten Projekte</h2>
-        <div className="mt-8 grid grid-cols-2 gap-4 lg:grid-cols-4">
-          {GALLERY.map((g) => (
-            <figure key={g.t}>
-              <img src={g.img} alt={g.t} loading="lazy" className="aspect-[3/4] w-full rounded-lg object-cover" />
-              <figcaption className="mt-2 text-sm">{g.t}</figcaption>
-              <p className="text-xs text-muted-foreground">Beispielbild · <Todo>Instagram der Näherin</Todo></p>
-            </figure>
-          ))}
-        </div>
+        <ProjectGallery />
 
         <GalleryUpload />
       </section>
@@ -150,68 +117,7 @@ function CommunityPage() {
       <section id="faq" className="scroll-mt-24 mx-auto max-w-5xl px-4 pb-20 lg:px-8">
         <p className="eyebrow">FAQ</p>
         <h2 className="mt-2 text-4xl">Häufige Fragen</h2>
-        <Accordion type="single" collapsible className="mt-6">
-          {[
-            {
-              q: "Brauche ich Vorkenntnisse?",
-              a: (
-                <>
-                  Nein. Du suchst dir ein Projekt, das dir gefällt, und folgst dem Nähguide Schritt für
-                  Schritt. Zum Modell Rose gibt es einen kostenlosen Nähkurs, sobald das Schnittmuster
-                  Rose im Warenkorb liegt.
-                </>
-              ),
-            },
-            {
-              q: "Wie finde ich meine BH-Größe?",
-              a: (
-                <>
-                  Du misst ein paar Körperwerte und liest deine Größe in der Cup-Tabelle ab.{" "}
-                  <Link className="text-primary underline-offset-4 hover:underline" to="/mass-nehmen">
-                    So findest du deine Größe →
-                  </Link>
-                </>
-              ),
-            },
-            {
-              q: "Kann ich Materialien austauschen?",
-              a: (
-                <>
-                  Ja. In der Materialliste ist alles vorausgewählt, was du für das Projekt brauchst.
-                  Mit „Austauschen“ wählst du für jedes Teil eine Alternative.
-                </>
-              ),
-            },
-            {
-              q: "Welche Nähmaschine und welches Zubehör brauche ich?",
-              a: <Todo>Antwort noch festlegen</Todo>,
-            },
-            {
-              q: "Wie lange dauert mein erstes Projekt?",
-              a: <Todo>Antwort noch festlegen</Todo>,
-            },
-            {
-              q: "Wo frage ich, wenn ich nicht weiterkomme?",
-              a: (
-                <>
-                  In der Community und beim Nähbuddy. <Todo>Plattform und Zugang noch festlegen</Todo>{" "}
-                  <Link className="text-primary underline-offset-4 hover:underline" to="/naehbuddy">
-                    Zum Nähbuddy →
-                  </Link>
-                </>
-              ),
-            },
-            {
-              q: "Was, wenn ein Material nicht passt?",
-              a: <Todo>Umtausch und Rückgabe noch festlegen</Todo>,
-            },
-          ].map((f, i) => (
-            <AccordionItem key={f.q} value={`q${i}`}>
-              <AccordionTrigger className="text-left">{f.q}</AccordionTrigger>
-              <AccordionContent className="text-muted-foreground">{f.a}</AccordionContent>
-            </AccordionItem>
-          ))}
-        </Accordion>
+        <CommunityFaq />
         <div className="mt-10 text-center">
           <Link
             to="/naehbuddy"
@@ -225,42 +131,3 @@ function CommunityPage() {
   );
 }
 
-function GalleryUpload() {
-  const [sent, setSent] = useState(false);
-  const [fileName, setFileName] = useState("");
-  const cls = "mt-1 w-full rounded-md border border-border bg-background px-3 py-2 text-sm";
-  return (
-    <div className="mt-10 rounded-lg border border-border bg-blush/40 p-6 lg:p-8">
-      <h3 className="text-2xl">Zeig uns dein genähtes Projekt</h3>
-      <p className="mt-1 text-sm text-muted-foreground">Lade ein Foto deines Ergebnisses hoch und erzähl uns, wie es dir gefallen hat.</p>
-      {sent ? (
-        <p className="mt-6 rounded-md bg-card p-4 text-sm" role="status">
-          Danke! Das ist ein Demo-Formular – es wurde nichts gespeichert oder verschickt.
-        </p>
-      ) : (
-        <form className="mt-6 grid gap-4 sm:grid-cols-2" onSubmit={(e) => { e.preventDefault(); setSent(true); }}>
-          <label className="text-sm">Dein Name
-            <input required name="name" className={cls} />
-          </label>
-          <label className="text-sm">Dein Social-Media-Account (Instagram)
-            <input name="instagram" placeholder="@deinname" className={cls} />
-          </label>
-          <label className="text-sm sm:col-span-2">Welches Set / Projekt hast du genäht?
-            <input required name="projekt" placeholder="z. B. Set Hannah + Liv" className={cls} />
-          </label>
-          <label className="text-sm sm:col-span-2">Dein Foto
-            <input required type="file" accept="image/*" onChange={(e) => setFileName(e.target.files?.[0]?.name ?? "")} className={cls} />
-            {fileName && <span className="mt-1 block text-xs text-muted-foreground">{fileName}</span>}
-          </label>
-          <label className="text-sm sm:col-span-2">Dein Feedback
-            <textarea required name="feedback" rows={4} className={cls} />
-          </label>
-          <div className="sm:col-span-2">
-            <button type="submit" className="rounded-full bg-primary px-7 py-3 text-sm font-medium text-primary-foreground">Ergebnis einsenden</button>
-            <p className="mt-2 text-xs text-muted-foreground">Demo: Das Formular speichert und verschickt noch nichts.</p>
-          </div>
-        </form>
-      )}
-    </div>
-  );
-}

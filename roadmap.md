@@ -2,7 +2,9 @@
 - [x] Teil 1: Claim, Hauptmenü, Dropdowns und Footer aktualisiert; neue Linkziele mit „Inhalte folgen“.
 - [x] Teil 1: Cup-Teilung, Filter und Verarbeitung auf allen Projektkarten/-seiten aktualisiert; 136 Tests bestanden und Desktop/Handy geprüft; Wissensartikel und Design unverändert.
 - [x] Teil 2: BH-Näh-Abo umbenannt, kostenlosen Club mit E-Mail-Demo und Mein-Club-Vorschau aufgebaut, Club-/Materialbox-Links getrennt; Registrierung ohne Versand/Speicherung, Guides, Tabs und Abo-FAQ auf Desktop/Tablet/Handy geprüft; Wissensartikel und Design unverändert.
-- [ ] Teil 3–4: BRA TV, Erfolgsstories, FAQ, BRAletter und SEW A WEEK — warten auf Janas nächste Nachrichten.
+- [x] Teil 3: BRA TV, Erfolgsstories, FAQ und BRAletter mit wörtlichen Texten, gemeinsamen FAQ und Demo-Formularen umgesetzt; Desktop, Tablet und Handy sowie Formularabläufe geprüft, Wissensartikel und Design unverändert.
+- [ ] Teil 3: YouTube-Livestream und YouTube-/TikTok-/Facebook-Ziele aktivieren — warten auf Janas echte Kanal-/Profil-Links; bis dahin ehrliche Platzhalter ohne Drittanbieter-Laden.
+- [ ] Teil 4: SEW A WEEK — wartet auf Janas nächste Nachricht.
 
 # Requested changes
 - [x] Shopify: echte Materiallisten und Produktseiten, synchronisierter Warenkorb und Shopify-Kasse eingerichtet; unzugeordnete Projekt-Demoartikel blockiert. 30 gezielte Tests bestanden, Desktop/Handy und leerer Live-Katalog ohne Laufzeitfehler geprüft.
