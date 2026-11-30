@@ -5,7 +5,7 @@ import { toast } from "sonner";
 import { ARTICLES, getArticle, type ArticleBlock } from "@/data/wissen";
 import { ArticleComments } from "@/components/shop/ArticleComments";
 import { Todo } from "@/components/shop/LegalPage";
-import { activeArticleChapter } from "@/lib/article-chapters";
+import { activeArticleChapter, articleReadingLine } from "@/lib/article-chapters";
 
 export const Route = createFileRoute("/wissen/$slug")({
   loader: ({ params }) => {
@@ -106,8 +106,8 @@ function ArticlePage() {
     let frame = 0;
     const update = () => {
       frame = 0;
-      // Match scroll-mt-24: a visible next section is not yet the current chapter.
-      const readingLine = Number.parseFloat(getComputedStyle(els[0] ?? document.documentElement).scrollMarginTop) || 96;
+      const anchorOffset = Number.parseFloat(getComputedStyle(els[0] ?? document.documentElement).scrollMarginTop) || 96;
+      const readingLine = articleReadingLine(window.innerHeight, anchorOffset);
       setActive(activeArticleChapter(
         els.map((el) => ({ id: el.id, top: el.getBoundingClientRect().top })),
         readingLine + 1,
