@@ -3,8 +3,10 @@
 - [x] Teil 1: Cup-Teilung, Filter und Verarbeitung auf allen Projektkarten/-seiten aktualisiert; 136 Tests bestanden und Desktop/Handy geprüft; Wissensartikel und Design unverändert.
 - [x] Teil 2: BH-Näh-Abo umbenannt, kostenlosen Club mit E-Mail-Demo und Mein-Club-Vorschau aufgebaut, Club-/Materialbox-Links getrennt; Registrierung ohne Versand/Speicherung, Guides, Tabs und Abo-FAQ auf Desktop/Tablet/Handy geprüft; Wissensartikel und Design unverändert.
 - [x] Teil 3: BRA TV, Erfolgsstories, FAQ und BRAletter mit wörtlichen Texten, gemeinsamen FAQ und Demo-Formularen umgesetzt; Desktop, Tablet und Handy sowie Formularabläufe geprüft, Wissensartikel und Design unverändert.
-- [ ] Teil 3: YouTube-Livestream und YouTube-/TikTok-/Facebook-Ziele aktivieren — warten auf Janas echte Kanal-/Profil-Links; bis dahin ehrliche Platzhalter ohne Drittanbieter-Laden.
-- [ ] Teil 4: SEW A WEEK — wartet auf Janas nächste Nachricht.
+- [x] Ergänzung: TikTok und Facebook für janastephan.de auf BRA TV und im Footer verlinkt und auf Desktop, Tablet und Handy geprüft.
+- [x] Ergänzung: BRA TV nach den fünf WordPress-Screenshots mit dunklem Kopf, mittigen Überschriften, Sendeplan, umrandeten Plattform-Buttons und zweispaltigem Abschluss angepasst; Desktop, Tablet und Handy geprüft, vorhandene Farben und Schriften erhalten.
+- [ ] Teil 3: YouTube-Livestream und Kanalziel aktivieren — warten auf Janas YouTube-Link; bis dahin ehrlicher Platzhalter ohne Drittanbieter-Laden.
+- [x] Teil 4: SEW A WEEK vollständig mit zwölf Abschnitten und Demo-Warteliste ersetzt; alle Wartelisten-Buttons, Formular ohne BRAletter-Pflicht und 72 interne Ziele ohne 404 auf Desktop, Tablet und Handy geprüft; 154 Tests bestanden, Wissensartikel und Design unverändert.
 
 # Requested changes
 - [x] Shopify: echte Materiallisten und Produktseiten, synchronisierter Warenkorb und Shopify-Kasse eingerichtet; unzugeordnete Projekt-Demoartikel blockiert. 30 gezielte Tests bestanden, Desktop/Handy und leerer Live-Katalog ohne Laufzeitfehler geprüft.

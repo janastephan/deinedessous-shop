@@ -20,6 +20,32 @@ describe("SEW A WEEK Veranstaltungsmodell", () => {
     expect(CURRENT_EDITION.termine.every((t) => t.at === null)).toBe(true);
   });
 
+  it("plant die nächste Runde für Januar bis Februar 2027 ohne erfundenen Tag", () => {
+    expect(CURRENT_EDITION.startWindow).toEqual({ year: 2027, fromMonth: 1, toMonth: 2, label: "Ende Januar / Anfang Februar 2027" });
+    expect(confirmedTermine(CURRENT_EDITION)).toEqual([]);
+  });
+
+  it("öffnet die Warteliste ohne die Live-Anmeldung vorzutäuschen", () => {
+    expect(CURRENT_EDITION.waitlistOpen).toBe(true);
+    expect(registrationView(CURRENT_EDITION).mode).toBe("warteliste");
+  });
+
+  it("setzt die Teilnahme auf 0 Euro", () => {
+    expect(CURRENT_EDITION.participationCost).toBe(0);
+  });
+
+  it("macht einen Materialkauf nicht zur Voraussetzung", () => {
+    expect(CURRENT_EDITION.materialPurchaseRequired).toBe(false);
+  });
+
+  it("zeichnet Theorie auf", () => {
+    expect(CURRENT_EDITION.recording.theory).toBe(true);
+  });
+
+  it("zeichnet persönliche Fragen nicht auf", () => {
+    expect(CURRENT_EDITION.recording.personalQuestions).toBe(false);
+  });
+
   it("bietet bei unbekanntem Termin eine Warteliste statt einer Anmeldung", () => {
     const view = registrationView(CURRENT_EDITION);
     expect(view.mode).toBe("warteliste");

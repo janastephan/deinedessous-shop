@@ -2,8 +2,8 @@
 export const socialLinks = {
   youtube: null,
   instagram: "https://instagram.com/janastephan.de",
-  tiktok: null,
-  facebook: null,
+  tiktok: "https://www.tiktok.com/@janastephan.de",
+  facebook: "https://www.facebook.com/janastephan.de",
 } satisfies Record<string, string | null>;
 export const livestreamEmbedUrl: string | null = null;
 export const broadcastSchedule = [

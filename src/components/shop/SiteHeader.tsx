@@ -1,6 +1,8 @@
 import logo from "@/assets/logo.png";
 import { Link, useRouterState } from "@tanstack/react-router";
 import { ChevronDown, Instagram, Menu, Search, ShoppingBag, User } from "lucide-react";
+import { FaTiktok, FaFacebookF } from "react-icons/fa6";
+import { socialLinks } from "@/data/community";
 import { useEffect, useMemo, useState } from "react";
 import { toast } from "sonner";
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
@@ -264,10 +266,9 @@ export function SiteFooter() {
           </div>
         </nav>
         <div>
-          {/* Einziger Social-Kanal, bis weitere Links vorliegen (Sprint: Technik & SEO). */}
           <div className="flex gap-4 text-foreground">
             <a
-              href="https://instagram.com/janastephan.de"
+              href={socialLinks.instagram}
               target="_blank"
               rel="noreferrer"
               aria-label="Instagram von Jana Stephan"
@@ -275,6 +276,8 @@ export function SiteFooter() {
             >
               <Instagram className="h-6 w-6" />
             </a>
+            <a href={socialLinks.tiktok} target="_blank" rel="noreferrer" aria-label="TikTok von Jana Stephan" className="hover:text-primary"><FaTiktok className="h-6 w-6" /></a>
+            <a href={socialLinks.facebook} target="_blank" rel="noreferrer" aria-label="Facebook von Jana Stephan" className="hover:text-primary"><FaFacebookF className="h-6 w-6" /></a>
           </div>
           <NewsletterForm />
         </div>
