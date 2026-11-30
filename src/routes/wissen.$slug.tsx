@@ -1,5 +1,8 @@
+import { useEffect, useMemo, useState } from "react";
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
-import { getArticle } from "@/data/wissen";
+import { ChevronDown, Share2, ThumbsUp, ThumbsDown } from "lucide-react";
+import { toast } from "sonner";
+import { ARTICLES, getArticle, type ArticleBlock } from "@/data/wissen";
 import { ArticleComments } from "@/components/shop/ArticleComments";
 import { Todo } from "@/components/shop/LegalPage";
 
@@ -19,57 +22,180 @@ export const Route = createFileRoute("/wissen/$slug")({
   component: ArticlePage,
 });
 
+type Chapter = { id: string; title: string; blocks: ArticleBlock[] };
+
+/** Splits the body at h2 blocks: text before the first h2 becomes the intro, each h2 opens a numbered chapter. */
+function splitBody(body: ArticleBlock[]) {
+  const intro: ArticleBlock[] = [];
+  const chapters: Chapter[] = [];
+  for (const b of body) {
+    if (b.type === "h2") chapters.push({ id: `kapitel-${chapters.length + 1}`, title: b.text, blocks: [] });
+    else if (chapters.length) chapters[chapters.length - 1]!.blocks.push(b);
+    else intro.push(b);
+  }
+  return { intro, chapters };
+}
+
+const words = (body: ArticleBlock[]) =>
+  body.map((b) => ("text" in b ? b.text : b.items.map((i) => (typeof i === "string" ? i : i.label)).join(" "))).join(" ").split(/\s+/).length;
+
+const pad = (n: number) => String(n).padStart(2, "0");
+
+function Block({ block }: { block: ArticleBlock }) {
+  switch (block.type) {
+    case "ul":
+      return <ul className="list-disc space-y-2 pl-6">{block.items.map((item, j) => <li key={j}>{item}</li>)}</ul>;
+    case "note":
+      return <p className="rounded-lg border border-dashed bg-card px-4 py-3 text-base"><Todo>{block.text}</Todo></p>;
+    case "links":
+      return (
+        <div className="flex flex-wrap gap-3 pt-2">
+          {block.items.map((l) => (
+            <Link key={l.to + l.label} to={l.to} className="rounded-full border border-primary px-5 py-2 text-sm hover:bg-primary hover:text-primary-foreground">{l.label}</Link>
+          ))}
+        </div>
+      );
+    default:
+      return <p>{"text" in block ? block.text : ""}</p>;
+  }
+}
+
 function ArticlePage() {
   const { article } = Route.useLoaderData();
-  return (
-    <article className="mx-auto max-w-3xl px-4 py-16 lg:px-8">
-      <Link to="/wissenswelt" search={{ kat: article.category }} className="eyebrow hover:text-primary">← {article.category}</Link>
-      <h1 className="mt-2 text-5xl">{article.title}</h1>
-      <img
-        src={article.image}
-        alt={article.imageAlt}
-        width={1024}
-        height={640}
-        className="mt-8 aspect-[16/10] w-full rounded-lg object-cover"
-      />
-      {article.body ? (
-        <div className="mt-8 space-y-5 text-lg leading-relaxed">
-          {article.body.map((block, i) => {
-            switch (block.type) {
-              case "h2":
-                return <h2 key={i} className="pt-4 text-3xl">{block.text}</h2>;
-              case "ul":
-                return (
-                  <ul key={i} className="list-disc space-y-2 pl-6">
-                    {block.items.map((item, j) => <li key={j}>{item}</li>)}
-                  </ul>
-                );
-              case "note":
-                return (
-                  <p key={i} className="rounded-lg border border-dashed bg-card px-4 py-3 text-base">
-                    <Todo>{block.text}</Todo>
-                  </p>
-                );
-              case "links":
-                return (
-                  <div key={i} className="flex flex-wrap gap-3 pt-4">
-                    {block.items.map((l) => (
-                      <Link key={l.to + l.label} to={l.to}
-                        className="rounded-full border border-primary px-5 py-2 text-sm hover:bg-primary hover:text-primary-foreground">
-                        {l.label}
-                      </Link>
-                    ))}
-                  </div>
-                );
-              default:
-                return <p key={i}>{block.text}</p>;
-            }
-          })}
+  const body = article.body ?? [];
+  const { intro, chapters } = useMemo(() => splitBody(body), [body]);
+  const summary = intro.find((b) => b.type === "ul") ?? chapters.flatMap((c) => c.blocks).find((b) => b.type === "ul");
+  const lead = intro.find((b) => b.type === "p");
+  const minutes = Math.max(1, Math.round(words(body) / 200));
+  const related = ARTICLES.filter((x) => x.category === article.category && x.slug !== article.slug).slice(0, 3);
+  const [active, setActive] = useState(chapters[0]?.id);
+  const [tocOpen, setTocOpen] = useState(false);
+  const [feedback, setFeedback] = useState<"ja" | "nein" | null>(null);
+
+  useEffect(() => {
+    setFeedback(null);
+    const els = chapters.map((c) => document.getElementById(c.id)).filter((e): e is HTMLElement => !!e);
+    const io = new IntersectionObserver(
+      (entries) => entries.forEach((e) => e.isIntersecting && setActive(e.target.id)),
+      { rootMargin: "-20% 0px -70% 0px" },
+    );
+    els.forEach((e) => io.observe(e));
+    return () => io.disconnect();
+  }, [chapters]);
+
+  const share = async () => {
+    const url = window.location.href;
+    if (navigator.share) { try { await navigator.share({ title: article.title, url }); } catch { /* abgebrochen */ } return; }
+    await navigator.clipboard.writeText(url);
+    toast.success("Link kopiert");
+  };
+
+  const toc = (
+    <nav aria-label="Inhaltsverzeichnis" className="rounded-3xl bg-card p-5">
+      <div className="flex items-center justify-between gap-3">
+        <div>
+          <p className="font-medium">In diesem Beitrag</p>
+          <p className="text-sm text-muted-foreground">{chapters.length} Kapitel</p>
         </div>
+        <button type="button" onClick={() => setTocOpen((o) => !o)} aria-expanded={tocOpen} aria-label="Inhaltsverzeichnis ein- oder ausklappen"
+          className="grid size-11 shrink-0 place-items-center rounded-full border lg:hidden">
+          <ChevronDown className={`size-4 transition-transform ${tocOpen ? "rotate-180" : ""}`} />
+        </button>
+      </div>
+      <ol className={`mt-4 space-y-1 ${tocOpen ? "" : "hidden lg:block"}`}>
+        {chapters.map((c, i) => (
+          <li key={c.id}>
+            <a href={`#${c.id}`} onClick={(e) => { e.preventDefault(); document.getElementById(c.id)?.scrollIntoView({ behavior: "smooth" }); setActive(c.id); }}
+              className={`block rounded-xl px-3 py-2 text-sm ${active === c.id ? "bg-blush font-medium" : "hover:bg-muted"}`}>
+              {pad(i + 1)} · {c.title}
+            </a>
+          </li>
+        ))}
+      </ol>
+    </nav>
+  );
+
+  return (
+    <article className="mx-auto max-w-[1180px] px-6 py-12">
+      <nav aria-label="Brotkrumen" className="text-sm text-muted-foreground">
+        <Link to="/wissenswelt" className="hover:text-primary">Wissenswelt</Link> ›{" "}
+        <Link to="/wissenswelt" search={{ kat: article.category }} className="hover:text-primary">{article.category}</Link> ›{" "}
+        <span className="text-foreground">{article.title}</span>
+      </nav>
+
+      <header className="mt-8 grid items-center gap-10 lg:grid-cols-2">
+        <div>
+          <div className="flex flex-wrap gap-2 text-sm">
+            <span className="rounded-full bg-blush px-4 py-1">{article.category}</span>
+            <span className="rounded-full bg-card px-4 py-1">{minutes} Min. Lesezeit</span>
+          </div>
+          <h1 className="mt-5 text-5xl leading-tight">{article.title}</h1>
+          {lead && "text" in lead && <p className="mt-5 text-xl text-muted-foreground">{lead.text}</p>}
+          <p className="mt-6 text-sm text-muted-foreground">von <Todo>Autorin folgt</Todo> · aktualisiert am <Todo>Datum folgt</Todo></p>
+          <button type="button" onClick={share} className="mt-6 inline-flex min-h-11 items-center gap-2 rounded-full border px-5 text-sm hover:bg-card">
+            <Share2 className="size-4" /> Teilen
+          </button>
+        </div>
+        <img src={article.image} alt={article.imageAlt} width={800} height={1000} className="aspect-[4/5] w-full rounded-[28px] object-cover" />
+      </header>
+
+      {body.length === 0 ? (
+        <p className="mt-12 text-muted-foreground"><Todo>Beitragstext folgt</Todo></p>
       ) : (
-        <p className="mt-6 text-muted-foreground"><Todo>Beitragstext folgt</Todo></p>
+        <div className="mt-16 grid gap-10 lg:grid-cols-[300px_minmax(0,1fr)]">
+          <aside className="space-y-5 lg:sticky lg:top-24 lg:self-start">
+            {chapters.length > 0 && toc}
+            <div className="rounded-3xl bg-blush p-5">
+              <p className="font-medium">Lieber persönlich?</p>
+              <p className="mt-1 text-sm">Frag unseren Nähbuddy, wenn du an einer Stelle hängst.</p>
+              <Link to="/naehbuddy" className="mt-4 inline-flex min-h-11 items-center rounded-full bg-primary px-5 text-sm text-primary-foreground">Nähbuddy fragen</Link>
+            </div>
+          </aside>
+
+          <div className="max-w-[760px] space-y-14 text-lg leading-relaxed">
+            {summary && summary.type === "ul" && (
+              <section className="rounded-3xl bg-card p-6">
+                <p className="font-medium">Kurz &amp; knapp</p>
+                <ul className="mt-3 list-disc space-y-1 pl-6 text-base">{summary.items.slice(0, 4).map((x, i) => <li key={i}>{x}</li>)}</ul>
+              </section>
+            )}
+            {intro.filter((b) => b !== lead && b !== summary).map((b, i) => <Block key={i} block={b} />)}
+            {chapters.map((c, i) => (
+              <section key={c.id} id={c.id} className="scroll-mt-24 space-y-5">
+                <p className="text-sm text-muted-foreground">{pad(i + 1)}</p>
+                <h2 className="-mt-3 text-3xl">{c.title}</h2>
+                {c.blocks.filter((b) => b !== summary).map((b, j) => <Block key={j} block={b} />)}
+              </section>
+            ))}
+
+            <section className="flex flex-wrap items-center gap-3 rounded-3xl bg-card p-6 text-base">
+              {feedback ? <p>Danke für dein Feedback!</p> : (
+                <>
+                  <p className="mr-2 font-medium">War dieser Beitrag hilfreich?</p>
+                  <button type="button" onClick={() => setFeedback("ja")} className="inline-flex min-h-11 items-center gap-2 rounded-full border px-5"><ThumbsUp className="size-4" /> Ja, total</button>
+                  <button type="button" onClick={() => setFeedback("nein")} className="inline-flex min-h-11 items-center gap-2 rounded-full border px-5"><ThumbsDown className="size-4" /> Nicht wirklich</button>
+                </>
+              )}
+            </section>
+          </div>
+        </div>
       )}
-      <ArticleComments />
+
+      {related.length > 0 && (
+        <section className="mt-16">
+          <h2 className="text-3xl">Das könnte dich auch interessieren</h2>
+          <div className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {related.map((r) => (
+              <Link key={r.slug} to="/wissen/$slug" params={{ slug: r.slug }} className="group">
+                <img src={r.image} alt={r.imageAlt} loading="lazy" width={600} height={400} className="aspect-[3/2] w-full rounded-[20px] object-cover" />
+                <p className="mt-3 text-sm text-muted-foreground">{r.category}</p>
+                <p className="font-medium group-hover:text-primary">{r.title}</p>
+              </Link>
+            ))}
+          </div>
+        </section>
+      )}
+      <div className="mx-auto max-w-[760px]"><ArticleComments /></div>
     </article>
   );
 }
