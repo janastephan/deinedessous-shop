@@ -78,7 +78,6 @@ export function WissenMenu() {
           })}
         </div>
         <div className="space-y-1 border-t border-border pt-3">
-          <Link to="/projektkurse" className="block text-sm font-medium hover:text-primary">Alle Projektkurse</Link>
           <Link to="/wissenswelt" search={{}} className="block text-sm font-medium hover:text-primary">Alle Wissensartikel</Link>
         </div>
       </div>

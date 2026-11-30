@@ -550,14 +550,6 @@ export type MenuEntry = {
 
 export const WISSEN_MENU: MenuEntry[] = [
   { label: "Alle Wissensartikel", to: "/wissenswelt" },
-  { label: "Alle Projektkurse", to: "/projektkurse", children: [
-    { label: "Sets", to: "/projektkurse", category: "set" },
-    { label: "BHs", to: "/projektkurse", category: "bh" },
-    { label: "Höschen", to: "/projektkurse", category: "hoeschen" },
-    { label: "Bodys", to: "/projektkurse", category: "body" },
-    { label: "Bikinis", to: "/projektkurse", category: "bikini" },
-    { label: "Badeanzüge", to: "/projektkurse", category: "badeanzug" },
-  ] },
   { label: "Erste Schritte", to: "/wissenswelt", children: [
     { label: "Richtig Maß nehmen", to: "/mass-nehmen" },
     { label: "Das richtige Schnittmuster wählen", to: "/wissen/$slug", slug: "das-richtige-schnittmuster-finden" },
