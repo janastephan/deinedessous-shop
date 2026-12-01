@@ -5,6 +5,7 @@ import { shopifyProductOptions, money, type ShopifyProduct } from "@/lib/shopify
 import { liveLengths, quantityForLength } from "@/lib/shopify-materials";
 import { formatMeter } from "@/lib/material-units";
 import { useShopifyCart } from "@/lib/shopify-cart";
+import { ReviewForm } from "@/components/shop/ReviewForm";
 import { Button } from "@/components/ui/button";
 import { ShoppingBag, Minus, Plus } from "lucide-react";
 export function LiveProductPage({ handle }: { handle: string }) {
@@ -39,6 +40,6 @@ function ProductDetails({ product }: { product: ShopifyProduct }) {
       {error && <p role="alert" className="mt-3 text-sm text-destructive">{error}</p>}
       {product.colorCode && <p className="mt-8 text-sm">Farbcode: {product.colorCode.value}</p>}
     </div></div>
-    <section className="mt-16 border-t border-border pt-8"><h2 className="text-3xl">Produktbewertungen</h2><p className="mt-4 text-muted-foreground">Noch keine Bewertungen vorhanden.</p></section>
+    <section className="mt-16 border-t border-border pt-8"><h2 className="text-3xl">Kundinnen, die dieses Produkt gekauft haben, sagen</h2><p className="mt-4 text-muted-foreground">Noch keine Bewertungen vorhanden.</p><ReviewForm key={product.id} productName={product.title} /></section>
   </section>;
 }
