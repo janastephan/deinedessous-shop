@@ -576,7 +576,7 @@ const BADEANZUG: Record<string, Partial<Article>> = {
       h("Die Varianten"),
       { type: "cards", items: [
         { title: "Klassischer Badeanzug", text: "Träger und rundes Oberteil" },
-        { title: "Badeanzug mit tiefem Rücken", text: "" },
+        { title: "Badeanzug mit tiefem Rücken", text: "Der Rücken ist weit ausgeschnitten, oft bis zur Taille. Das wirkt elegant, funktioniert aber nur mit einem Schnittmuster, das dafür gemacht ist, damit der Badeanzug trotzdem sicher hält." },
         { title: "Sportlicher Schnitt", text: "mehr Abdeckung und Halt" },
       ] },
       h("Drei Fragen vorab"),
