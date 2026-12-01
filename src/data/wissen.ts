@@ -654,13 +654,196 @@ const BADEANZUG: Record<string, Partial<Article>> = {
 };
 for (const slug of BADEANZUG_SLUGS) BADEANZUG[slug] = { ...BADEANZUG[slug], relatedSlugs: badeanzugRelated(slug) };
 
+/** BH-Kurse von Jana, wörtlich übernommen; [Platzhalter] bleiben sichtbar. */
+const W = (slug: string) => `/wissen/${slug}`;
+const BH_KURSE: Record<string, Partial<Article>> = {
+  "was-brauche-ich-fuer-einen-bh": {
+    body: [
+      p("Ein BH besteht aus mehreren Teilen, und jedes braucht sein eigenes Material. Hier siehst du, was du besorgst, bevor du anfängst. Die genauen Mengen und Breiten stehen immer in der Materialliste deines Schnittmusters."),
+      { type: "ul", items: [
+        "Du brauchst Stoff, elastische Bänder, Zubehör und das passende Werkzeug.",
+        "Die Materialliste deines Schnittmusters ist verbindlich.",
+        "Das Zubehör muss zur Bandbreite passen, sonst rutscht der Träger.",
+        "Plane eine kleine Reserve für ein Probeteil ein.",
+      ] },
+      h("Stoffe"),
+      p("Je nach Schnitt brauchst du einen Außenstoff, ein Futter und oft einen festen Stoff für das Rückenteil. Typische Materialien sind elastische Spitze, Stretchjersey und Netzstoffe. Welche Dehnbarkeit dein Schnittmuster verlangt, steht in der Anleitung. [Eure Stoffempfehlung ergänzen]"),
+      { type: "cards", items: [
+        { title: "Außenstoff", text: "bestimmt Optik und Dehnung. Mehr zu Spitze in „Spitze erklärt“." },
+        { title: "Futter", text: "liegt auf der Haut und sollte weich sein." },
+        { title: "Rückenteil", text: "braucht Halt. Das Schnittmuster nennt das passende Material." },
+      ] },
+      { type: "links", items: [{ label: "Spitze erklärt", to: W("spitze-erklaert") }] },
+      h("Gummis und Bänder"),
+      { type: "check", items: [
+        "Unterbrustband: wird mit elastischem Band eingefasst, zum Beispiel mit Velourgummi. Mehr dazu in „Velourgummi erklärt“.",
+        "Träger: brauchen Schulterband. Mehr dazu in „Schulterband erklärt“.",
+        "Kanten: je nach Schnitt Picotgummi oder glatte Kanten. Mehr dazu in „Unterschied Picot und Paspel“.",
+      ] },
+      p("[Eure Bänder und Breiten ergänzen]"),
+      { type: "links", items: [
+        { label: "Velourgummi erklärt", to: W("velourgummi-erklaert") },
+        { label: "Schulterband erklärt", to: W("schulterband-erklaert") },
+        { label: "Unterschied Picot und Paspel", to: W("unterschied-picot-und-paspel") },
+      ] },
+      h("Zubehör"),
+      { type: "check", items: [
+        "Ringe und Schieber für die Träger, in der Innenweite passend zum Schulterband",
+        "Verschluss mit Haken und Ösen für den Rücken",
+        "Bei Bügel-BHs: Bügel und Bügelband",
+        "Optional bei Cups mit Form: Einlagen oder Schaumstoff",
+      ] },
+      p("[Euer Zubehör ergänzen]"),
+      h("Werkzeug"),
+      { type: "check", items: [
+        "Nähmaschine mit Zickzack- oder Dreifach-Zickzackstich",
+        "feine Stretchnadel",
+        "Nähgarn passend zum Stoff",
+        "Wonder Clips oder Nadeln",
+        "Rollschneider und Schneidematte oder scharfe Schere",
+        "Maßband und Schnittmuster",
+        "Trenner und kleine Schere",
+      ] },
+      h("Menge und Reserve"),
+      p("Kaufe die Mengen laut Schnittmuster. Wenn du das erste Mal einen BH nähst, besorge etwas mehr Stoff und Gummi, damit du ein Probeteil nähen kannst. Mehr dazu in „Wie passe ich meinen BH-Schnitt an mich an?“."),
+      { type: "links", items: [{ label: "Wie passe ich meinen BH-Schnitt an mich an?", to: W("wie-passe-ich-meinen-bh-schnitt-an-mich-an") }] },
+      h("Typische Fehler beim Einkauf"),
+      { type: "cards", items: [
+        { title: "Das Zubehör passt nicht zur Bandbreite.", text: "Lösung: Breite des Schulterbands messen und die Innenweite von Ring und Schieber prüfen." },
+        { title: "Der Stoff dehnt sich anders als im Schnittmuster verlangt.", text: "Lösung: Dehnbarkeit laut Anleitung prüfen." },
+        { title: "Zu wenig Material.", text: "Lösung: Reserve einplanen." },
+      ] },
+    ],
+    faq: [
+      { q: "Brauche ich für jeden BH Bügel?", a: "Nein. Ob dein Schnitt Bügel braucht, steht im Schnittmuster. Bralettes kommen ohne aus." },
+      { q: "Kann ich Reststoffe verwenden?", a: "Für das Probeteil ja. Für das fertige Teil achte auf passende Dehnbarkeit und Hautverträglichkeit." },
+      { q: "Welche Nadel brauche ich?", a: "Eine feine Stretchnadel, die Stärke richtet sich nach dem Stoff. [Eure Empfehlung ergänzen]" },
+      { q: "Wo finde ich alles?", a: "[Link zu eurem Materialangebot einfügen]" },
+    ],
+    fazit: "Wenn du die Materialliste deines Schnittmusters abarbeitest und die Zubehörbreiten prüfst, hast du alles, was du brauchst. Eine kleine Reserve macht das Probeteil möglich.",
+    relatedSlugs: ["wie-vermesse-ich-mich-fuer-einen-bh", "welches-schnittmuster-sollte-ich-fuer-einen-bh-waehlen", "wie-naehe-ich-meinen-bh"],
+  },
+  "welches-schnittmuster-sollte-ich-fuer-einen-bh-waehlen": {
+    body: [
+      p("Nicht jeder BH-Schnitt passt zu jeder Brust und zu jedem Nähstand. Mit ein paar Fragen findest du das Schnittmuster, das zu dir passt."),
+      { type: "ul", items: [
+        "Es gibt BHs mit und ohne Bügel, mit weichen oder geformten Cups.",
+        "Frag dich, wie viel Halt du brauchst und wie viel Nähpraxis du hast.",
+        "Für den Einstieg sind Modelle mit wenigen Teilen meist leichter.",
+        "Ein Probeteil zeigt, ob der Schnitt zu dir passt.",
+      ] },
+      h("Die Arten im Überblick"),
+      { type: "cards", items: [
+        { title: "Bralette", text: "ohne Bügel, weich, wenige Teile" },
+        { title: "Triangel-BH", text: "einfacher Schnitt, oft verstellbar" },
+        { title: "BH mit Bügel", text: "mehr Halt und Form" },
+        { title: "BH mit geformten Cups", text: "glatte Form unter Kleidung" },
+        { title: "Longline- oder Bustier-Schnitt", text: "verlängertes Unterbrustband" },
+      ] },
+      p("[Nur die Modelle nennen, die ihr im Angebot habt]"),
+      h("Drei Fragen vorab"),
+      { type: "check", items: [
+        "Wie viel Halt brauche ich? Bei größeren Cups geben Bügel und mehrere Schnittteile oft mehr Halt.",
+        "Wo trage ich ihn? Unter enger Kleidung eignen sich glatte Cups, zu Hause oft weiche Modelle.",
+        "Wie viel Nähpraxis habe ich? Starte mit einem Modell, das wenige Teile hat.",
+      ] },
+      h("Brustform und Größe"),
+      p("Jede Brust ist anders, und Größe allein sagt wenig über den passenden Schnitt. Bei kleineren Cups funktionieren weiche Modelle oft gut, bei größeren Cups sind Schnitte mit mehr Teilen und Bügel häufig stabiler. Das sind Erfahrungswerte und keine festen Regeln. Ein Probeteil schafft Klarheit. Vorher solltest du dich vermessen, siehe „Wie vermesse ich mich für einen BH?“."),
+      { type: "links", items: [{ label: "Wie vermesse ich mich für einen BH?", to: W("wie-vermesse-ich-mich-fuer-einen-bh") }] },
+      h("Wie schwer ist der Schnitt?"),
+      { type: "cards", items: [
+        { title: "Einsteiger", text: "wenige Teile, kein Bügel, einfache Kanten" },
+        { title: "Fortgeschrittene", text: "mehrere Teile, Futter, Bügeltunnel" },
+      ] },
+      p("[Eure Einstufung je Schnittmuster ergänzen]"),
+      h("Unsere Schnittmuster"),
+      p("[Eure BH-Schnittmuster mit Bild, Kurzbeschreibung, Schwierigkeitsgrad und Link ergänzen]"),
+      h("Typische Fehler bei der Wahl"),
+      { type: "cards", items: [
+        { title: "Ein Schnitt, der zu viele Teile hat.", text: "Lösung: für den Einstieg ein einfacheres Modell wählen." },
+        { title: "Die Größentabelle wird nicht beachtet.", text: "Lösung: immer nach den eigenen Maßen wählen." },
+        { title: "Das Material passt nicht zum Schnitt.", text: "Lösung: Materialliste des Schnittmusters prüfen." },
+      ] },
+    ],
+    faq: [
+      { q: "Kann ich als Anfängerin einen BH mit Bügel nähen?", a: "Ja, aber plane mehr Zeit ein. Ein Bralette ist leichter für den Start." },
+      { q: "Muss ich meine Größe kennen?", a: "Ja. Miss dich vorher, siehe „Wie vermesse ich mich für einen BH?“." },
+      { q: "Kann ich Schnitte kombinieren?", a: "Das gelingt mit Erfahrung. Für den Anfang bleib bei einem Schnittmuster." },
+      { q: "Wie finde ich heraus, ob der Schnitt passt?", a: "Mit einem Probeteil. Mehr dazu in „Wie passe ich meinen BH-Schnitt an mich an?“." },
+    ],
+    fazit: "Wähle das Modell, das zu deinem Halt-Bedürfnis und deiner Nähpraxis passt. Mit Erfahrung wagst du dich an aufwendigere Schnitte.",
+    relatedSlugs: ["was-brauche-ich-fuer-einen-bh", "wie-vermesse-ich-mich-fuer-einen-bh", "wie-passe-ich-meinen-bh-schnitt-an-mich-an"],
+  },
+  "wie-passe-ich-meinen-bh-schnitt-an-mich-an": {
+    body: [
+      p("Selbst bei der richtigen Größe sitzt ein BH nicht immer sofort perfekt. Ein Probeteil zeigt dir, was du ändern musst, bevor du den guten Stoff zuschneidest."),
+      { type: "ul", items: [
+        "Nähe immer zuerst ein Probeteil.",
+        "Ändere nur eine Sache auf einmal.",
+        "Übertrage jede Änderung auf das Schnittmuster.",
+        "Notiere, was du geändert hast.",
+      ] },
+      h("Warum ein Probeteil?"),
+      p("Stoff und Zubehör sind schnell verbraucht. Ein Probeteil aus günstigem Stoff schützt davor, das gute Material zu verschwenden, und zeigt dir den Sitz am eigenen Körper."),
+      h("Das Probeteil nähen"),
+      { type: "ol", items: [
+        "Wähle einen günstigen Stoff mit ähnlicher Dehnung wie der Originalstoff.",
+        "Schneide die Teile zu, siehe „Wie schneide ich die Teile für meinen BH zu?“.",
+        "Nähe das Probeteil grob zusammen, auch ohne Bügel oder Zubehör, wenn möglich.",
+        "Probiere es an einem Tag an, an dem du dich wohlfühlst.",
+      ] },
+      { type: "links", items: [{ label: "Wie schneide ich die Teile für meinen BH zu?", to: W("wie-schneide-ich-die-teile-fuer-meinen-bh-zu") }] },
+      h("Die Anprobe: Worauf du achtest"),
+      { type: "check", items: [
+        "Das Band sitzt waagerecht und rutscht nicht hoch.",
+        "Die Cups liegen glatt an, ohne Falten oder Überquellen.",
+        "Der Steg liegt am Brustbein an.",
+        "Die Träger schneiden nicht ein und bleiben an ihrem Platz.",
+        "Du kannst dich normal bewegen.",
+      ] },
+      h("Typische Probleme und was hilft"),
+      { type: "cards", items: [
+        { title: "Das Band rutscht hoch", text: "Das Band ist zu weit. Eine Größe kleiner im Band probieren." },
+        { title: "Die Brust quillt über", text: "Der Cup ist zu klein. Cup vergrößern." },
+        { title: "Der Cup wirft Falten", text: "Der Cup ist zu groß oder die Form passt nicht. Cup verkleinern oder anderen Schnitt wählen." },
+        { title: "Der Steg liegt nicht an", text: "Der Cup ist oft zu klein." },
+        { title: "Die Träger schneiden ein", text: "Meist trägt das Band zu wenig. Bandgröße prüfen." },
+        { title: "Der Bügel drückt", text: "Der Cup ist zu klein oder die Bügelform passt nicht." },
+      ] },
+      p("[Konkrete Änderungsschritte je Schnittmuster ergänzen]"),
+      h("So änderst du den Schnitt"),
+      { type: "ol", items: [
+        "Notiere das Problem und die vermutete Ursache.",
+        "Ändere nur ein Schnittteil oder ein Maß.",
+        "Schneide und nähe ein neues Probeteil.",
+        "Prüfe, ob das Problem gelöst ist.",
+        "Übertrage die Änderung auf dein Originalschnittmuster.",
+      ] },
+      h("Typische Fehler"),
+      { type: "cards", items: [
+        { title: "Zu viele Änderungen auf einmal.", text: "Lösung: immer nur eine Sache ändern." },
+        { title: "Änderungen werden nicht notiert.", text: "Lösung: direkt auf dem Schnittmuster festhalten." },
+        { title: "Probeteil und fertiger Stoff dehnen sich unterschiedlich.", text: "Lösung: ähnlichen Stoff wählen." },
+      ] },
+    ],
+    faq: [
+      { q: "Brauche ich immer ein Probeteil?", a: "Beim ersten Mal ja. Wenn du ein Schnittmuster gut kennst, kannst du darauf verzichten." },
+      { q: "Wie oft muss ich anpassen?", a: "Das ist unterschiedlich. Mit der Zeit brauchst du weniger Änderungen." },
+      { q: "Was, wenn ich unsicher bin?", a: "[Hinweis auf eure Beratung oder Community einfügen]" },
+      { q: "Gilt die Anpassung auch für andere Schnitte?", a: "Teilweise. Notiere dir, was bei dir regelmäßig angepasst werden muss." },
+    ],
+    fazit: "Ein Probeteil und etwas Geduld führen zum perfekten Sitz. Notiere deine Änderungen, damit jedes weitere Teil leichter wird.",
+    relatedSlugs: ["wie-vermesse-ich-mich-fuer-einen-bh", "wie-schneide-ich-die-teile-fuer-meinen-bh-zu", "wie-naehe-ich-meinen-bh"],
+  },
+};
+
 export const ARTICLES: Article[] = [
   ...FIRST_PROJECT_TYPES.flatMap(firstProjectSteps),
   ...TOPICS.flatMap((t) => [...t.mainArticles, ...t.moreArticles]),
 ].map((x) =>
   x.slug === "wie-vermesse-ich-mich-fuer-einen-bikini"
     ? { ...x, body: BEISPIEL_BIKINI_VERMESSEN }
-    : { ...x, body: beispielText(x.title, x.category), ...REDAKTION[x.slug], ...BADEANZUG[x.slug] },
+    : { ...x, body: beispielText(x.title, x.category), ...REDAKTION[x.slug], ...BADEANZUG[x.slug], ...BH_KURSE[x.slug] },
 );
 
 export const getArticle = (slug: string) => ARTICLES.find((x) => x.slug === slug);
