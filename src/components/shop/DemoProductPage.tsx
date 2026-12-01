@@ -27,7 +27,7 @@ export function DemoProductPage({ id }: { id: string }) {
   const [qty, setQty] = useState(1);
   const [len, setLen] = useState<number | undefined>(lengths?.[0]);
   const [withThread, setWithThread] = useState(false);
-  const [withClub, setWithClub] = useState(false);
+  const [withNeedles, setWithNeedles] = useState(false);
   const [have, setHave] = useState<Record<string, boolean>>({});
   if (!product) {
     return (
@@ -52,6 +52,7 @@ export function DemoProductPage({ id }: { id: string }) {
   const photos = [product.image, ...(product.gallery ?? [])].filter((x): x is string => !!x);
 
   const thread = getProduct(THREAD_ID);
+  const needles = getProduct("acc-needles");
   const reviews = reviewsForProduct(product);
   const patternProject = product.category === "schnittmuster" ? projectUsingPattern(PROJECTS, product.id) : undefined;
   const bhProject = projectUsingProduct(PROJECTS, product.id);
@@ -200,13 +201,17 @@ export function DemoProductPage({ id }: { id: string }) {
               </span>
             </label>
           )}
-          <label className="mt-3 flex items-start gap-3 rounded-lg border border-border p-4 text-sm">
-            <Checkbox checked={withClub} onCheckedChange={(v) => setWithClub(v === true)} className="mt-0.5" />
-            <span>
-              <span className="font-medium">BH-Näh-Abo</span> einen Monat testen für <Todo>Preis folgt</Todo>
-              <Link to="/abo" className="block text-primary underline-offset-4 hover:underline">Mehr zum Abo</Link>
-            </span>
-          </label>
+          {needles && product.id !== needles.id && (
+            <label className="mt-3 flex items-start gap-3 rounded-lg border border-border p-4 text-sm">
+              <Checkbox checked={withNeedles} onCheckedChange={(v) => setWithNeedles(v === true)} className="mt-0.5" />
+              <span>
+                <span className="font-medium">Für schöne Stiche:</span> passende Nähnadeln (Super Stretch)
+                <span className="block text-muted-foreground">{needles.name} · {formatPrice(needles.price)} / {needles.unit}</span>
+                <Link to="/materialien/artikel/$id" params={{ id: needles.id }} className="block text-primary underline-offset-4 hover:underline">Mehr erfahren</Link>
+                {withNeedles && <span className="block text-muted-foreground">Notiert – in den Warenkorb können die Nadeln, sobald die Shopify-Artikel verknüpft sind.</span>}
+              </span>
+            </label>
+          )}
 
           <dl className="mt-10 divide-y divide-border border-y border-border">
             {facts.map(([label, value]) => (
