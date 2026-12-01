@@ -47,6 +47,8 @@ export interface Product {
   stock: StockStatus;
   description?: string;
   image?: string;
+  /** Optional further product photos, shown as a gallery on the detail page. */
+  gallery?: string[];
   digital?: boolean;
   /** product facts for the info window; undefined = "folgt" */
   composition?: string;

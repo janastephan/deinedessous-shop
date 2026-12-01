@@ -25,6 +25,7 @@ export function DemoProductPage({ id }: { id: string }) {
   const [color, setColor] = useState<ColorId | undefined>(product?.colors[0]);
   const lengths = product ? salesLengths(product) : undefined;
   const [qty, setQty] = useState(1);
+  const [photo, setPhoto] = useState(0);
   const [len, setLen] = useState<number | undefined>(lengths?.[0]);
   const [withThread, setWithThread] = useState(false);
   const [withClub, setWithClub] = useState(false);
@@ -47,7 +48,10 @@ export function DemoProductPage({ id }: { id: string }) {
     ["Elastizität", product.stretch],
     ["Maße", product.dimensions],
     ["Pflege", product.care],
+    ["Farben", product.colors.length ? product.colors.map((c) => colorLabel(c)).join(", ") : undefined],
   ];
+  const photos = [product.image, ...(product.gallery ?? [])].filter((x): x is string => !!x);
+  const activeImage = photos[photo] ?? photos[0];
 
   const thread = getProduct(THREAD_ID);
   const reviews = reviewsForProduct(product);
@@ -65,10 +69,35 @@ export function DemoProductPage({ id }: { id: string }) {
       </p>
       <div className="mt-8 grid gap-10 lg:grid-cols-2">
         <div>
-          <ProductThumb product={product} color={color} className="aspect-square w-full rounded-lg border border-border" />
-          {product.video && (
-            <video src={product.video} controls className="mt-4 w-full rounded-lg border border-border" aria-label={`Video zu ${product.name}`} />
+          {activeImage ? (
+            <img src={activeImage} alt={product.name} className="aspect-square w-full rounded-lg border border-border object-cover" />
+          ) : (
+            <ProductThumb product={product} color={color} className="aspect-square w-full rounded-lg border border-border" />
           )}
+          <div className="mt-3">
+            {photos.length > 1 ? (
+              <div className="flex flex-wrap gap-2">
+                {photos.map((src, i) => (
+                  <button key={src} type="button" onClick={() => setPhoto(i)} aria-label={`Bild ${i + 1} von ${photos.length}`}
+                    className={`size-16 overflow-hidden rounded-md border ${i === photo ? "border-primary" : "border-border"}`}>
+                    <img src={src} alt="" className="size-full object-cover" />
+                  </button>
+                ))}
+              </div>
+            ) : (
+              <p className="text-xs text-muted-foreground"><Todo>Produktbilder folgen</Todo></p>
+            )}
+          </div>
+          <div className="mt-6">
+            <p className="text-sm font-medium">Video</p>
+            {product.video ? (
+              <video src={product.video} controls className="mt-2 w-full rounded-lg border border-border" aria-label={`Video zu ${product.name}`} />
+            ) : (
+              <div className="mt-2 flex aspect-video w-full items-center justify-center rounded-lg border border-dashed border-border bg-card text-sm">
+                <Todo>Produktvideo folgt</Todo>
+              </div>
+            )}
+          </div>
         </div>
         <div>
           <h1 className="text-4xl sm:text-5xl">{product.name}</h1>
@@ -77,7 +106,12 @@ export function DemoProductPage({ id }: { id: string }) {
             <StockBadge stock={product.stock} />
           </div>
           <p className="mt-2 text-xs text-muted-foreground">Beispielartikel: Preis und Bestand sind Beispiele, bestellbar ist der Artikel erst mit Shopify-Anbindung.</p>
-          {product.description && <p className="mt-6 leading-relaxed text-muted-foreground">{product.description}</p>}
+          <div className="mt-6">
+            <p className="text-sm font-medium">Beschreibung</p>
+            {product.description
+              ? <p className="mt-1 leading-relaxed text-muted-foreground">{product.description}</p>
+              : <p className="mt-1 text-sm"><Todo>Produktbeschreibung folgt</Todo></p>}
+          </div>
 
           {product.colors.length > 0 && (
             <div className="mt-8">
@@ -174,18 +208,14 @@ export function DemoProductPage({ id }: { id: string }) {
             </span>
           </label>
 
-          {facts.some(([, v]) => v) ? (
-            <dl className="mt-10 divide-y divide-border border-y border-border">
-              {facts.filter(([, v]) => v).map(([label, value]) => (
-                <div key={label} className="grid grid-cols-3 gap-4 py-3 text-sm">
-                  <dt className="text-muted-foreground">{label}</dt>
-                  <dd className="col-span-2">{value}</dd>
-                </div>
-              ))}
-            </dl>
-          ) : (
-            <p className="mt-10 border-t border-border pt-4 text-sm text-muted-foreground">Weitere Produktdetails folgen.</p>
-          )}
+          <dl className="mt-10 divide-y divide-border border-y border-border">
+            {facts.map(([label, value]) => (
+              <div key={label} className="grid grid-cols-3 gap-4 py-3 text-sm">
+                <dt className="text-muted-foreground">{label}</dt>
+                <dd className="col-span-2">{value ?? <Todo>{label} folgt</Todo>}</dd>
+              </div>
+            ))}
+          </dl>
         </div>
       </div>
 
