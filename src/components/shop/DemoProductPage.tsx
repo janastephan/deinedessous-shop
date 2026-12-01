@@ -10,6 +10,7 @@ import { assembleLabel, missingLines, projectUsingPattern, projectUsingProduct, 
 import { ProductThumb, StockBadge, Swatch } from "@/components/shop/ProductThumb";
 import { MaterialCard } from "@/components/shop/MaterialCard";
 import { Todo } from "@/components/shop/LegalPage";
+import { ReviewForm } from "@/components/shop/ReviewForm";
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Minus, Play, Plus, ShoppingBag, Star } from "lucide-react";
@@ -279,6 +280,7 @@ export function DemoProductPage({ id }: { id: string }) {
           ))}
         </ul>
         <p className="mt-6 text-sm">Durchschnitt: <span className="font-medium">{averageRating(reviews).toLocaleString("de-DE", { minimumFractionDigits: 1 })} von 5</span> ({reviews.length} Bewertungen)</p>
+        <ReviewForm key={product.id} productName={product.name} />
       </div>
     </section>
   );
