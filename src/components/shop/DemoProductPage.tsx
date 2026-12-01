@@ -12,7 +12,7 @@ import { MaterialCard } from "@/components/shop/MaterialCard";
 import { Todo } from "@/components/shop/LegalPage";
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
-import { Minus, Plus, ShoppingBag, Star } from "lucide-react";
+import { Minus, Play, Plus, ShoppingBag, Star } from "lucide-react";
 import type { ColorId } from "@/data/types";
 
 function formatReviewDate(iso: string) {
@@ -25,7 +25,6 @@ export function DemoProductPage({ id }: { id: string }) {
   const [color, setColor] = useState<ColorId | undefined>(product?.colors[0]);
   const lengths = product ? salesLengths(product) : undefined;
   const [qty, setQty] = useState(1);
-  const [photo, setPhoto] = useState(0);
   const [len, setLen] = useState<number | undefined>(lengths?.[0]);
   const [withThread, setWithThread] = useState(false);
   const [withClub, setWithClub] = useState(false);
@@ -51,7 +50,6 @@ export function DemoProductPage({ id }: { id: string }) {
     ["Farben", product.colors.length ? product.colors.map((c) => colorLabel(c)).join(", ") : undefined],
   ];
   const photos = [product.image, ...(product.gallery ?? [])].filter((x): x is string => !!x);
-  const activeImage = photos[photo] ?? photos[0];
 
   const thread = getProduct(THREAD_ID);
   const reviews = reviewsForProduct(product);
@@ -69,32 +67,33 @@ export function DemoProductPage({ id }: { id: string }) {
       </p>
       <div className="mt-8 grid gap-10 lg:grid-cols-2">
         <div>
-          {activeImage ? (
-            <img src={activeImage} alt={product.name} className="aspect-square w-full rounded-lg border border-border object-cover" />
+          {photos[0] ? (
+            <img src={photos[0]} alt={product.name} className="aspect-square w-full rounded-lg border border-border object-cover" />
           ) : (
             <ProductThumb product={product} color={color} className="aspect-square w-full rounded-lg border border-border" />
           )}
-          <div className="mt-3">
+          <div className="mt-3 grid grid-cols-2 gap-3">
             {photos.length > 1 ? (
-              <div className="flex flex-wrap gap-2">
-                {photos.map((src, i) => (
-                  <button key={src} type="button" onClick={() => setPhoto(i)} aria-label={`Bild ${i + 1} von ${photos.length}`}
-                    className={`size-16 overflow-hidden rounded-md border ${i === photo ? "border-primary" : "border-border"}`}>
-                    <img src={src} alt="" className="size-full object-cover" />
-                  </button>
-                ))}
+              photos.slice(1).map((src, i) => (
+                <img key={src} src={src} alt={`${product.name} Bild ${i + 2}`} loading="lazy" className="aspect-square w-full rounded-lg border border-border object-cover" />
+              ))
+            ) : (
+              <div className="relative aspect-square w-full overflow-hidden rounded-lg border border-border">
+                <ProductThumb product={product} color={color} className="size-full opacity-70" />
+                <span className="absolute inset-x-0 bottom-3 mx-auto w-fit rounded bg-background/90 px-2 py-1 text-xs">Weitere Bilder folgen – Platzhalter</span>
               </div>
-            ) : (
-              <p className="text-xs text-muted-foreground"><Todo>Produktbilder folgen</Todo></p>
             )}
-          </div>
-          <div className="mt-6">
-            <p className="text-sm font-medium">Video</p>
             {product.video ? (
-              <video src={product.video} controls className="mt-2 w-full rounded-lg border border-border" aria-label={`Video zu ${product.name}`} />
+              <video src={product.video} controls className="aspect-square w-full rounded-lg border border-border object-cover" aria-label={`Video zu ${product.name}`} />
             ) : (
-              <div className="mt-2 flex aspect-video w-full items-center justify-center rounded-lg border border-dashed border-border bg-card text-sm">
-                <Todo>Produktvideo folgt</Todo>
+              <div className="relative aspect-square w-full overflow-hidden rounded-lg border border-border">
+                <ProductThumb product={product} color={color} className="size-full opacity-70" />
+                <div className="absolute inset-0 flex flex-col items-center justify-center gap-2 bg-foreground/30">
+                  <span className="flex size-14 items-center justify-center rounded-full bg-background/90">
+                    <Play className="size-6 fill-primary text-primary" />
+                  </span>
+                  <span className="rounded bg-background/90 px-2 py-1 text-xs">Produktvideo folgt – Platzhalter</span>
+                </div>
               </div>
             )}
           </div>
