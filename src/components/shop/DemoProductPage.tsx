@@ -55,7 +55,8 @@ export function DemoProductPage({ id }: { id: string }) {
   const reviews = reviewsForProduct(product);
   const patternProject = product.category === "schnittmuster" ? projectUsingPattern(PROJECTS, product.id) : undefined;
   const bhProject = projectUsingProduct(PROJECTS, product.id);
-  const missing = bhProject ? missingLines(bhProject, product.id) : undefined;
+  const checklists = ([["einen BH", bhProject], ["ein Höschen", projectUsingProduct(PROJECTS, product.id, "hoeschen")]] as const)
+    .flatMap(([label, project]) => (project ? [{ label, project, ...missingLines(project, product.id) }] : []));
   const related = relatedProducts(PRODUCTS, product, group?.categories ?? [product.category]);
 
   return (
@@ -218,26 +219,31 @@ export function DemoProductPage({ id }: { id: string }) {
         </div>
       </div>
 
-      {missing && bhProject && (
-        <div className="mt-16 rounded-lg border border-border p-6">
-          <h2 className="text-2xl">Für einen BH fehlen dir noch diese {missing.missing.length}/{missing.total} Materialien</h2>
-          <p className="mt-1 text-sm text-muted-foreground">Am Beispiel {bhProject.title} – hak ab, was du schon hast.</p>
-          <ul className="mt-4 space-y-2">
-            {missing.missing.map((l) => {
-              const p = getProduct(l.defaultProductId);
-              return (
-                <li key={l.slot}>
-                  <label className="flex items-center gap-3 text-sm">
-                    <Checkbox checked={!!have[l.slot]} onCheckedChange={(v) => setHave((h) => ({ ...h, [l.slot]: v === true }))} />
-                    <span className={have[l.slot] ? "text-muted-foreground line-through" : ""}>{l.label}{p ? ` – ${p.name}` : ""}</span>
-                  </label>
-                </li>
-              );
-            })}
-          </ul>
-          <Button asChild variant="secondary" className="mt-4 rounded-full">
-            <Link to="/projekte/$slug" params={{ slug: bhProject.slug }}>Komplettes Projekt zusammenstellen</Link>
-          </Button>
+      {checklists.length > 0 && (
+        <div className="mt-16 grid gap-6 lg:grid-cols-2">
+          {checklists.map(({ label, project, missing, total }) => (
+            <div key={project.slug} className="rounded-lg border border-border p-6">
+              <h2 className="text-2xl">Für {label} fehlen dir noch diese {missing.length}/{total} Materialien</h2>
+              <p className="mt-1 text-sm text-muted-foreground">Am Beispiel {project.title} – hak ab, was du schon hast.</p>
+              <ul className="mt-4 space-y-2">
+                {missing.map((l) => {
+                  const p = getProduct(l.defaultProductId);
+                  const key = `${project.slug}:${l.slot}`;
+                  return (
+                    <li key={l.slot}>
+                      <label className="flex items-center gap-3 text-sm">
+                        <Checkbox checked={!!have[key]} onCheckedChange={(v) => setHave((h) => ({ ...h, [key]: v === true }))} />
+                        <span className={have[key] ? "text-muted-foreground line-through" : ""}>{l.label}{p ? ` – ${p.name}` : ""}</span>
+                      </label>
+                    </li>
+                  );
+                })}
+              </ul>
+              <Button asChild variant="secondary" className="mt-4 rounded-full">
+                <Link to="/projekte/$slug" params={{ slug: project.slug }}>Komplettes Projekt zusammenstellen</Link>
+              </Button>
+            </div>
+          ))}
         </div>
       )}
 
