@@ -9,6 +9,7 @@ import fertig from "@/assets/wissen-fertig.jpg";
 import bikini from "@/assets/wissen-bikini.jpg";
 import { KURSE } from "./kurse";
 import { PASSFORM } from "./passform";
+import { VERARBEITUNG } from "./verarbeitung";
 
 export const WISSEN_CATEGORIES = ["Kurse", "Passform", "Verarbeitung", "Materialwissen", "Schnittanpassung", "Sonstiges"] as const;
 export type WissenCategory = (typeof WISSEN_CATEGORIES)[number];
@@ -497,7 +498,7 @@ const REDAKTION: Record<string, Partial<Article>> = {
 export const ARTICLES: Article[] = [
   ...FIRST_PROJECT_TYPES.flatMap(firstProjectSteps),
   ...TOPICS.flatMap((t) => [...t.mainArticles, ...t.moreArticles]),
-].map((x) => ({ ...x, body: beispielText(x.title, x.category), ...REDAKTION[x.slug], ...KURSE[x.slug], ...PASSFORM[x.slug] }));
+].map((x) => ({ ...x, body: beispielText(x.title, x.category), ...REDAKTION[x.slug], ...KURSE[x.slug], ...PASSFORM[x.slug], ...VERARBEITUNG[x.slug] }));
 
 export const getArticle = (slug: string) => ARTICLES.find((x) => x.slug === slug);
 export const filterArticles = (category?: string) =>
