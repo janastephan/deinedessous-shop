@@ -1,17 +1,7 @@
 import { LiveMaterials } from "@/components/shop/LiveMaterials";
 import { shopifyProductsOptions } from "@/lib/shopify";
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
-import { CATEGORIES, COLORS, PRODUCTS } from "@/data/catalog";
-import { COLOR_FILTER_GROUPS, MATERIAL_GROUPS, getMaterialGroup } from "@/data/material-groups";
-import { MaterialCard } from "@/components/shop/MaterialCard";
-import { Swatch } from "@/components/shop/ProductThumb";
-import { PROJECTS } from "@/data/projects";
-import { filterPatterns, PATTERN_LEVELS, PATTERN_PROJECT_TYPES } from "@/lib/pattern-filters";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { Button } from "@/components/ui/button";
-import { RotateCcw } from "lucide-react";
-import { Input } from "@/components/ui/input";
-import { filterMaterials, matchingMaterialColor } from "@/lib/material-filters";
+import { getMaterialGroup } from "@/data/material-groups";
 
 export const Route = createFileRoute("/materialien/$group")({
   validateSearch: (search: Record<string, unknown>): { project?: string; level?: string; color?: string; code?: string; rows?: number; category?: string } => ({

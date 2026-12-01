@@ -1,18 +1,35 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { DemoProductPage } from "@/components/shop/DemoProductPage";
 import { LiveProductPage } from "@/components/shop/LiveProductPage";
+import { PRODUCTS } from "@/data/catalog";
 import { shopifyProductOptions } from "@/lib/shopify";
+
 export const Route = createFileRoute("/materialien/artikel/$id")({
-  loader: ({ params, context }) => context.queryClient.ensureQueryData(shopifyProductOptions(params.id)),
-  head: ({ loaderData: product }) => ({ meta: [
-    { title: `${product?.title ?? "Material nicht verfügbar"} | Deine Dessous` },
-    { name: "description", content: product?.description || "Materialien für deine Dessous-Projekte entdecken." },
-    { property: "og:title", content: `${product?.title ?? "Material"} – Deine Dessous` },
-    { property: "og:description", content: product?.description || "Materialien für deine Dessous-Projekte entdecken." },
-    { property: "og:type", content: "product" }, { name: "twitter:card", content: "summary_large_image" },
-    ...(product?.images.nodes[0]?.url.startsWith("https://") ? [
-      { property: "og:image", content: product.images.nodes[0].url },
-      { name: "twitter:image", content: product.images.nodes[0].url },
-    ] : []),
-  ] }),
-  component: () => <LiveProductPage handle={Route.useParams().id} />,
+  loader: async ({ params, context }) => {
+    const demo = PRODUCTS.find((p) => p.id === params.id);
+    if (demo) return { kind: "demo" as const, name: demo.name, description: demo.description ?? "" };
+    const product = await context.queryClient.ensureQueryData(shopifyProductOptions(params.id));
+    return { kind: "live" as const, name: product?.title ?? null, description: product?.description ?? "", image: product?.images.nodes[0]?.url };
+  },
+  head: ({ loaderData }) => {
+    const name = loaderData?.name ?? "Material nicht verfügbar";
+    const description = loaderData?.description || "Materialien für deine Dessous-Projekte entdecken.";
+    const image = loaderData?.kind === "live" && loaderData.image?.startsWith("https://") ? loaderData.image : undefined;
+    return { meta: [
+      { title: `${name} | Deine Dessous` },
+      { name: "description", content: description },
+      { property: "og:title", content: `${name} – Deine Dessous` },
+      { property: "og:description", content: description },
+      { property: "og:type", content: "product" },
+      { name: "twitter:card", content: "summary_large_image" },
+      ...(image ? [{ property: "og:image", content: image }, { name: "twitter:image", content: image }] : []),
+    ] };
+  },
+  component: MaterialArticle,
 });
+
+function MaterialArticle() {
+  const { id } = Route.useParams();
+  const data = Route.useLoaderData();
+  return data.kind === "demo" ? <DemoProductPage id={id} /> : <LiveProductPage handle={id} />;
+}
