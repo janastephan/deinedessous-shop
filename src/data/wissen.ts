@@ -525,13 +525,142 @@ const REDAKTION: Record<string, Partial<Article>> = {
   },
 };
 
+/** Badeanzug-Kurse von Jana, wörtlich übernommen; [Platzhalter] bleiben sichtbar. */
+const BADEANZUG_SLUGS = [
+  "wie-vermesse-ich-mich-fuer-einen-badeanzug",
+  "was-brauche-ich-fuer-einen-badeanzug",
+  "welches-schnittmuster-sollte-ich-fuer-einen-badeanzug-waehlen",
+  "wie-passe-ich-meinen-badeanzug-schnitt-an-mich-an",
+  "wie-schneide-ich-die-teile-fuer-meinen-badeanzug-zu",
+  "wie-naehe-ich-meinen-badeanzug",
+  "wie-geht-es-nach-dem-naehen-weiter-badeanzug",
+];
+const badeanzugRelated = (slug: string) => BADEANZUG_SLUGS.filter((x) => x !== slug);
+const BADEANZUG: Record<string, Partial<Article>> = {
+  "wie-vermesse-ich-mich-fuer-einen-badeanzug": {
+    description: "Brust, Taille, Hüfte und Torsolänge: So misst du dich für deinen Badeanzug.",
+    body: [
+      p("Ein Badeanzug sitzt nur, wenn die Länge stimmt. Darum misst du zusätzlich deinen Oberkörper."),
+      h("Du brauchst"),
+      { type: "check", items: ["weiches Maßband", "Spiegel", "am besten eine zweite Person für die Torsolänge"] },
+      h("Schritte"),
+      { type: "ol", items: [
+        "Brustumfang: an der vollsten Stelle, locker.",
+        "Taille: an der schmalsten Stelle.",
+        "Hüfte: an der breitesten Stelle.",
+        "Torsolänge: Maßband von der Schulter durch den Schritt und zurück zur Schulter führen, locker, nicht ziehen.",
+        "Vergleiche mit der Größentabelle deines Schnittmusters. [Größentabelle eures Schnittmusters einfügen]",
+      ] },
+      { type: "info", text: "Bademode sitzt eng. Folge den Angaben im Schnittmuster, nicht deiner Kaufgröße." },
+    ],
+  },
+  "was-brauche-ich-fuer-einen-badeanzug": {
+    description: "Badestoff, Futter, Gummi und Zubehör für deinen selbstgenähten Badeanzug.",
+    body: [
+      p("Für einen Badeanzug brauchst du besondere Materialien. Das ist die Liste."),
+      h("Stoffe"),
+      p("elastischer Badestoff sowie passendes Futter. Die Menge steht im Schnittmuster. [Eure Stoffempfehlung ergänzen]"),
+      h("Gummi und Bänder"),
+      p("elastisches Band für Ausschnitt, Armausschnitte und Beinabschlüsse, dazu Träger je nach Schnitt. [Euer Zubehör ergänzen]"),
+      h("Zubehör"),
+      p("Cups oder Einlagen, Ringe, Schieber, falls dein Schnitt sie vorsieht. [Euer Zubehör ergänzen]"),
+      h("Werkzeug"),
+      p("Stretchnadel, passendes Nähgarn, Wonder Clips, Rollschneider oder Schere, Maßband."),
+      { type: "info", text: "Lies die Pflegehinweise des Stoffherstellers, bevor du Garn und Gummi auswählst." },
+    ],
+  },
+  "welches-schnittmuster-sollte-ich-fuer-einen-badeanzug-waehlen": {
+    description: "Mit Cups oder ohne, tiefer Rücken oder sportlich: So findest du deinen Schnitt.",
+    body: [
+      p("Badeanzug-Schnitte unterscheiden sich in Ausschnitt, Rücken und Halt."),
+      h("Die Varianten"),
+      { type: "cards", items: [
+        { title: "Klassischer Badeanzug", text: "Träger und rundes Oberteil" },
+        { title: "Badeanzug mit tiefem Rücken", text: "" },
+        { title: "Sportlicher Schnitt", text: "mehr Abdeckung und Halt" },
+      ] },
+      h("Drei Fragen vorab"),
+      { type: "check", items: ["Wofür brauchst du ihn: Strand, Schwimmen oder Sport?", "Wie viel Halt brauchst du?", "Wie viel Nähpraxis hast du?"] },
+      h("Unsere Schnittmuster"),
+      p("[Eure Badeanzug-Schnittmuster mit Link ergänzen]"),
+    ],
+  },
+  "wie-passe-ich-meinen-badeanzug-schnitt-an-mich-an": {
+    description: "Torsolänge, Oberteil und Beinausschnitt: So sitzt dein Badeanzug-Schnitt.",
+    body: [
+      p("Beim Badeanzug ist die Länge entscheidend. Ein Probeteil zeigt dir, ob alles passt."),
+      h("Schritte"),
+      { type: "ol", items: [
+        "Nähe ein Probeteil aus Reststoff mit ähnlicher Dehnung.",
+        "Probiere es an und bewege dich: Arme heben, bücken, sitzen.",
+        "Notiere, was nicht passt.",
+        "Ändere nur eine Sache auf einmal.",
+      ] },
+      h("Typische Anpassungen"),
+      { type: "cards", items: [
+        { title: "Der Badeanzug zieht an den Schultern", text: "Torso verlängern" },
+        { title: "Der Badeanzug schlägt Falten", text: "Torso kürzen" },
+        { title: "Das Oberteil sitzt nicht", text: "Cup oder Weite anpassen" },
+      ] },
+      { type: "info", text: "Übertrage jede Änderung auf das Schnittmuster." },
+    ],
+  },
+  "wie-schneide-ich-die-teile-fuer-meinen-badeanzug-zu": {
+    description: "Dehnrichtung, Stoff und Futter: So schneidest du Bademode sauber zu.",
+    body: [
+      p("Badestoff ist glatt und rutschig. Mit etwas Sorgfalt gelingt der Zuschnitt."),
+      h("Schritte"),
+      { type: "ol", items: [
+        "Stoff nach Pflegehinweis vorbereiten.",
+        "Dehnrichtung laut Schnittmuster beachten.",
+        "Teile auflegen und mit Gewichten fixieren.",
+        "Mit Rollschneider oder scharfer Schere zuschneiden. Dasselbe gilt für das Futter.",
+        "Markierungen übertragen, Teile beschriften.",
+      ] },
+      { type: "info", text: "Der Stoff darf beim Zuschneiden nicht gezogen werden." },
+    ],
+  },
+  "wie-naehe-ich-meinen-badeanzug": {
+    description: "Vom Oberteil bis zu den Beinabschlüssen: dein Badeanzug Schritt für Schritt.",
+    body: [
+      p("Die genaue Reihenfolge steht in deinem Schnittmuster. So ist der typische Ablauf."),
+      h("Der Ablauf"),
+      { type: "ol", items: [
+        "Oberteil mit Futter zusammensetzen",
+        "Vorder- und Rückenteil verbinden, Seitennähte schließen",
+        "Ausschnitt und Armausschnitte einfassen",
+        "Beinabschlüsse einfassen",
+        "Träger anbringen und sichern",
+      ] },
+      h("Nähtipps"),
+      { type: "check", items: ["Zickzack oder Dreifach-Zickzack mit Stretchnadel", "Band gleichmäßig und leicht mitdehnen", "Enden von Trägern mehrfach sichern"] },
+      { type: "info", text: "Teste Stichart und Dehnung zuerst an einem Probestück." },
+    ],
+  },
+  "wie-geht-es-nach-dem-naehen-weiter-badeanzug": {
+    description: "Anprobe, Feinschliff und Pflege für deinen fertigen Badeanzug.",
+    body: [
+      p("Dein Badeanzug ist fertig. Jetzt prüfst du den Sitz."),
+      h("Anprobe"),
+      p("Probiere ihn an und bewege dich: sitzen, bücken, Arme heben."),
+      h("Feinschliff"),
+      p("Fäden vernähen, Träger einstellen, Gummi prüfen."),
+      h("Pflege"),
+      p("Folge den Pflegehinweisen deines Stoffs. Spüle Bademode nach dem Tragen aus und trockne sie flach."),
+      h("Dein nächstes Teil"),
+      p("Ein passender Bikini im selben Stoff oder ein weiteres Modell."),
+    ],
+  },
+};
+for (const slug of BADEANZUG_SLUGS) BADEANZUG[slug] = { ...BADEANZUG[slug], relatedSlugs: badeanzugRelated(slug) };
+
 export const ARTICLES: Article[] = [
   ...FIRST_PROJECT_TYPES.flatMap(firstProjectSteps),
   ...TOPICS.flatMap((t) => [...t.mainArticles, ...t.moreArticles]),
 ].map((x) =>
   x.slug === "wie-vermesse-ich-mich-fuer-einen-bikini"
     ? { ...x, body: BEISPIEL_BIKINI_VERMESSEN }
-    : { ...x, body: beispielText(x.title, x.category), ...REDAKTION[x.slug] },
+    : { ...x, body: beispielText(x.title, x.category), ...REDAKTION[x.slug], ...BADEANZUG[x.slug] },
 );
 
 export const getArticle = (slug: string) => ARTICLES.find((x) => x.slug === slug);

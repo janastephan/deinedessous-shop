@@ -66,7 +66,7 @@ function Block({ block }: { block: ArticleBlock }) {
     case "cards":
       return (
         <div className="grid gap-4 sm:grid-cols-2">
-          {block.items.map((c) => <div key={c.title} className="rounded-3xl bg-card p-5 text-base"><p className="font-medium">{c.title}</p><p className="mt-1 text-muted-foreground">{c.text}</p></div>)}
+          {block.items.map((c) => <div key={c.title} className="rounded-3xl bg-card p-5 text-base"><p className="font-medium">{c.title}</p>{c.text && <p className="mt-1 text-muted-foreground">{c.text}</p>}</div>)}
         </div>
       );
     case "info":
