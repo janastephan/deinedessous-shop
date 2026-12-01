@@ -30,6 +30,11 @@ export function missingLines(project: Project, productId: string): { missing: Bo
 }
 
 /** Other in-stock articles from the same categories, never the product itself. */
+/** Gesamtrechnung: Artikel plus die gewählten Zusätze, in Cent. */
+export function grandTotalCents(baseCents: number, extraPrices: number[]): number {
+  return extraPrices.reduce((sum, price) => sum + price, baseCents);
+}
+
 export function relatedProducts(products: Product[], product: Product, categories: string[], limit = 4) {
   return products
     .filter((p) => p.id !== product.id && categories.includes(p.category) && p.stock !== "out")

@@ -1,9 +1,15 @@
 import { describe, expect, it } from "vitest";
 import { PROJECTS } from "@/data/projects";
 import { PRODUCTS } from "@/data/catalog";
-import { missingLines, projectUsingPattern, projectUsingProduct, relatedProducts, assembleLabel } from "@/lib/product-extras";
+import { missingLines, projectUsingPattern, projectUsingProduct, relatedProducts, assembleLabel, grandTotalCents } from "@/lib/product-extras";
 
 describe("product extras", () => {
+  it("adds checked extras like needles and thread to the grand total", () => {
+    expect(grandTotalCents(1490, [])).toBe(1490);
+    expect(grandTotalCents(1490, [490])).toBe(1980);
+    expect(grandTotalCents(1490, [490, 590])).toBe(2570);
+  });
+
   it("finds a BH project using a BOM product and lists the rest as missing", () => {
     const bh = PROJECTS.find((p) => p.type === "bh")!;
     const id = bh.bom[0]!.defaultProductId;

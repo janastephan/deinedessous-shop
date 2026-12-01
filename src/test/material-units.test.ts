@@ -1,6 +1,6 @@
 import { expect, it } from "vitest";
 import { PRODUCTS } from "@/data/catalog";
-import { ELASTIC_LENGTHS, FABRIC_LENGTHS, formatMeter, salesLengths, salesUnits, stepLength, unitMeters } from "@/lib/material-units";
+import { ELASTIC_LENGTHS, FABRIC_LENGTHS, formatMeter, orderTotalCents, salesLengths, salesUnits, stepLength, unitMeters } from "@/lib/material-units";
 
 const byId = (id: string) => PRODUCTS.find((p) => p.id === id)!;
 
@@ -25,6 +25,13 @@ it("converts meters to sales units without float drift", () => {
   expect(salesUnits(0.5, "10 cm")).toBe(5);
   expect(salesUnits(2, "10 cm")).toBe(20);
   expect(salesUnits(0.6, "1 m")).toBe(0.6);
+});
+
+it("prices the current selection at the buy button", () => {
+  expect(orderTotalCents(byId("pat-rose"), { quantity: 1 })).toBe(1490);
+  expect(orderTotalCents(byId("hook-2"), { quantity: 3 })).toBe(450);
+  expect(orderTotalCents(byId("lace-florale"), { length: 0.5 })).toBe(1950);
+  expect(orderTotalCents(byId("ubg-18"), { length: 1.2 })).toBe(144);
 });
 
 it("parses meters per sales unit and rejects piece units", () => {

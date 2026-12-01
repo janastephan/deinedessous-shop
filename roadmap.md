@@ -137,3 +137,5 @@
 - BRA LETTER: Anmeldung ist nur Demo (kein Versand angebunden); Newsletter-Service folgt.
 - Legal-/Kontodaten: weiterhin Todo (siehe "Waiting on Jana" oben).
 - [x] Produktseiten für Einzelmaterialien (/materialien/artikel/$id): Bild/Platzhalter, Video-Slot, Name, Preis, Farbwahl, Farbcodes, Produkttext, Details, Mengenwahl + Warenkorb; Karten in beiden Materiallisten verlinkt.
+- [x] Material-Produktseiten: Preis direkt am „Jetzt kaufen"-Knopf (Demo-Artikel und Shopify-Artikel) – Auswahl inkl. fester Länge wird eingerechnet; 8 Einheiten-Tests grün.
+- [x] Gesamtrechnung über der Materialliste: Artikel plus angeklickte Zusätze (Nähgarn, Nadeln) als eigene Posten, Gesamtpreis und eigener „Jetzt kaufen"-Knopf; 1 Test grün.

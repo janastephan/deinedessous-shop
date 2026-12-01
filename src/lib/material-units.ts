@@ -47,6 +47,12 @@ export function salesUnits(meters: number, unit: string): number {
   return Math.round((meters / u) * 10000) / 10000;
 }
 
+/** Was die aktuelle Auswahl kostet: feste Länge in Units umgerechnet, sonst Menge × Preis. */
+export function orderTotalCents(product: Product, { length, quantity = 1 }: { length?: number | undefined; quantity?: number | undefined }): number {
+  const units = length !== undefined ? salesUnits(length, product.unit) : quantity;
+  return Math.round(product.price * units);
+}
+
 /** Meter für eine Verkaufsunit-Menge (5 × „10 cm“ → 0.5). */
 export function metersFor(qty: number, unit: string): number {
   return qty * (unitMeters(unit) ?? 0);

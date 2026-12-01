@@ -5,10 +5,12 @@ import { averageRating, reviewsForProduct } from "@/data/reviews";
 import { MATERIAL_GROUPS } from "@/data/material-groups";
 import { PROJECTS } from "@/data/projects";
 import { THREAD_ID, formatPrice } from "@/lib/configurator";
-import { formatMeter, salesLengths, salesUnits } from "@/lib/material-units";
-import { assembleLabel, missingLines, projectUsingPattern, projectUsingProduct, relatedProducts } from "@/lib/product-extras";
+import { formatMeter, orderTotalCents, salesLengths } from "@/lib/material-units";
+import { assembleLabel, grandTotalCents, missingLines, projectUsingPattern, projectUsingProduct, relatedProducts } from "@/lib/product-extras";
 import { ProductThumb, StockBadge, Swatch } from "@/components/shop/ProductThumb";
 import { MaterialCard } from "@/components/shop/MaterialCard";
+import { BuyPrice } from "@/components/shop/BuyPrice";
+import { OrderSummary, type OrderLine } from "@/components/shop/OrderSummary";
 import { Todo } from "@/components/shop/LegalPage";
 import { ReviewForm } from "@/components/shop/ReviewForm";
 import { Button } from "@/components/ui/button";
@@ -60,6 +62,23 @@ export function DemoProductPage({ id }: { id: string }) {
   const checklists = ([["einen BH", bhProject], ["ein Höschen", projectUsingProduct(PROJECTS, product.id, "hoeschen")]] as const)
     .flatMap(([label, project]) => (project ? [{ label, project, ...missingLines(project, product.id) }] : []));
   const related = relatedProducts(PRODUCTS, product, group?.categories ?? [product.category]);
+
+  const totalCents = orderTotalCents(product, { length: len, quantity: qty });
+  const priceNote = lengths
+    ? len ? `${formatMeter(len)} · ${formatPrice(product.price)} / ${product.unit}` : `Preis je ${product.unit}`
+    : qty > 1 ? `${qty} × ${formatPrice(product.price)} / ${product.unit}` : `${formatPrice(product.price)} / ${product.unit}`;
+
+  const threadOffer = !!thread && product.id !== thread.id && !patternProject;
+  const needlesOffer = !!needles && product.id !== needles.id;
+  const chosenExtras = [
+    threadOffer && withThread ? thread : undefined,
+    needlesOffer && withNeedles ? needles : undefined,
+  ].filter((p): p is NonNullable<typeof thread> => !!p);
+  const orderLines: OrderLine[] = [
+    { label: product.name, amount: formatPrice(totalCents), note: priceNote },
+    ...chosenExtras.map((p) => ({ label: p.name, amount: formatPrice(p.price), note: `${formatPrice(p.price)} / ${p.unit}` })),
+  ];
+  const grandTotal = grandTotalCents(totalCents, chosenExtras.map((p) => p.price));
 
   return (
     <section className="mx-auto max-w-6xl px-4 py-12 lg:px-8">
@@ -142,38 +161,33 @@ export function DemoProductPage({ id }: { id: string }) {
             </div>
           )}
 
-          <div className="mt-8 flex flex-wrap items-center gap-4">
+          <div className="mt-8">
             {lengths ? (
-              <div>
-                <div className="flex flex-wrap gap-2" role="group" aria-label="Länge wählen">
-                  {lengths.map((l) => (
-                    <button
-                      key={l}
-                      type="button"
-                      aria-pressed={len === l}
-                      onClick={() => setLen(l)}
-                      className={`rounded-full border px-4 py-2 text-sm transition-colors ${len === l ? "border-primary bg-primary/10 text-primary" : "border-border hover:border-primary/60"}`}
-                    >
-                      {formatMeter(l)}
-                    </button>
-                  ))}
-                </div>
-                {len && (
-                  <p className="mt-2 text-sm text-muted-foreground" aria-live="polite">
-                    {formatMeter(len)} · {formatPrice(product.price * salesUnits(len, product.unit))}
-                  </p>
-                )}
+              <div className="flex flex-wrap gap-2" role="group" aria-label="Länge wählen">
+                {lengths.map((l) => (
+                  <button
+                    key={l}
+                    type="button"
+                    aria-pressed={len === l}
+                    onClick={() => setLen(l)}
+                    className={`rounded-full border px-4 py-2 text-sm transition-colors ${len === l ? "border-primary bg-primary/10 text-primary" : "border-border hover:border-primary/60"}`}
+                  >
+                    {formatMeter(l)}
+                  </button>
+                ))}
               </div>
             ) : (
-              <div className="flex items-center rounded-full border border-border">
+              <div className="flex w-fit items-center rounded-full border border-border">
                 <Button variant="ghost" size="icon" aria-label="Menge verringern" disabled={qty <= 1} onClick={() => setQty((q) => Math.max(1, q - 1))}><Minus /></Button>
                 <span className="w-8 text-center" aria-live="polite">{qty}</span>
                 <Button variant="ghost" size="icon" aria-label="Menge erhöhen" onClick={() => setQty((q) => q + 1)}><Plus /></Button>
               </div>
             )}
-            <Button size="lg" className="rounded-full" disabled title="Noch nicht mit Shopify verknüpft">
-              <ShoppingBag /> Jetzt kaufen
-            </Button>
+            <BuyPrice amount={formatPrice(totalCents)} note={priceNote}>
+              <Button size="lg" className="rounded-full" disabled title="Noch nicht mit Shopify verknüpft">
+                <ShoppingBag /> Jetzt kaufen
+              </Button>
+            </BuyPrice>
           </div>
 
           {patternProject ? (
@@ -192,7 +206,7 @@ export function DemoProductPage({ id }: { id: string }) {
                 {assembleLabel(patternProject.type)}
               </Link>
             </div>
-          ) : thread && product.id !== thread.id && (
+          ) : threadOffer && thread && (
             <label className="mt-6 flex items-start gap-3 rounded-lg border border-primary/40 bg-primary/5 p-4 text-sm">
               <Checkbox checked={withThread} onCheckedChange={(v) => setWithThread(v === true)} className="mt-0.5" />
               <span>
@@ -202,7 +216,7 @@ export function DemoProductPage({ id }: { id: string }) {
               </span>
             </label>
           )}
-          {needles && product.id !== needles.id && (
+          {needlesOffer && needles && (
             <label className="mt-3 flex items-start gap-3 rounded-lg border border-border p-4 text-sm">
               <Checkbox checked={withNeedles} onCheckedChange={(v) => setWithNeedles(v === true)} className="mt-0.5" />
               <span>
@@ -252,6 +266,18 @@ export function DemoProductPage({ id }: { id: string }) {
           ))}
         </div>
       )}
+
+      <div className="mt-16">
+        <OrderSummary
+          lines={orderLines}
+          total={formatPrice(grandTotal)}
+          note="Beispielartikel: Preise sind Beispiele, bestellbar ist der Artikel erst mit Shopify-Anbindung."
+        >
+          <Button size="lg" className="rounded-full" disabled title="Noch nicht mit Shopify verknüpft">
+            <ShoppingBag /> Jetzt kaufen
+          </Button>
+        </OrderSummary>
+      </div>
 
       {related.length > 0 && (
         <div className="mt-16">
