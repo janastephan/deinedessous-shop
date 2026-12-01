@@ -30,6 +30,7 @@ export const Route = createFileRoute("/materialien/artikel/$id")({
 
 function MaterialArticle() {
   const { id } = Route.useParams();
-  const data = Route.useLoaderData();
-  return data.kind === "demo" ? <DemoProductPage id={id} /> : <LiveProductPage handle={id} />;
+  // Decide from the catalog itself so a missing loader result never breaks the page.
+  const isDemo = PRODUCTS.some((p) => p.id === id);
+  return isDemo ? <DemoProductPage id={id} /> : <LiveProductPage handle={id} />;
 }
