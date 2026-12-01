@@ -161,7 +161,7 @@ export const KURSE: Record<string, Partial<Article>> = {
     "items": [
      {
       "title": "Außenstoff",
-      "text": "bestimmt Optik und Dehnung. Mehr zu Spitze in „Spitze erklärt“ (bitte verlinken)."
+      "text": "bestimmt Optik und Dehnung. Mehr zu Spitze in „[Spitze erklärt](/wissen/spitze-erklaert)“."
      },
      {
       "title": "Futter",
@@ -180,9 +180,9 @@ export const KURSE: Record<string, Partial<Article>> = {
    {
     "type": "check",
     "items": [
-     "Unterbrustband: wird mit elastischem Band eingefasst, zum Beispiel mit Velourgummi. Mehr dazu in „Velourgummi erklärt“ (bitte verlinken).",
-     "Träger: brauchen Schulterband. Mehr dazu in „Schulterband erklärt“ (bitte verlinken).",
-     "Kanten: je nach Schnitt Picotgummi oder glatte Kanten. Mehr dazu in „Unterschied Picot und Paspel“ (bitte verlinken)."
+     "Unterbrustband: wird mit elastischem Band eingefasst, zum Beispiel mit Velourgummi. Mehr dazu in „[Velourgummi erklärt](/wissen/velourgummi-erklaert)“.",
+     "Träger: brauchen Schulterband. Mehr dazu in „[Schulterband erklärt](/wissen/schulterband-erklaert)“.",
+     "Kanten: je nach Schnitt Picotgummi oder glatte Kanten. Mehr dazu in „[Unterschied Picot und Paspel](/wissen/unterschied-picot-und-paspel)“."
     ]
    },
    {
@@ -607,7 +607,7 @@ export const KURSE: Record<string, Partial<Article>> = {
    },
    {
     "type": "p",
-    "text": "Wasche und bügle die Stoffe so, wie sie später gepflegt werden sollen. Das verhindert, dass sie sich nach dem Nähen noch verziehen. Bügle Spitze und empfindliche Stoffe nur nach Etikett. Mehr zu Spitze in „Spitze erklärt“ (bitte verlinken)."
+    "text": "Wasche und bügle die Stoffe so, wie sie später gepflegt werden sollen. Das verhindert, dass sie sich nach dem Nähen noch verziehen. Bügle Spitze und empfindliche Stoffe nur nach Etikett. Mehr zu Spitze in „[Spitze erklärt](/wissen/spitze-erklaert)“."
    },
    {
     "type": "h2",
@@ -748,7 +748,7 @@ export const KURSE: Record<string, Partial<Article>> = {
    },
    {
     "type": "p",
-    "text": "Elastische Bänder werden leicht gedehnt an die Stoffkante genäht. Stecke sie mit Wonder Clips an den Viertelpunkten fest und dehne sie beim Nähen gleichmäßig leicht mit. Lege die weiche Seite zur Haut. Mehr dazu in „Velourgummi erklärt“ und „Unterschied Picot und Paspel“ (bitte verlinken). [Längen laut Schnittmuster]"
+    "text": "Elastische Bänder werden leicht gedehnt an die Stoffkante genäht. Stecke sie mit Wonder Clips an den Viertelpunkten fest und dehne sie beim Nähen gleichmäßig leicht mit. Lege die weiche Seite zur Haut. Mehr dazu in „[Velourgummi erklärt](/wissen/velourgummi-erklaert)“ und „[Unterschied Picot und Paspel](/wissen/unterschied-picot-und-paspel)“. [Längen laut Schnittmuster]"
    },
    {
     "type": "h2",
@@ -756,7 +756,7 @@ export const KURSE: Record<string, Partial<Article>> = {
    },
    {
     "type": "p",
-    "text": "Schneide das Schulterband nach Anleitung zu und gib Länge für die Verstellung zu. Fädele es durch Schieber und Ring und sichere die Enden mit einer engen Naht. Mehr dazu in „Schulterband erklärt“ (bitte verlinken). Den Verschluss mit Haken und Ösen nähst du laut Anleitung ein. [Euren Verschluss ergänzen]"
+    "text": "Schneide das Schulterband nach Anleitung zu und gib Länge für die Verstellung zu. Fädele es durch Schieber und Ring und sichere die Enden mit einer engen Naht. Mehr dazu in „[Schulterband erklärt](/wissen/schulterband-erklaert)“. Den Verschluss mit Haken und Ösen nähst du laut Anleitung ein. [Euren Verschluss ergänzen]"
    },
    {
     "type": "h2",
@@ -862,7 +862,7 @@ export const KURSE: Record<string, Partial<Article>> = {
    },
    {
     "type": "p",
-    "text": "Wasche den BH schonend, am besten von Hand oder im Wäschenetz im Schonprogramm, in lauwarmem Wasser und ohne Weichspüler. Trockne ihn flach und nicht auf der Heizung oder im Trockner. Halte dich im Zweifel an die Pflegehinweise deiner Stoffe. Mehr zur Pflege in „Lycra erklärt“ und „Spitze erklärt“ (bitte verlinken)."
+    "text": "Wasche den BH schonend, am besten von Hand oder im Wäschenetz im Schonprogramm, in lauwarmem Wasser und ohne Weichspüler. Trockne ihn flach und nicht auf der Heizung oder im Trockner. Halte dich im Zweifel an die Pflegehinweise deiner Stoffe. Mehr zur Pflege in „[Lycra erklärt](/wissen/lycra-erklaert)“ und „[Spitze erklärt](/wissen/spitze-erklaert)“."
    },
    {
     "type": "info",
@@ -1079,7 +1079,7 @@ export const KURSE: Record<string, Partial<Article>> = {
     "items": [
      {
       "title": "Hauptstoff",
-      "text": "bestimmt Optik und Dehnung. Mehr zu Spitze in „Spitze erklärt“ (bitte verlinken)."
+      "text": "bestimmt Optik und Dehnung. Mehr zu Spitze in „[Spitze erklärt](/wissen/spitze-erklaert)“."
      },
      {
       "title": "Zwickelfutter",
@@ -1098,8 +1098,8 @@ export const KURSE: Record<string, Partial<Article>> = {
    {
     "type": "check",
     "items": [
-     "Taille und Beinabschlüsse: zum Beispiel Velourgummi, siehe „Velourgummi erklärt“ (bitte verlinken).",
-     "Verzierte Kante: Picotgummi, siehe „Unterschied Picot und Paspel“ (bitte verlinken)."
+     "Taille und Beinabschlüsse: zum Beispiel Velourgummi, siehe „[Velourgummi erklärt](/wissen/velourgummi-erklaert)“.",
+     "Verzierte Kante: Picotgummi, siehe „[Unterschied Picot und Paspel](/wissen/unterschied-picot-und-paspel)“."
     ]
    },
    {
@@ -1632,7 +1632,7 @@ export const KURSE: Record<string, Partial<Article>> = {
    },
    {
     "type": "p",
-    "text": "Elastische Bänder werden leicht gedehnt an die Stoffkante genäht. Stecke sie mit Wonder Clips an den Viertelpunkten fest und dehne sie beim Nähen gleichmäßig leicht mit. Lege die weiche Seite zur Haut. Mehr dazu in „Velourgummi erklärt“ und „Unterschied Picot und Paspel“ (bitte verlinken). [Längen laut Schnittmuster]"
+    "text": "Elastische Bänder werden leicht gedehnt an die Stoffkante genäht. Stecke sie mit Wonder Clips an den Viertelpunkten fest und dehne sie beim Nähen gleichmäßig leicht mit. Lege die weiche Seite zur Haut. Mehr dazu in „[Velourgummi erklärt](/wissen/velourgummi-erklaert)“ und „[Unterschied Picot und Paspel](/wissen/unterschied-picot-und-paspel)“. [Längen laut Schnittmuster]"
    },
    {
     "type": "h2",
@@ -1640,7 +1640,7 @@ export const KURSE: Record<string, Partial<Article>> = {
    },
    {
     "type": "p",
-    "text": "Bei Picotgummi die Naht so legen, dass die Schlaufen frei bleiben. Mehr in „Unterschied Picot und Paspel“ (bitte verlinken)."
+    "text": "Bei Picotgummi die Naht so legen, dass die Schlaufen frei bleiben. Mehr in „[Unterschied Picot und Paspel](/wissen/unterschied-picot-und-paspel)“."
    },
    {
     "type": "h2",
@@ -1743,7 +1743,7 @@ export const KURSE: Record<string, Partial<Article>> = {
    },
    {
     "type": "p",
-    "text": "Wasche es schonend, ohne Weichspüler, und trockne es flach, nicht im Trockner. Halte dich an die Pflegehinweise deiner Stoffe. Mehr zur Pflege in „Lycra erklärt“ und „Spitze erklärt“ (bitte verlinken)."
+    "text": "Wasche es schonend, ohne Weichspüler, und trockne es flach, nicht im Trockner. Halte dich an die Pflegehinweise deiner Stoffe. Mehr zur Pflege in „[Lycra erklärt](/wissen/lycra-erklaert)“ und „[Spitze erklärt](/wissen/spitze-erklaert)“."
    },
    {
     "type": "info",
@@ -1964,7 +1964,7 @@ export const KURSE: Record<string, Partial<Article>> = {
     "items": [
      {
       "title": "Außenstoff",
-      "text": "bestimmt Optik und Dehnung. Mehr zu Spitze in „Spitze erklärt“ (bitte verlinken)."
+      "text": "bestimmt Optik und Dehnung. Mehr zu Spitze in „[Spitze erklärt](/wissen/spitze-erklaert)“."
      },
      {
       "title": "Futter",
@@ -1983,9 +1983,9 @@ export const KURSE: Record<string, Partial<Article>> = {
    {
     "type": "check",
     "items": [
-     "Ausschnitt und Beinabschlüsse: elastisches Band, zum Beispiel Velourgummi, siehe „Velourgummi erklärt“ (bitte verlinken).",
-     "Träger: Schulterband mit Ringen und Schiebern, siehe „Schulterband erklärt“ (bitte verlinken).",
-     "Kanten: je nach Schnitt Picotgummi, siehe „Unterschied Picot und Paspel“ (bitte verlinken)."
+     "Ausschnitt und Beinabschlüsse: elastisches Band, zum Beispiel Velourgummi, siehe „[Velourgummi erklärt](/wissen/velourgummi-erklaert)“.",
+     "Träger: Schulterband mit Ringen und Schiebern, siehe „[Schulterband erklärt](/wissen/schulterband-erklaert)“.",
+     "Kanten: je nach Schnitt Picotgummi, siehe „[Unterschied Picot und Paspel](/wissen/unterschied-picot-und-paspel)“."
     ]
    },
    {
@@ -2523,7 +2523,7 @@ export const KURSE: Record<string, Partial<Article>> = {
    },
    {
     "type": "p",
-    "text": "Elastische Bänder werden leicht gedehnt an die Stoffkante genäht. Stecke sie mit Wonder Clips an den Viertelpunkten fest und dehne sie beim Nähen gleichmäßig leicht mit. Lege die weiche Seite zur Haut. Mehr dazu in „Velourgummi erklärt“ und „Unterschied Picot und Paspel“ (bitte verlinken). [Längen laut Schnittmuster]"
+    "text": "Elastische Bänder werden leicht gedehnt an die Stoffkante genäht. Stecke sie mit Wonder Clips an den Viertelpunkten fest und dehne sie beim Nähen gleichmäßig leicht mit. Lege die weiche Seite zur Haut. Mehr dazu in „[Velourgummi erklärt](/wissen/velourgummi-erklaert)“ und „[Unterschied Picot und Paspel](/wissen/unterschied-picot-und-paspel)“. [Längen laut Schnittmuster]"
    },
    {
     "type": "h2",
@@ -2531,7 +2531,7 @@ export const KURSE: Record<string, Partial<Article>> = {
    },
    {
     "type": "p",
-    "text": "Schneide das Schulterband nach Anleitung zu, fädele es durch Schieber und Ring und sichere die Enden mehrfach. Mehr dazu in „Schulterband erklärt“ (bitte verlinken)."
+    "text": "Schneide das Schulterband nach Anleitung zu, fädele es durch Schieber und Ring und sichere die Enden mehrfach. Mehr dazu in „[Schulterband erklärt](/wissen/schulterband-erklaert)“."
    },
    {
     "type": "h2",
@@ -2635,7 +2635,7 @@ export const KURSE: Record<string, Partial<Article>> = {
    },
    {
     "type": "p",
-    "text": "Wasche ihn schonend, ohne Weichspüler, und trockne ihn flach, nicht im Trockner. Halte dich an die Pflegehinweise deiner Stoffe. Mehr zur Pflege in „Lycra erklärt“ und „Spitze erklärt“ (bitte verlinken)."
+    "text": "Wasche ihn schonend, ohne Weichspüler, und trockne ihn flach, nicht im Trockner. Halte dich an die Pflegehinweise deiner Stoffe. Mehr zur Pflege in „[Lycra erklärt](/wissen/lycra-erklaert)“ und „[Spitze erklärt](/wissen/spitze-erklaert)“."
    },
    {
     "type": "info",
@@ -3414,7 +3414,7 @@ export const KURSE: Record<string, Partial<Article>> = {
    },
    {
     "type": "p",
-    "text": "Elastische Bänder werden leicht gedehnt an die Stoffkante genäht. Stecke sie mit Wonder Clips an den Viertelpunkten fest und dehne sie beim Nähen gleichmäßig leicht mit. Lege die weiche Seite zur Haut. Mehr dazu in „Velourgummi erklärt“ und „Unterschied Picot und Paspel“ (bitte verlinken). [Längen laut Schnittmuster]"
+    "text": "Elastische Bänder werden leicht gedehnt an die Stoffkante genäht. Stecke sie mit Wonder Clips an den Viertelpunkten fest und dehne sie beim Nähen gleichmäßig leicht mit. Lege die weiche Seite zur Haut. Mehr dazu in „[Velourgummi erklärt](/wissen/velourgummi-erklaert)“ und „[Unterschied Picot und Paspel](/wissen/unterschied-picot-und-paspel)“. [Längen laut Schnittmuster]"
    },
    {
     "type": "h2",
@@ -4299,7 +4299,7 @@ export const KURSE: Record<string, Partial<Article>> = {
    },
    {
     "type": "p",
-    "text": "Elastische Bänder werden leicht gedehnt an die Stoffkante genäht. Stecke sie mit Wonder Clips an den Viertelpunkten fest und dehne sie beim Nähen gleichmäßig leicht mit. Lege die weiche Seite zur Haut. Mehr dazu in „Velourgummi erklärt“ und „Unterschied Picot und Paspel“ (bitte verlinken). [Längen laut Schnittmuster]"
+    "text": "Elastische Bänder werden leicht gedehnt an die Stoffkante genäht. Stecke sie mit Wonder Clips an den Viertelpunkten fest und dehne sie beim Nähen gleichmäßig leicht mit. Lege die weiche Seite zur Haut. Mehr dazu in „[Velourgummi erklärt](/wissen/velourgummi-erklaert)“ und „[Unterschied Picot und Paspel](/wissen/unterschied-picot-und-paspel)“. [Längen laut Schnittmuster]"
    },
    {
     "type": "h2",

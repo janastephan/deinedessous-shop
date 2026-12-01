@@ -4,6 +4,7 @@ import { Check, ChevronDown, Info, Share2, ThumbsUp, ThumbsDown } from "lucide-r
 import { toast } from "sonner";
 import { ARTICLES, getArticle, type ArticleBlock } from "@/data/wissen";
 import { ArticleComments } from "@/components/shop/ArticleComments";
+import { ArticleText } from "@/components/shop/ArticleText";
 import { Todo } from "@/components/shop/LegalPage";
 import { activeArticleChapter, articleReadingLine } from "@/lib/article-chapters";
 
@@ -48,31 +49,31 @@ const pad = (n: number) => String(n).padStart(2, "0");
 function Block({ block }: { block: ArticleBlock }) {
   switch (block.type) {
     case "ul":
-      return <ul className="list-disc space-y-2 pl-6">{block.items.map((item, j) => <li key={j}>{item}</li>)}</ul>;
+      return <ul className="list-disc space-y-2 pl-6">{block.items.map((item, j) => <li key={j}><ArticleText text={item} /></li>)}</ul>;
     case "ol":
       return (
         <ol className="space-y-3">
           {block.items.map((item, j) => (
-            <li key={j} className="flex gap-4"><span className="grid size-8 shrink-0 place-items-center rounded-full bg-primary text-sm text-primary-foreground">{j + 1}</span><span className="min-w-0 pt-0.5">{item}</span></li>
+            <li key={j} className="flex gap-4"><span className="grid size-8 shrink-0 place-items-center rounded-full bg-primary text-sm text-primary-foreground">{j + 1}</span><span className="min-w-0 pt-0.5"><ArticleText text={item} /></span></li>
           ))}
         </ol>
       );
     case "check":
       return (
         <ul className="space-y-3 rounded-3xl bg-card p-6 text-base">
-          {block.items.map((item, j) => <li key={j} className="flex gap-3"><Check className="mt-1 size-4 shrink-0 text-primary" /><span className="min-w-0">{item}</span></li>)}
+          {block.items.map((item, j) => <li key={j} className="flex gap-3"><Check className="mt-1 size-4 shrink-0 text-primary" /><span className="min-w-0"><ArticleText text={item} /></span></li>)}
         </ul>
       );
     case "cards":
       return (
         <div className="grid gap-4 sm:grid-cols-2">
-          {block.items.map((c) => <div key={c.title} className="rounded-3xl bg-card p-5 text-base"><p className="font-medium">{c.title}</p>{c.text && <p className="mt-1 text-muted-foreground">{c.text}</p>}</div>)}
+          {block.items.map((c) => <div key={c.title} className="rounded-3xl bg-card p-5 text-base"><p className="font-medium"><ArticleText text={c.title} /></p>{c.text && <p className="mt-1 text-muted-foreground"><ArticleText text={c.text} /></p>}</div>)}
         </div>
       );
     case "info":
-      return <p className="flex gap-3 rounded-3xl bg-blush p-5 text-base"><Info className="mt-1 size-4 shrink-0" /><span className="min-w-0">{block.text}</span></p>;
+      return <p className="flex gap-3 rounded-3xl bg-blush p-5 text-base"><Info className="mt-1 size-4 shrink-0" /><span className="min-w-0"><ArticleText text={block.text} /></span></p>;
     case "note":
-      return <p className="rounded-lg border border-dashed bg-card px-4 py-3 text-base"><Todo>{block.text}</Todo></p>;
+      return <p className="rounded-lg border border-dashed bg-card px-4 py-3 text-base"><Todo><ArticleText text={block.text} /></Todo></p>;
     case "links":
       return (
         <div className="flex flex-wrap gap-3 pt-2">
@@ -82,7 +83,7 @@ function Block({ block }: { block: ArticleBlock }) {
         </div>
       );
     default:
-      return <p>{"text" in block ? block.text : ""}</p>;
+      return <p>{"text" in block ? <ArticleText text={block.text} /> : ""}</p>;
   }
 }
 
@@ -176,7 +177,7 @@ function ArticlePage() {
             <span className="rounded-full bg-card px-4 py-1">{minutes} Min. Lesezeit</span>
           </div>
           <h1 className="mt-5 text-5xl leading-tight">{article.h1 ?? article.title}</h1>
-          {lead && "text" in lead && <p className="mt-5 text-xl text-muted-foreground">{lead.text}</p>}
+          {lead && "text" in lead && <p className="mt-5 text-xl text-muted-foreground"><ArticleText text={lead.text} /></p>}
           <p className="mt-6 text-sm text-muted-foreground">von <Todo>Autorin folgt</Todo> · aktualisiert am <Todo>Datum folgt</Todo></p>
           <button type="button" onClick={share} className="mt-6 inline-flex min-h-11 items-center gap-2 rounded-full border px-5 text-sm hover:bg-card">
             <Share2 className="size-4" /> Teilen
@@ -202,7 +203,7 @@ function ArticlePage() {
             {summary && summary.type === "ul" && (
               <section className="rounded-3xl bg-card p-6">
                 <p className="font-medium">Kurz &amp; knapp</p>
-                <ul className="mt-3 list-disc space-y-1 pl-6 text-base">{summary.items.slice(0, 4).map((x, i) => <li key={i}>{x}</li>)}</ul>
+                <ul className="mt-3 list-disc space-y-1 pl-6 text-base">{summary.items.slice(0, 4).map((x, i) => <li key={i}><ArticleText text={x} /></li>)}</ul>
               </section>
             )}
             {intro.filter((b) => b !== lead && b !== summary).map((b, i) => <Block key={i} block={b} />)}
@@ -219,8 +220,8 @@ function ArticlePage() {
                 <h2 className="text-3xl">fragen &amp; antworten</h2>
                 {article.faq.map((f) => (
                   <details key={f.q} className="group rounded-2xl bg-card px-5 py-4 text-base">
-                    <summary className="flex cursor-pointer list-none items-center justify-between gap-3 font-medium">{f.q}<ChevronDown className="size-4 shrink-0 transition group-open:rotate-180" /></summary>
-                    <p className="mt-3 text-muted-foreground">{f.a}</p>
+                    <summary className="flex cursor-pointer list-none items-center justify-between gap-3 font-medium"><ArticleText text={f.q} /><ChevronDown className="size-4 shrink-0 transition group-open:rotate-180" /></summary>
+                    <p className="mt-3 text-muted-foreground"><ArticleText text={f.a} /></p>
                   </details>
                 ))}
               </section>
@@ -228,7 +229,7 @@ function ArticlePage() {
             {article.fazit && (
               <section className="rounded-3xl bg-blush p-6">
                 <h2 className="text-3xl">fazit</h2>
-                <p className="mt-3">{article.fazit}</p>
+                <p className="mt-3"><ArticleText text={article.fazit} /></p>
                 <div className="mt-5 flex flex-wrap gap-3 text-base">
                   <Link to="/materialien" className="inline-flex min-h-11 items-center rounded-full bg-primary px-5 text-primary-foreground">Materialien ansehen</Link>
                   <Link to="/wissenswelt" className="inline-flex min-h-11 items-center rounded-full border border-primary px-5">Mehr Wissen</Link>

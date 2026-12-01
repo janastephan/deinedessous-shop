@@ -32,6 +32,7 @@
 - Every catalog article has a detail page at `/materialien/artikel/$id` (`src/routes/materialien.artikel.$id.tsx`); material list cards link there. Optional Product fields (image, video, description, facts, colorCodes) render only when present — never fill them with invented content.
 - Wissenswelt article pages derive layout (intro, numbered chapters, TOC with scroll-spy, "Kurz & knapp") from the article body blocks in `src/data/wissen.ts`; they keep the brand look, not the uploaded lounge colours/fonts — so new articles need no new code.
 - Article TOC tracking uses `article-chapters` and chapter starts at the viewport's upper-third reading line (below the anchor offset), not section intersection, so it neither lags at the top edge nor jumps to a chapter lower down.
+- Explicit inline article links use `[title](/wissen/slug)` in editorial text and the shared ArticleText renderer; only internal article syntax is parsed, leaving editorial placeholders and surrounding text intact.
 
 - Project cards, info boxes and category/pattern/course/catalog filters share explicit `cupType` and `processing` data and `project-classifications`; Shopify uses explicit `custom.cup_type` rather than reinterpreting old sewing-level values, so classification is consistent without inferred product mappings.
 - New navigation destinations awaiting supplied content have minimal leaf routes with metadata and an honest pending-content state, so links work without fabricated page content.
