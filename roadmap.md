@@ -9,6 +9,7 @@
 - [x] Teil 4: SEW A WEEK vollständig mit zwölf Abschnitten und Demo-Warteliste ersetzt; alle Wartelisten-Buttons, Formular ohne BRAletter-Pflicht und 72 interne Ziele ohne 404 auf Desktop, Tablet und Handy geprüft; 154 Tests bestanden, Wissensartikel und Design unverändert.
 
 # Requested changes
+- [ ] Einzelmaterialien unter Materialien aufnehmen (keine Projektkurse) — wartet auf Klärung: vorhandene Beispielartikel oder echte Shopify-Artikel; Shopify-Zugriff benötigt erneute Bestätigung.
 - [x] Shopify: echte Materiallisten und Produktseiten, synchronisierter Warenkorb und Shopify-Kasse eingerichtet; unzugeordnete Projekt-Demoartikel blockiert. 30 gezielte Tests bestanden, Desktop/Handy und leerer Live-Katalog ohne Laufzeitfehler geprüft.
 - [ ] Shopify-Kaufweg mit echtem Produkt abschließend prüfen — blockiert: kein Produkt im verbundenen Verkaufskanal freigegeben; Freigabe und echte Preise/Verkaufseinheiten benötigen Jana.
 - [ ] Projektsets mit echten Shopify-Einzelartikeln verknüpfen — blockiert: bestätigte Artikel-/Varianten-Zuordnungen und reale Mengen fehlen.
