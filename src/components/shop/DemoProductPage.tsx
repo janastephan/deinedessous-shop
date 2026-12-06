@@ -51,7 +51,7 @@ export function DemoProductPage({ id }: { id: string }) {
     ["Elastizität", product.stretch],
     ["Maße", product.dimensions],
     ["Pflege", product.care],
-    ["Farben", product.colors.length ? product.colors.map((c) => colorLabel(c)).join(", ") : undefined],
+    [product.packageArticles ? "Paketfarbe" : "Farben", product.colors.length ? product.colors.map((c) => colorLabel(c)).join(", ") : undefined],
   ];
   const photos = [product.image, ...(product.gallery ?? [])].filter((x): x is string => !!x);
 
@@ -64,7 +64,7 @@ export function DemoProductPage({ id }: { id: string }) {
     .flatMap(([label, project]) => (project ? [{ label, project, ...missingLines(project, product.id) }] : []));
   const related = relatedProducts(PRODUCTS, product, group?.categories ?? [product.category]);
 
-  const contents = product.packageArticles ? packageContents(product.packageArticles, PRODUCTS) : [];
+  const contents = product.packageArticles ? packageContents(product.packageArticles, PRODUCTS, product.colors[0]) : [];
   const packageCents = contents.reduce((sum, item) => sum + item.cents, 0);
   const totalCents = product.packageArticles ? packageCents * qty : orderTotalCents(product, { length: len, quantity: qty });
   const priceNote = product.packageArticles
@@ -139,7 +139,12 @@ export function DemoProductPage({ id }: { id: string }) {
               : <p className="mt-1 text-sm"><Todo>Produktbeschreibung folgt</Todo></p>}
           </div>
 
-          {product.colors.length > 0 && (
+          {product.packageArticles ? (
+            <div className="mt-8">
+              <p className="text-sm font-medium">Feste Paketfarbe{color ? `: ${colorLabel(color)}` : " – folgt"}</p>
+              {color && <Swatch color={color} className="mt-3 size-7" />}
+            </div>
+          ) : product.colors.length > 0 && (
             <div className="mt-8">
               <p className="text-sm font-medium">Farbe{product.colors.length > 1 ? "n" : ""}{color ? `: ${colorLabel(color)}` : ""}</p>
               <div className="mt-3 flex flex-wrap gap-2">
@@ -249,11 +254,11 @@ export function DemoProductPage({ id }: { id: string }) {
           <h2 className="text-3xl">Das ist in deinem Stoffpaket</h2>
           <p className="mt-2 text-sm text-muted-foreground">Feste Mischung aus den einzelnen Materialien – jeder Artikel ist auch einzeln erhältlich.</p>
           <ul className="mt-6 divide-y divide-border border-y border-border">
-            {contents.map(({ product: item, amount, cents }, i) => (
+            {contents.map(({ product: item, amount, cents, color: itemColor }, i) => (
               <li key={`${item.id}-${i}`} className="flex items-baseline justify-between gap-4 py-3">
                 <span>
                   <Link to="/materialien/artikel/$id" params={{ id: item.id }} className="hover:text-primary">{item.name}</Link>
-                  <span className="block text-xs text-muted-foreground">{amount} · {formatPrice(item.price)} / {item.unit}</span>
+                  <span className="block text-xs text-muted-foreground">{amount}{itemColor ? ` · ${colorLabel(itemColor)}` : ""} · {formatPrice(item.price)} / {item.unit}</span>
                 </span>
                 <span className="shrink-0">{formatPrice(cents)}</span>
               </li>

@@ -11,8 +11,8 @@ export interface StoffpaketDefinition {
   description: string;
   /** enthaltene Einzelartikel; Meter bei Stoffen/Gummis, sonst Stückzahl */
   articles: PackageArticle[];
-  /** eigene Farbangabe; sonst die Farben, die alle Artikel gemeinsam haben */
-  colors?: ColorId[];
+  /** Genau eine feste Paketfarbe; offen, bis die Farbe bestätigt ist. */
+  color?: ColorId;
 }
 
 export const STOFFPAKETE: StoffpaketDefinition[] = [

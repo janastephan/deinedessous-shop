@@ -10,6 +10,7 @@
 <!-- LOVABLE:END -->
 
 ## Architecture rules
+- Fabric packages declare one optional fixed colour in their definition, never derive colour variants from component articles; contents carry that colour while retaining individual catalog product IDs.
 - All-material catalog filters derive project eligibility from patterns and BOM defaults/alternatives through `catalog-filters`; cup classification and experience intersect on the same project without inventing article ratings.
 - Material colour/code filters match both criteria on one article variant through `material-filters`, intersected with explicit closure row data; supplier codes are optional product data, never inferred from swatch colours.
 - Material groups live in `material-groups` and feed navigation and group lookup, so menu destinations share one source without invented products.
