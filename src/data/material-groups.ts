@@ -27,6 +27,12 @@ export const MATERIAL_GROUPS: MaterialGroup[] = [
     categories: ["schnittmuster"],
   },
   {
+    slug: "stoffpakete",
+    label: "Stoffpakete",
+    intro: "Alle Materialien für ein Projekt schon zusammengestellt – in den Mengen deiner Größe, ohne Schnittmuster.",
+    categories: ["stoffpakete"],
+  },
+  {
     slug: "spitze-stoffe",
     label: "Spitze & Stoffe",
     intro: "Spitzen, Lycra, Powernet, Charmeuse, Klebecharmeuse, Laminat und Körbchenfutter – je nach Projekt und Lieblingsfarbe.",

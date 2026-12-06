@@ -7,6 +7,7 @@ import { PROJECTS } from "@/data/projects";
 import { THREAD_ID, formatPrice } from "@/lib/configurator";
 import { formatMeter, orderTotalCents, salesLengths } from "@/lib/material-units";
 import { assembleLabel, grandTotalCents, missingLines, projectUsingPattern, projectUsingProduct, relatedProducts } from "@/lib/product-extras";
+import { packageContents } from "@/lib/stoffpakete";
 import { ProductThumb, StockBadge, Swatch } from "@/components/shop/ProductThumb";
 import { MaterialCard } from "@/components/shop/MaterialCard";
 import { BuyPrice } from "@/components/shop/BuyPrice";
@@ -63,10 +64,14 @@ export function DemoProductPage({ id }: { id: string }) {
     .flatMap(([label, project]) => (project ? [{ label, project, ...missingLines(project, product.id) }] : []));
   const related = relatedProducts(PRODUCTS, product, group?.categories ?? [product.category]);
 
-  const totalCents = orderTotalCents(product, { length: len, quantity: qty });
-  const priceNote = lengths
-    ? len ? `${formatMeter(len)} · ${formatPrice(product.price)} / ${product.unit}` : `Preis je ${product.unit}`
-    : qty > 1 ? `${qty} × ${formatPrice(product.price)} / ${product.unit}` : `${formatPrice(product.price)} / ${product.unit}`;
+  const contents = product.packageArticles ? packageContents(product.packageArticles, PRODUCTS) : [];
+  const packageCents = contents.reduce((sum, item) => sum + item.cents, 0);
+  const totalCents = product.packageArticles ? packageCents * qty : orderTotalCents(product, { length: len, quantity: qty });
+  const priceNote = product.packageArticles
+    ? `${contents.length} Materialien im Set`
+    : lengths
+      ? len ? `${formatMeter(len)} · ${formatPrice(product.price)} / ${product.unit}` : `Preis je ${product.unit}`
+      : qty > 1 ? `${qty} × ${formatPrice(product.price)} / ${product.unit}` : `${formatPrice(product.price)} / ${product.unit}`;
 
   const threadOffer = !!thread && product.id !== thread.id && !patternProject;
   const needlesOffer = !!needles && product.id !== needles.id;
@@ -238,6 +243,25 @@ export function DemoProductPage({ id }: { id: string }) {
           </dl>
         </div>
       </div>
+
+      {contents.length > 0 && (
+        <div className="mt-16">
+          <h2 className="text-3xl">Das ist in deinem Stoffpaket</h2>
+          <p className="mt-2 text-sm text-muted-foreground">Feste Mischung aus den einzelnen Materialien – jeder Artikel ist auch einzeln erhältlich.</p>
+          <ul className="mt-6 divide-y divide-border border-y border-border">
+            {contents.map(({ product: item, amount, cents }, i) => (
+              <li key={`${item.id}-${i}`} className="flex items-baseline justify-between gap-4 py-3">
+                <span>
+                  <Link to="/materialien/artikel/$id" params={{ id: item.id }} className="hover:text-primary">{item.name}</Link>
+                  <span className="block text-xs text-muted-foreground">{amount} · {formatPrice(item.price)} / {item.unit}</span>
+                </span>
+                <span className="shrink-0">{formatPrice(cents)}</span>
+              </li>
+            ))}
+          </ul>
+          <p className="mt-4 text-lg">Gesamt: <span className="font-medium">{formatPrice(packageCents)}</span></p>
+        </div>
+      )}
 
       {checklists.length > 0 && (
         <div className="mt-16 grid gap-6 lg:grid-cols-2">

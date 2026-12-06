@@ -1,4 +1,5 @@
 import type { CategoryId, ColorId, Product } from "./types";
+import { stoffpaketeProdukte } from "@/lib/stoffpakete";
 
 export const COLORS: { id: ColorId; label: string }[] = [
   { id: "schwarz", label: "Schwarz" },
@@ -18,6 +19,7 @@ export const colorLabel = (c?: ColorId) => COLORS.find((x) => x.id === c)?.label
 
 export const CATEGORIES: { id: CategoryId; label: string }[] = [
   { id: "schnittmuster", label: "Schnittmuster" },
+  { id: "stoffpakete", label: "Stoffpakete" },
   { id: "spitze", label: "Spitze" },
   { id: "lycra", label: "Lycra" },
   { id: "powernet", label: "Powernet" },
@@ -63,7 +65,7 @@ export const categoryLabel = (c: CategoryId) => CATEGORIES.find((x) => x.id === 
 const ALL: ColorId[] = COLORS.map((c) => c.id);
 
 /** DEMO products & prices (cents). Replace with Shopify Storefront data later. */
-export const PRODUCTS: Product[] = [
+const BASIS_PRODUKTE: Product[] = [
   // Patterns
   { id: "pat-rose", name: "Schnittmuster BH Rose", category: "schnittmuster", price: 1490, unit: "Stück", colors: [], stock: "in_stock", digital: true, description: "Bügel-BH mit Spitzencups, PDF + Papier" },
   { id: "pat-penelope", name: "Schnittmuster BH Penelope", category: "schnittmuster", price: 1490, unit: "Stück", colors: [], stock: "in_stock", digital: true },
@@ -133,6 +135,9 @@ export const PRODUCTS: Product[] = [
   { id: "course-set-sandra-samantha", name: "Dein Set Sandra + Samantha Onlinekurs", category: "kurs", price: 0, unit: "Zugang", colors: [], stock: "in_stock", digital: true },
   { id: "course-set-lydia-leonie", name: "Dein Set Lydia + Leonie Onlinekurs", category: "kurs", price: 0, unit: "Zugang", colors: [], stock: "in_stock", digital: true },
 ];
+
+/** Beispielartikel plus die Stoffpakete, die sich aus den einzelnen Materialien ergeben. */
+export const PRODUCTS: Product[] = [...BASIS_PRODUKTE, ...stoffpaketeProdukte(BASIS_PRODUKTE)];
 
 export const getProduct = (id: string) => {
   const p = PRODUCTS.find((x) => x.id === id);

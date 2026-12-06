@@ -1,5 +1,8 @@
 import { getProduct, PRODUCTS } from "@/data/catalog";
-import type { BomLine, CartLine, ColorId, Product, Project } from "@/data/types";
+import type { CartLine, ColorId, Product, Project } from "@/data/types";
+import { activeBom, defaultVariants, ownPatterns } from "@/lib/bom";
+
+export { activeBom, defaultVariants, ownPatterns };
 
 export type ColorChoice = ColorId | "alle";
 
@@ -29,24 +32,6 @@ export const NEEDLES_ID = "acc-needles";
 export const MEASURE_KIT_ID = "acc-measure-kit";
 export const FIT_WIRES_ID = "acc-fit-wires";
 
-export function defaultVariants(project: Project): Record<string, string> {
-  return Object.fromEntries(project.variants.map((v) => [v.id, v.options[0]?.id ?? ""]));
-}
-
-/** BOM after applying variant rules (removed slots, overridden defaults). */
-export function activeBom(project: Project, variants: Record<string, string>): BomLine[] {
-  const excluded = new Set<string>();
-  const overrides: Record<string, string> = {};
-  for (const field of project.variants) {
-    const opt = field.options.find((o) => o.id === variants[field.id]);
-    opt?.excludeSlots?.forEach((s) => excluded.add(s));
-    Object.assign(overrides, opt?.slotDefaults ?? {});
-  }
-  return project.bom
-    .filter((l) => !excluded.has(l.slot))
-    .map((l) => { const o = overrides[l.slot]; return o ? { ...l, defaultProductId: o } : l; });
-}
-
 export interface ProjectPart { label: string; name: string }
 
 /** Sets and bikinis combine two patterns (top + bottom), each with its own size group. */
@@ -63,11 +48,6 @@ export function projectParts(project: Project): [ProjectPart, ProjectPart] | nul
   const [a, b] = names as [string, string];
   const [l1, l2] = project.type === "set" ? ["BH", "Höschen"] : ["Oberteil", "Unterteil"];
   return [{ label: `${l1} ${a}`, name: a }, { label: `${l2} ${b}`, name: b }];
-}
-
-/** The project's own pattern products — both parts for sets & bikinis. */
-export function ownPatterns(project: Project): Set<string> {
-  return new Set([project.patternProductId, ...(project.patternParts?.map((p) => p.patternProductId) ?? [])]);
 }
 
 /** Free course is eligible only while every own pattern of the project is selected. */
@@ -240,7 +220,7 @@ export function toggleSlot(s: ConfigState, slot: string): ConfigState {
 /** Products suitable for this project's catalog, filtered by colour and size. */
 export function catalogFor(project: Project, choice: ColorChoice, size: number): Product[] {
   return PRODUCTS.filter((p) => {
-    if (p.category === "kurs") return false;
+    if (p.category === "kurs" || p.category === "stoffpakete") return false;
     if (p.category === "schnittmuster" && !ownPatterns(project).has(p.id)) return false;
     if (!fitsSize(p, size)) return false;
     if (choice === "alle" || p.colors.length === 0) return true;

@@ -20,13 +20,16 @@ export type ColorId =
   | "braun";
 
 export type CategoryId =
-  | "schnittmuster" | "spitze" | "lycra" | "powernet" | "charmeuse" | "cupfutter" | "klebecharmeuse" | "laminat"
+  | "schnittmuster" | "stoffpakete" | "spitze" | "lycra" | "powernet" | "charmeuse" | "cupfutter" | "klebecharmeuse" | "laminat"
   | "unterbrustgummi" | "velourgummi" | "traegergummi" | "waeschegummi" | "falzgummi"
   | "verschluesse" | "ringe-schieber" | "schleifen" | "roeschen" | "charms" | "buegel" | "buegelband" | "zubehoer" | "kurs"
   | "serie-1" | "serie-2" | "serie-3" | "serie-4" | "serie-5" | "serie-6" | "serie-7" | "serie-8" | "serie-9" | "serie-10"
   | "serie-11" | "serie-12" | "serie-13" | "serie-14" | "serie-15" | "serie-16" | "serie-17" | "serie-18" | "serie-19";
 
 export type StockStatus = "in_stock" | "low" | "out";
+
+/** Ein Artikel in einem Stoffpaket: Meterangabe bei Stoffen/Gummis, sonst Stückzahl. */
+export interface PackageArticle { productId: string; meters?: number; qty?: number }
 
 /** Single sellable article. Later: Shopify product/variant + Pickware article (shared stock). */
 export interface Product {
@@ -56,6 +59,8 @@ export interface Product {
   dimensions?: string;
   care?: string;
   video?: string;
+  /** Stoffpaket: die enthaltenen Einzelartikel mit Menge; undefined = Einzelartikel */
+  packageArticles?: PackageArticle[];
 }
 
 export interface VariantOption {
