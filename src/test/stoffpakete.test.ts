@@ -64,22 +64,26 @@ it("keeps packages out of the pattern page and out of the project catalog", () =
   expect(catalogFor(rose, "alle", 3).some((p) => p.category === "stoffpakete")).toBe(false);
 });
 
-it("offers exactly one fixed colour, not the articles' other colours", () => {
-  const packs = stoffpaketeProdukte(PRODUCTS, [{ ...first, color: "gelb" }]);
-  expect(packs[0]?.colors).toEqual(["gelb"]);
+it("gives every material in a package the colour defined for it", () => {
+  const contents = packageContents(first.articles, PRODUCTS);
+  expect(contents.map((item) => item.product.id)).toEqual(["lycra-matt", "lace-florale", "velour-10"]);
+  expect(contents.map((item) => item.color)).toEqual(["gelb", "orange", undefined]);
+  for (const item of contents) {
+    expect(PRODUCTS.find((p) => p.id === item.product.id)).toBe(item.product);
+  }
+});
+
+it("shows each package in exactly the colours of its materials", () => {
+  const colors = Object.fromEntries(STOFFPAKETE.map((def) => [def.id, stoffpaketeProdukte(PRODUCTS, [def])[0]?.colors]));
+  expect(colors).toEqual({
+    sunshine: ["gelb", "orange"],
+    "candy-corner": ["pink", "lila"],
+    "blue-lagune": ["blau", "hellblau"],
+    waldbaden: ["hellgruen", "gruen"],
+  });
 });
 
 it("does not invent a package colour before it is supplied", () => {
-  const packs = stoffpaketeProdukte(PRODUCTS, [{ id: first.id, name: first.name, description: first.description, articles: first.articles }]);
+  const packs = stoffpaketeProdukte(PRODUCTS, [{ id: first.id, name: first.name, description: first.description, articles: first.articles.map((a) => ({ productId: a.productId, ...(a.meters !== undefined ? { meters: a.meters } : {}) })) }]);
   expect(packs[0]?.colors).toEqual([]);
-});
-
-it("uses the fixed package colour for the separately available component articles", () => {
-  const contents = packageContents(first.articles, PRODUCTS, "gelb");
-  expect(contents.map((item) => item.color)).toEqual(["gelb", "gelb", "gelb"]);
-  expect(contents.map((item) => item.product.id)).toEqual(["lycra-matt", "lace-florale", "velour-10"]);
-  for (const item of contents) {
-    expect(item.product.colors).toContain("gelb");
-    expect(PRODUCTS.find((p) => p.id === item.product.id)).toBe(item.product);
-  }
 });

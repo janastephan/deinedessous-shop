@@ -6,6 +6,7 @@ export const COLORS: { id: ColorId; label: string }[] = [
   { id: "weiss", label: "Weiß" },
   { id: "creme", label: "Creme" },
   { id: "gelb", label: "Gelb" },
+  { id: "orange", label: "Orange" },
   { id: "rot", label: "Rot" },
   { id: "bordeaux", label: "Bordeaux" },
   { id: "blau", label: "Blau" },
@@ -13,6 +14,7 @@ export const COLORS: { id: ColorId; label: string }[] = [
   { id: "gruen", label: "Grün" },
   { id: "hellgruen", label: "Hellgrün" },
   { id: "lila", label: "Lila" },
+  { id: "pink", label: "Pink" },
   { id: "braun", label: "Braun" },
 ];
 export const colorLabel = (c?: ColorId) => COLORS.find((x) => x.id === c)?.label ?? "";

@@ -96,17 +96,17 @@ describe("Farbpalette", () => {
     expect(red.every((p) => p.colors.length === 0 || p.colors.includes("rot"))).toBe(true);
     expect(all.some((p) => p.colors.length > 0 && !p.colors.includes("rot"))).toBe(true);
   });
-  it("offers exactly the twelve agreed colours", () => {
+  it("offers exactly the fourteen agreed colours", () => {
     expect(COLORS.map((c) => c.id)).toEqual([
-      "schwarz", "weiss", "creme", "gelb", "rot", "bordeaux",
-      "blau", "hellblau", "gruen", "hellgruen", "lila", "braun",
+      "schwarz", "weiss", "creme", "gelb", "orange", "rot", "bordeaux",
+      "blau", "hellblau", "gruen", "hellgruen", "lila", "pink", "braun",
     ]);
   });
 
   it("labels every colour in German", () => {
     expect(COLORS.map((c) => c.label)).toEqual([
-      "Schwarz", "Weiß", "Creme", "Gelb", "Rot", "Bordeaux",
-      "Blau", "Hellblau", "Grün", "Hellgrün", "Lila", "Braun",
+      "Schwarz", "Weiß", "Creme", "Gelb", "Orange", "Rot", "Bordeaux",
+      "Blau", "Hellblau", "Grün", "Hellgrün", "Lila", "Pink", "Braun",
     ]);
   });
 });

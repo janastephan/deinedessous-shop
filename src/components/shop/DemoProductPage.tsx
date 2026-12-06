@@ -51,7 +51,7 @@ export function DemoProductPage({ id }: { id: string }) {
     ["Elastizität", product.stretch],
     ["Maße", product.dimensions],
     ["Pflege", product.care],
-    [product.packageArticles ? "Paketfarbe" : "Farben", product.colors.length ? product.colors.map((c) => colorLabel(c)).join(", ") : undefined],
+    [product.packageArticles ? "Farben im Paket" : "Farben", product.colors.length ? product.colors.map((c) => colorLabel(c)).join(", ") : undefined],
   ];
   const photos = [product.image, ...(product.gallery ?? [])].filter((x): x is string => !!x);
 
@@ -64,7 +64,7 @@ export function DemoProductPage({ id }: { id: string }) {
     .flatMap(([label, project]) => (project ? [{ label, project, ...missingLines(project, product.id) }] : []));
   const related = relatedProducts(PRODUCTS, product, group?.categories ?? [product.category]);
 
-  const contents = product.packageArticles ? packageContents(product.packageArticles, PRODUCTS, product.colors[0]) : [];
+  const contents = product.packageArticles ? packageContents(product.packageArticles, PRODUCTS) : [];
   const packageCents = contents.reduce((sum, item) => sum + item.cents, 0);
   const totalCents = product.packageArticles ? packageCents * qty : orderTotalCents(product, { length: len, quantity: qty });
   const priceNote = product.packageArticles
@@ -141,8 +141,21 @@ export function DemoProductPage({ id }: { id: string }) {
 
           {product.packageArticles ? (
             <div className="mt-8">
-              <p className="text-sm font-medium">Feste Paketfarbe{color ? `: ${colorLabel(color)}` : " – folgt"}</p>
-              {color && <Swatch color={color} className="mt-3 size-7" />}
+              <p className="text-sm font-medium">Farben im Paket</p>
+              {product.colors.length > 0 ? (
+                <>
+                  <ul className="mt-3 flex flex-wrap gap-x-5 gap-y-2">
+                    {product.colors.map((c) => (
+                      <li key={c} className="flex items-center gap-2 text-sm">
+                        <Swatch color={c} className="size-6" /> {colorLabel(c)}
+                      </li>
+                    ))}
+                  </ul>
+                  <p className="mt-2 text-xs text-muted-foreground">Jedes Material hat die Farbe, die bei ihm im Paket steht.</p>
+                </>
+              ) : (
+                <p className="mt-1 text-sm"><Todo>Paketfarben folgen</Todo></p>
+              )}
             </div>
           ) : product.colors.length > 0 && (
             <div className="mt-8">

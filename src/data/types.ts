@@ -10,6 +10,7 @@ export type ColorId =
   | "weiss"
   | "creme"
   | "gelb"
+  | "orange"
   | "rot"
   | "bordeaux"
   | "blau"
@@ -17,6 +18,7 @@ export type ColorId =
   | "gruen"
   | "hellgruen"
   | "lila"
+  | "pink"
   | "braun";
 
 export type CategoryId =
@@ -28,8 +30,8 @@ export type CategoryId =
 
 export type StockStatus = "in_stock" | "low" | "out";
 
-/** Ein Artikel in einem Stoffpaket: Meterangabe bei Stoffen/Gummis, sonst Stückzahl. */
-export interface PackageArticle { productId: string; meters?: number; qty?: number }
+/** Ein Artikel in einem Stoffpaket: Meterangabe bei Stoffen/Gummis, sonst Stückzahl; `color` = die feste Farbe, die dieses Material im Paket hat. */
+export interface PackageArticle { productId: string; meters?: number; qty?: number; color?: ColorId }
 
 /** Single sellable article. Later: Shopify product/variant + Pickware article (shared stock). */
 export interface Product {
