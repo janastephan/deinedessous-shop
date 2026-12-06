@@ -67,7 +67,7 @@ it("keeps packages out of the pattern page and out of the project catalog", () =
 it("gives every material in a package the colour defined for it", () => {
   const contents = packageContents(first.articles, PRODUCTS);
   expect(contents.map((item) => item.product.id)).toEqual(["lycra-matt", "lace-florale", "velour-10"]);
-  expect(contents.map((item) => item.color)).toEqual(["gelb", "orange", undefined]);
+  expect(contents.map((item) => item.color)).toEqual(["gelb", "orange", "gelb"]);
   for (const item of contents) {
     expect(PRODUCTS.find((p) => p.id === item.product.id)).toBe(item.product);
   }

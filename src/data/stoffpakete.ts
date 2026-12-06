@@ -22,7 +22,7 @@ export const STOFFPAKETE: StoffpaketDefinition[] = [
     articles: [
       { productId: "lycra-matt", meters: 0.5, color: "gelb" },
       { productId: "lace-florale", meters: 0.5, color: "orange" },
-      { productId: "velour-10", meters: 0.6 },
+      { productId: "velour-10", meters: 0.6, color: "gelb" },
     ],
   },
   {
